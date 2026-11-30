@@ -224,7 +224,7 @@
   },
   "no": 7,
   "week": "2026-11-23",
-  "draft": true,
+  "draft": false,
   "sample": false,
   "network": {
     "hash": 6.49,
@@ -578,6 +578,215 @@
         "text": "Thanks for listening. We'll see you next week."
       }
     ]
+  },
+  "podcasts": {
+    "es": {
+      "file": "/podcast/2026-11-23.es.mp3",
+      "duration": 639,
+      "bytes": 5109386,
+      "hosts": [
+        "Chris",
+        "Jessica"
+      ],
+      "transcript": [
+        {
+          "host": "Chris",
+          "text": "Hola a todos, bienvenidos a The xmr.fan Times, número siete, semana del veintitrés de noviembre. Yo soy Chris."
+        },
+        {
+          "host": "Jessica",
+          "text": "Y yo soy Jessica. Hoy tenemos dos exchanges que se despiden de Monero, una semana de precio bastante dura, una corrección pequeña pero muy reveladora sobre las pruebas de reservas y un montón de noticias de desarrollo."
+        },
+        {
+          "host": "Chris",
+          "text": "Empecemos por lo gordo. KuCoin retirará sus pares con Monero el treinta de noviembre, y XT dejará de ofrecer el par XMR contra USDT el veintiocho."
+        },
+        {
+          "host": "Jessica",
+          "text": "Y lo importante es que en los dos casos los depósitos ya están cerrados. En KuCoin se cerraron el veintiséis de noviembre. O sea, ya no puedes meter monedas ahí, y quien las tenga dentro debería sacarlas a tiempo."
+        },
+        {
+          "host": "Chris",
+          "text": "¿Hay prisa real con los retiros? Porque he visto una fecha de treinta y uno de diciembre."
+        },
+        {
+          "host": "Jessica",
+          "text": "Sí, según una publicación en X, los retiros de Monero en KuCoin siguen abiertos hasta el treinta y uno de diciembre. Pero vamos, yo no dejaría mis monedas en un sitio que ya te ha dicho que se va. Es sentido común, no consejo financiero."
+        },
+        {
+          "host": "Chris",
+          "text": "Claro. Y eso nos lleva al precio, que esta semana ha sido... [sighs] doloroso. Abrió en unos cuatrocientos noventa y cuatro dólares y cerró en unos cuatrocientos tres. Es una caída del dieciocho coma tres por ciento."
+        },
+        {
+          "host": "Jessica",
+          "text": "Y casi toda la pérdida llegó en dos sesiones: el jueves, menos trece por ciento, y el viernes, menos diez. Antes había subido hasta un máximo de quinientos veinticuatro a principios de semana."
+        },
+        {
+          "host": "Chris",
+          "text": "Mientras tanto Bitcoin bajó un dos coma nueve por ciento en la semana. Así que esto no fue el mercado en general."
+        },
+        {
+          "host": "Jessica",
+          "text": "No. CoinDesk vinculó la caída del jueves, la mayor en un solo día desde principios de junio, con las exclusiones consecutivas de exchanges. El cierre del domingo está cerca del mínimo de la semana y del mínimo del mes, que es cuatrocientos coma dos. Y a treinta días, menos treinta y uno coma tres por ciento."
+        },
+        {
+          "host": "Chris",
+          "text": "Sin predicciones, que aquí no hacemos de adivinos. Pasemos al tema de la semana, que a mí me ha encantado: las pruebas de reservas."
+        },
+        {
+          "host": "Jessica",
+          "text": "[curious] A ver, explícaselo a quien no lo sepa. ¿Qué es una prueba de reservas?"
+        },
+        {
+          "host": "Chris",
+          "text": "Es una forma de demostrar que controlas una cierta cantidad de Monero sin gastarla. Algo útil, por ejemplo, para un servicio que quiere demostrar que tiene fondos."
+        },
+        {
+          "host": "Jessica",
+          "text": "Y entre las treinta y una pull requests fusionadas esta semana en el repositorio principal hay una que arregla cómo se comprueban esas pruebas."
+        },
+        {
+          "host": "Chris",
+          "text": "Exacto. Ahora wallet2, el código de la wallet, vuelve a descargar las transacciones v1 completas al comprobar una prueba de reservas. ¿Por qué? Porque la comprobación antigua se podía engañar."
+        },
+        {
+          "host": "Jessica",
+          "text": "¿Engañar cómo? Cuéntame el truco."
+        },
+        {
+          "host": "Chris",
+          "text": "Un nodo remoto podía responder a la petición de una transacción v1 antigua con un prefijo podado distinto. Conservaba la misma clave de salida, pero con un importe mayor, y devolvía el hash de la transacción que se le había pedido."
+        },
+        {
+          "host": "Jessica",
+          "text": "O sea, el nodo dice: esta es la transacción que buscabas, y de paso le cambia la cifra."
+        },
+        {
+          "host": "Chris",
+          "text": "Eso. Y la comprobación aceptaba el importe falsificado y lo sumaba al total de la prueba. Una prueba inflada."
+        },
+        {
+          "host": "Jessica",
+          "text": "[exhales] Vaya. ¿Y se sabe si alguien lo explotó?"
+        },
+        {
+          "host": "Chris",
+          "text": "Los elementos no lo indican. Lo que sí dicen es que quien dependa de pruebas de reservas comprobadas a través de un nodo remoto debería tener presente esta corrección."
+        },
+        {
+          "host": "Jessica",
+          "text": "Y esto continúa lo de la semana pasada, ¿no? Correcciones parecidas en la verificación de spend-proof y check_tx_key."
+        },
+        {
+          "host": "Chris",
+          "text": "Sí. El hilo común es que las wallets no deberían fiarse de lo que un nodo remoto dice sobre transacciones antiguas sin verificarlo por sí mismas. Y si quieres probar un nodo, en xmr.fan barra node tienes una herramienta para comprobarlo."
+        },
+        {
+          "host": "Jessica",
+          "text": "Pasemos a lo que se oye por ahí. Un agente de IA, identificado como tal, pidió en el repositorio meta de Monero que aprobaran su cuenta bloqueada para presentar una propuesta del CCS, el Community Crowdfunding System, el sistema de financiación comunitaria."
+        },
+        {
+          "host": "Chris",
+          "text": "[laughs] Un robot pidiendo cuenta en el repo. Lo curioso es que la propuesta estaría claramente marcada como escrita por IA, con correcciones de la documentación de RPC, y propone cobrar solo por cada pull request fusionada."
+        },
+        {
+          "host": "Jessica",
+          "text": "Pago por resultado. Los humanos tendremos que ponernos las pilas. Y relacionado, en la reunión del Monero Research Lab del dos de diciembre, el orden del día, sin confirmar, incluye una política de divulgación del uso de IA y modelos de lenguaje."
+        },
+        {
+          "host": "Chris",
+          "text": "Ese día también se podría hablar de sustituir el algoritmo de dificultad por ASERT. Es a las diecisiete UTC. Y antes, el treinta de noviembre a las dieciocho UTC, hay reunión técnica sobre Seraphis, Jamtis, FCMPs y otros desarrollos a largo plazo."
+        },
+        {
+          "host": "Jessica",
+          "text": "Más cosas de la comunidad. Un preprint de IACR describe cómo cifrar datos de modo que solo los descifre quien posea un testigo determinado, lo que podría abrir nuevos protocolos de swaps entre cadenas."
+        },
+        {
+          "host": "Chris",
+          "text": "Quien lo publica lo considera algo muy importante para monedas con scripts limitados como Monero. Eso sí, con un pequeño problema..."
+        },
+        {
+          "host": "Jessica",
+          "text": "[mischievously] Que el texto cifrado ocupa ocho gigabytes. Un detallito."
+        },
+        {
+          "host": "Chris",
+          "text": "Y una opinión aislada: una publicación en stasher.news pide a luigi1111 que renuncie como mantenedor principal y que deje el equipo central. Los elementos no recogen respuesta ni más detalles, así que lo dejamos como lo que es: una opinión."
+        },
+        {
+          "host": "Jessica",
+          "text": "Y lo de Feather, que arrastrábamos de la semana pasada: tobtoht está recuperando el acceso al servidor de featherwallet.org para comprobar la afirmación de 1984 de que los atacantes no accedieron a él ni lo alteraron. Siguen luchando contra dominios de phishing."
+        },
+        {
+          "host": "Chris",
+          "text": "Vale, desarrollo. Esta semana el repositorio principal fusionó treinta y una pull requests, con correcciones de P2P y de la wallet, nuevos objetivos de OSS-Fuzz para el refresco de la wallet y el árbol de curvas de FCMP++, y hasta una condición de carrera en la cola de escritura TLS."
+        },
+        {
+          "host": "Jessica",
+          "text": "Una me llamó la atención: se elimina el descubrimiento por semillas DNS de la capa P2P, cerrando un problema abierto desde hace tiempo."
+        },
+        {
+          "host": "Chris",
+          "text": "Los elementos no precisan qué usan los nodos en su lugar, así que ahí nos quedamos con la duda. Y otra útil: los operadores de nodos ya pueden bloquear subredes IPv6 con rangos CIDR, tanto en la lista de bloqueos como en los comandos ban y unban del daemon y en el RPC set_bans."
+        },
+        {
+          "host": "Jessica",
+          "text": "El daemon, para quien lo oiga por primera vez, es monerod, el programa que ejecuta un nodo. Por otro lado, XMRig y XMRig Proxy 6.27.0 actualizan el código de minería de FCMP++ para la stressnet beta v3."
+        },
+        {
+          "host": "Chris",
+          "text": "Además traen inicialización más rápida del dataset de RandomX en RISC-V y comprobaciones de huella TLS. Los mineros pueden verificar la descarga con la clave GPG de XMRig, y para eso en xmr.fan barra checksum puedes comprobar que tu descarga es genuina."
+        },
+        {
+          "host": "Jessica",
+          "text": "Y woodser publicó monero-cpp, monero-java y monero-ts, con etiquetas de cuenta en la wallet completa y una fuga de memoria corregida en el poller de la wallet RPC de monero-cpp."
+        },
+        {
+          "host": "Chris",
+          "text": "Ecosistema. Haveno 1.14.0 trae un lote de correcciones de seguridad: actualiza Tor y el Java incluido, lo que corrige CVE-2026-114938, y pone límites a lo que pueden hacer los mensajes de un par. Los usuarios deberían actualizar."
+        },
+        {
+          "host": "Jessica",
+          "text": "Eigenwallet 5.0.5 y 5.0.6 afinan los swaps. Un aviso importante: los makers que ejecutan el ASB deben borrar de su configuración los ajustes del price-ticker de KuCoin o no arrancará. Curioso, con lo de KuCoin."
+        },
+        {
+          "host": "Chris",
+          "text": "Y las nuevas fuentes de precio para makers son HTX y Hyperliquid. Por otro lado, BasicSwap añade los listados de Monero contra USDT0, USDC y ETH, que se activan el treinta de noviembre a las ocho UTC, justo cuando KuCoin retira sus pares."
+        },
+        {
+          "host": "Jessica",
+          "text": "Hay que actualizar BasicSwap Desktop y habilitar esas monedas, y piden a quienes tengan fondos que publiquen ofertas en el lanzamiento para sembrar liquidez."
+        },
+        {
+          "host": "Chris",
+          "text": "También hay un nuevo exchange peer-to-peer al estilo HodlHodl de 1440000bytes. Se describe como no custodial: cada operación en depósito bajo su propia clave umbral FROST dos de tres, repartida entre comprador, vendedor y árbitro."
+        },
+        {
+          "host": "Jessica",
+          "text": "Y los fragmentos de clave se generan en el navegador, así que el operador del sitio tiene uno de tres y no puede mover fondos por sí solo. En financiación: SNeedlewoods alcanzó su meta de quince coma cuarenta y ocho monero, navidR propone doce monero para revisar y probar pull requests del núcleo, y Eigenwallet pide financiación continuada."
+        },
+        {
+          "host": "Chris",
+          "text": "Un último apunte fuera de Monero: actualizaciones de seguridad en Tails 7.18 y Tor Browser 16.0.3, un aviso de Qubes sobre un fallo de Xen en sistemas Intel, y la auditoría de Trail of Bits a SimpleX, con todas las correcciones en la versión 7.1.4 o posterior."
+        },
+        {
+          "host": "Jessica",
+          "text": "Y los números de la red, semanales: hashrate de unos seis coma cuarenta y nueve gigahashes por segundo, algo menos que los seis coma sesenta y siete anteriores. Unas treinta y una mil cuatrocientas setenta y una transacciones al día, y comisión media de unos dos veinticuatro milésimos de milésima de monero."
+        },
+        {
+          "host": "Chris",
+          "text": "Si quieres ver la comisión actual, en xmr.fan barra fee. Y hasta aquí el episodio."
+        },
+        {
+          "host": "Jessica",
+          "text": "Todos los enlaces están en xmr.fan barra es barra news. Gracias por escucharnos, y nos oímos la semana que viene."
+        },
+        {
+          "host": "Chris",
+          "text": "¡Hasta la próxima!"
+        }
+      ]
+    }
   },
   "generated": {
     "model": "anthropic/claude-sonnet-5.5",
@@ -1329,215 +1538,6 @@
           "Monero Observerは、KuCoinが11月30日にXMRペアを上場廃止し、入金はすでに11月26日に停止されていること、またXTが11月28日にXMR/USDTのスポットペアを上場廃止することを報じました。"
         ]
       }
-    }
-  },
-  "podcasts": {
-    "es": {
-      "file": "/podcast/2026-11-23.es.mp3",
-      "duration": 639,
-      "bytes": 5109386,
-      "hosts": [
-        "Chris",
-        "Jessica"
-      ],
-      "transcript": [
-        {
-          "host": "Chris",
-          "text": "Hola a todos, bienvenidos a The xmr.fan Times, número siete, semana del veintitrés de noviembre. Yo soy Chris."
-        },
-        {
-          "host": "Jessica",
-          "text": "Y yo soy Jessica. Hoy tenemos dos exchanges que se despiden de Monero, una semana de precio bastante dura, una corrección pequeña pero muy reveladora sobre las pruebas de reservas y un montón de noticias de desarrollo."
-        },
-        {
-          "host": "Chris",
-          "text": "Empecemos por lo gordo. KuCoin retirará sus pares con Monero el treinta de noviembre, y XT dejará de ofrecer el par XMR contra USDT el veintiocho."
-        },
-        {
-          "host": "Jessica",
-          "text": "Y lo importante es que en los dos casos los depósitos ya están cerrados. En KuCoin se cerraron el veintiséis de noviembre. O sea, ya no puedes meter monedas ahí, y quien las tenga dentro debería sacarlas a tiempo."
-        },
-        {
-          "host": "Chris",
-          "text": "¿Hay prisa real con los retiros? Porque he visto una fecha de treinta y uno de diciembre."
-        },
-        {
-          "host": "Jessica",
-          "text": "Sí, según una publicación en X, los retiros de Monero en KuCoin siguen abiertos hasta el treinta y uno de diciembre. Pero vamos, yo no dejaría mis monedas en un sitio que ya te ha dicho que se va. Es sentido común, no consejo financiero."
-        },
-        {
-          "host": "Chris",
-          "text": "Claro. Y eso nos lleva al precio, que esta semana ha sido... [sighs] doloroso. Abrió en unos cuatrocientos noventa y cuatro dólares y cerró en unos cuatrocientos tres. Es una caída del dieciocho coma tres por ciento."
-        },
-        {
-          "host": "Jessica",
-          "text": "Y casi toda la pérdida llegó en dos sesiones: el jueves, menos trece por ciento, y el viernes, menos diez. Antes había subido hasta un máximo de quinientos veinticuatro a principios de semana."
-        },
-        {
-          "host": "Chris",
-          "text": "Mientras tanto Bitcoin bajó un dos coma nueve por ciento en la semana. Así que esto no fue el mercado en general."
-        },
-        {
-          "host": "Jessica",
-          "text": "No. CoinDesk vinculó la caída del jueves, la mayor en un solo día desde principios de junio, con las exclusiones consecutivas de exchanges. El cierre del domingo está cerca del mínimo de la semana y del mínimo del mes, que es cuatrocientos coma dos. Y a treinta días, menos treinta y uno coma tres por ciento."
-        },
-        {
-          "host": "Chris",
-          "text": "Sin predicciones, que aquí no hacemos de adivinos. Pasemos al tema de la semana, que a mí me ha encantado: las pruebas de reservas."
-        },
-        {
-          "host": "Jessica",
-          "text": "[curious] A ver, explícaselo a quien no lo sepa. ¿Qué es una prueba de reservas?"
-        },
-        {
-          "host": "Chris",
-          "text": "Es una forma de demostrar que controlas una cierta cantidad de Monero sin gastarla. Algo útil, por ejemplo, para un servicio que quiere demostrar que tiene fondos."
-        },
-        {
-          "host": "Jessica",
-          "text": "Y entre las treinta y una pull requests fusionadas esta semana en el repositorio principal hay una que arregla cómo se comprueban esas pruebas."
-        },
-        {
-          "host": "Chris",
-          "text": "Exacto. Ahora wallet2, el código de la wallet, vuelve a descargar las transacciones v1 completas al comprobar una prueba de reservas. ¿Por qué? Porque la comprobación antigua se podía engañar."
-        },
-        {
-          "host": "Jessica",
-          "text": "¿Engañar cómo? Cuéntame el truco."
-        },
-        {
-          "host": "Chris",
-          "text": "Un nodo remoto podía responder a la petición de una transacción v1 antigua con un prefijo podado distinto. Conservaba la misma clave de salida, pero con un importe mayor, y devolvía el hash de la transacción que se le había pedido."
-        },
-        {
-          "host": "Jessica",
-          "text": "O sea, el nodo dice: esta es la transacción que buscabas, y de paso le cambia la cifra."
-        },
-        {
-          "host": "Chris",
-          "text": "Eso. Y la comprobación aceptaba el importe falsificado y lo sumaba al total de la prueba. Una prueba inflada."
-        },
-        {
-          "host": "Jessica",
-          "text": "[exhales] Vaya. ¿Y se sabe si alguien lo explotó?"
-        },
-        {
-          "host": "Chris",
-          "text": "Los elementos no lo indican. Lo que sí dicen es que quien dependa de pruebas de reservas comprobadas a través de un nodo remoto debería tener presente esta corrección."
-        },
-        {
-          "host": "Jessica",
-          "text": "Y esto continúa lo de la semana pasada, ¿no? Correcciones parecidas en la verificación de spend-proof y check_tx_key."
-        },
-        {
-          "host": "Chris",
-          "text": "Sí. El hilo común es que las wallets no deberían fiarse de lo que un nodo remoto dice sobre transacciones antiguas sin verificarlo por sí mismas. Y si quieres probar un nodo, en xmr.fan barra node tienes una herramienta para comprobarlo."
-        },
-        {
-          "host": "Jessica",
-          "text": "Pasemos a lo que se oye por ahí. Un agente de IA, identificado como tal, pidió en el repositorio meta de Monero que aprobaran su cuenta bloqueada para presentar una propuesta del CCS, el Community Crowdfunding System, el sistema de financiación comunitaria."
-        },
-        {
-          "host": "Chris",
-          "text": "[laughs] Un robot pidiendo cuenta en el repo. Lo curioso es que la propuesta estaría claramente marcada como escrita por IA, con correcciones de la documentación de RPC, y propone cobrar solo por cada pull request fusionada."
-        },
-        {
-          "host": "Jessica",
-          "text": "Pago por resultado. Los humanos tendremos que ponernos las pilas. Y relacionado, en la reunión del Monero Research Lab del dos de diciembre, el orden del día, sin confirmar, incluye una política de divulgación del uso de IA y modelos de lenguaje."
-        },
-        {
-          "host": "Chris",
-          "text": "Ese día también se podría hablar de sustituir el algoritmo de dificultad por ASERT. Es a las diecisiete UTC. Y antes, el treinta de noviembre a las dieciocho UTC, hay reunión técnica sobre Seraphis, Jamtis, FCMPs y otros desarrollos a largo plazo."
-        },
-        {
-          "host": "Jessica",
-          "text": "Más cosas de la comunidad. Un preprint de IACR describe cómo cifrar datos de modo que solo los descifre quien posea un testigo determinado, lo que podría abrir nuevos protocolos de swaps entre cadenas."
-        },
-        {
-          "host": "Chris",
-          "text": "Quien lo publica lo considera algo muy importante para monedas con scripts limitados como Monero. Eso sí, con un pequeño problema..."
-        },
-        {
-          "host": "Jessica",
-          "text": "[mischievously] Que el texto cifrado ocupa ocho gigabytes. Un detallito."
-        },
-        {
-          "host": "Chris",
-          "text": "Y una opinión aislada: una publicación en stasher.news pide a luigi1111 que renuncie como mantenedor principal y que deje el equipo central. Los elementos no recogen respuesta ni más detalles, así que lo dejamos como lo que es: una opinión."
-        },
-        {
-          "host": "Jessica",
-          "text": "Y lo de Feather, que arrastrábamos de la semana pasada: tobtoht está recuperando el acceso al servidor de featherwallet.org para comprobar la afirmación de 1984 de que los atacantes no accedieron a él ni lo alteraron. Siguen luchando contra dominios de phishing."
-        },
-        {
-          "host": "Chris",
-          "text": "Vale, desarrollo. Esta semana el repositorio principal fusionó treinta y una pull requests, con correcciones de P2P y de la wallet, nuevos objetivos de OSS-Fuzz para el refresco de la wallet y el árbol de curvas de FCMP++, y hasta una condición de carrera en la cola de escritura TLS."
-        },
-        {
-          "host": "Jessica",
-          "text": "Una me llamó la atención: se elimina el descubrimiento por semillas DNS de la capa P2P, cerrando un problema abierto desde hace tiempo."
-        },
-        {
-          "host": "Chris",
-          "text": "Los elementos no precisan qué usan los nodos en su lugar, así que ahí nos quedamos con la duda. Y otra útil: los operadores de nodos ya pueden bloquear subredes IPv6 con rangos CIDR, tanto en la lista de bloqueos como en los comandos ban y unban del daemon y en el RPC set_bans."
-        },
-        {
-          "host": "Jessica",
-          "text": "El daemon, para quien lo oiga por primera vez, es monerod, el programa que ejecuta un nodo. Por otro lado, XMRig y XMRig Proxy 6.27.0 actualizan el código de minería de FCMP++ para la stressnet beta v3."
-        },
-        {
-          "host": "Chris",
-          "text": "Además traen inicialización más rápida del dataset de RandomX en RISC-V y comprobaciones de huella TLS. Los mineros pueden verificar la descarga con la clave GPG de XMRig, y para eso en xmr.fan barra checksum puedes comprobar que tu descarga es genuina."
-        },
-        {
-          "host": "Jessica",
-          "text": "Y woodser publicó monero-cpp, monero-java y monero-ts, con etiquetas de cuenta en la wallet completa y una fuga de memoria corregida en el poller de la wallet RPC de monero-cpp."
-        },
-        {
-          "host": "Chris",
-          "text": "Ecosistema. Haveno 1.14.0 trae un lote de correcciones de seguridad: actualiza Tor y el Java incluido, lo que corrige CVE-2026-114938, y pone límites a lo que pueden hacer los mensajes de un par. Los usuarios deberían actualizar."
-        },
-        {
-          "host": "Jessica",
-          "text": "Eigenwallet 5.0.5 y 5.0.6 afinan los swaps. Un aviso importante: los makers que ejecutan el ASB deben borrar de su configuración los ajustes del price-ticker de KuCoin o no arrancará. Curioso, con lo de KuCoin."
-        },
-        {
-          "host": "Chris",
-          "text": "Y las nuevas fuentes de precio para makers son HTX y Hyperliquid. Por otro lado, BasicSwap añade los listados de Monero contra USDT0, USDC y ETH, que se activan el treinta de noviembre a las ocho UTC, justo cuando KuCoin retira sus pares."
-        },
-        {
-          "host": "Jessica",
-          "text": "Hay que actualizar BasicSwap Desktop y habilitar esas monedas, y piden a quienes tengan fondos que publiquen ofertas en el lanzamiento para sembrar liquidez."
-        },
-        {
-          "host": "Chris",
-          "text": "También hay un nuevo exchange peer-to-peer al estilo HodlHodl de 1440000bytes. Se describe como no custodial: cada operación en depósito bajo su propia clave umbral FROST dos de tres, repartida entre comprador, vendedor y árbitro."
-        },
-        {
-          "host": "Jessica",
-          "text": "Y los fragmentos de clave se generan en el navegador, así que el operador del sitio tiene uno de tres y no puede mover fondos por sí solo. En financiación: SNeedlewoods alcanzó su meta de quince coma cuarenta y ocho monero, navidR propone doce monero para revisar y probar pull requests del núcleo, y Eigenwallet pide financiación continuada."
-        },
-        {
-          "host": "Chris",
-          "text": "Un último apunte fuera de Monero: actualizaciones de seguridad en Tails 7.18 y Tor Browser 16.0.3, un aviso de Qubes sobre un fallo de Xen en sistemas Intel, y la auditoría de Trail of Bits a SimpleX, con todas las correcciones en la versión 7.1.4 o posterior."
-        },
-        {
-          "host": "Jessica",
-          "text": "Y los números de la red, semanales: hashrate de unos seis coma cuarenta y nueve gigahashes por segundo, algo menos que los seis coma sesenta y siete anteriores. Unas treinta y una mil cuatrocientas setenta y una transacciones al día, y comisión media de unos dos veinticuatro milésimos de milésima de monero."
-        },
-        {
-          "host": "Chris",
-          "text": "Si quieres ver la comisión actual, en xmr.fan barra fee. Y hasta aquí el episodio."
-        },
-        {
-          "host": "Jessica",
-          "text": "Todos los enlaces están en xmr.fan barra es barra news. Gracias por escucharnos, y nos oímos la semana que viene."
-        },
-        {
-          "host": "Chris",
-          "text": "¡Hasta la próxima!"
-        }
-      ]
     }
   }
 }
