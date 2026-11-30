@@ -1,0 +1,1543 @@
+{
+  "recap": "Exchange delistings were the story of the week: KuCoin and XT announced they are dropping XMR pairs, and CoinDesk tied a sharp one-day slide to the back-to-back removals. Developers merged another 31 pull requests in the core repo, including removal of DNS seed discovery and IPv6 subnet bans, while Haveno 1.14.0 and Eigenwallet 5.0.5 and 5.0.6 shipped. Outside Monero, Tails and Tor Browser shipped security updates and Qubes OS users got a Xen advisory.",
+  "lead": {
+    "src": "monero.observer",
+    "url": "https://monero.observer/kucoin-to-delist-monero-trading-pairs-30-november-2026/",
+    "h": "KuCoin and XT announce XMR delistings",
+    "p": "KuCoin will delist its Monero pairs on November 30 and XT is dropping XMR/USDT on November 28. Deposits are already closed on both, so holders should withdraw their coins in time.",
+    "more": [
+      {
+        "src": "monero.observer",
+        "url": "https://monero.observer/xt-to-delist-xmr-usdt-spot-trading-pair-28-november-2026/"
+      }
+    ]
+  },
+  "art": {
+    "file": "/news-art/2026-11-23.webp",
+    "alt": "A pixel-art orange coin on a table next to an open doorway.",
+    "prompt": "A single orange coin sits on a table beside an open door in a charcoal wall."
+  },
+  "feature": {
+    "src": "github.com/monero-project/monero",
+    "url": "https://github.com/monero-project/monero/pull/11777",
+    "h": "Why Monero's reserve proofs got a tighter check this week",
+    "dek": "A fix in the core repo shows how a dishonest node could once have inflated a proof of reserves.",
+    "body": [
+      "Among the 31 pull requests merged in the core repo this week is a small but telling one: wallet2 now refetches full v1 transactions when checking reserve proofs. A reserve proof is a way of showing you control a certain amount of Monero without spending it.",
+      "The contributor's write-up describes how the old check could be fooled. A remote node could answer a request for an old v1 transaction with a different pruned prefix, keeping the same output key but a larger amount, and echo back the requested transaction hash. The check would then accept the forged amount and add it to the proof's total.",
+      "It continues the hardening of proof checks against dishonest nodes that we covered last week, when similar fixes closed holes in spend-proof and check_tx_key verification. The common thread is that wallets should not trust what a remote node says about old transactions without verifying it themselves.",
+      "The items do not say whether the flaw was ever exploited. Anyone relying on reserve proofs checked through a remote node should be aware of the fix."
+    ]
+  },
+  "upcoming": [
+    {
+      "src": "monero.observer",
+      "url": "https://monero.observer/kucoin-to-delist-monero-trading-pairs-30-november-2026/",
+      "date": "2026-11-30",
+      "time": "08:00 UTC",
+      "what": "KuCoin delists its XMR trading pairs, and BasicSwap's XMR/USDT0, XMR/USDC and XMR/ETH listings go live at the same time.",
+      "more": [
+        {
+          "src": "monero.observer",
+          "url": "https://monero.observer/basicswapdex/"
+        }
+      ]
+    },
+    {
+      "src": "monero.observer",
+      "url": "https://monero.observer/monero-tech-meeting-30-november-2026/",
+      "date": "2026-11-30",
+      "time": "18:00 UTC",
+      "what": "Monero Tech meeting on Seraphis/Jamtis, FCMPs and other long-term development."
+    },
+    {
+      "src": "monero.observer",
+      "url": "https://monero.observer/monero-research-lab-meeting-2-december-2026/",
+      "date": "2026-12-02",
+      "time": "17:00 UTC",
+      "what": "Monero Research Lab meeting; the unconfirmed agenda includes replacing the difficulty algorithm with ASERT and an AI/LLM usage disclosure policy."
+    },
+    {
+      "src": "x.com/breyonchain",
+      "url": "https://x.com/breyonchain/status/2126994505840943331",
+      "date": "2026-12-31",
+      "what": "Withdrawals of XMR from KuCoin stay open until this date, according to a post on X."
+    }
+  ],
+  "sections": {
+    "dev": [
+      {
+        "src": "github.com/monero-project/monero",
+        "url": "https://github.com/monero-project/monero/pulls?q=is%3Apr%20is%3Amerged%20merged%3A2026-11-23..2026-11-29",
+        "h": "31 pull requests merged in the core repo this week",
+        "p": "The batch ranges from P2P and wallet fixes to new OSS-Fuzz targets covering the wallet refresh process and FCMP++ curve-tree processing. It also includes a mempool change that caches the verified hard-fork version and a fix for a data race in the TLS write queue."
+      },
+      {
+        "src": "github.com/monero-project/monero",
+        "url": "https://github.com/monero-project/monero/pull/11795",
+        "h": "DNS seed discovery is removed from the P2P layer",
+        "p": "A merged pull request removes DNS seed discovery, closing a long-standing issue in the repo. The items do not spell out what nodes use instead."
+      },
+      {
+        "src": "github.com/monero-project/monero",
+        "url": "https://github.com/monero-project/monero/pull/10849",
+        "h": "Node operators can now ban IPv6 subnets",
+        "p": "The ban list, DNS blocklist entries, the daemon's ban and unban commands and the set_bans RPC now accept IPv6 CIDR ranges such as 2001:db8::/32. Single IPv6 hosts keep using the existing parser."
+      },
+      {
+        "src": "monero.observer",
+        "url": "https://monero.observer/xmrig-and-xmrig-proxy-v6.27.0-released/",
+        "h": "XMRig and XMRig Proxy 6.27.0 update FCMP++ mining code",
+        "p": "The release updates the FCMP++ block template layout and solo mining code for beta stressnet v3. It also adds a faster RandomX dataset init on RISC-V, TLS fingerprint checks in the daemon client and a fix for building with OpenSSL 4.0. Miners can verify the download against XMRig's GPG key."
+      },
+      {
+        "src": "monero.observer",
+        "url": "https://monero.observer/woodser-releases-monero-java-v0.8.66-monero-ts-v0.11.23-monero-cpp-v0.9.13/",
+        "h": "Monero libraries get new releases: monero-cpp, monero-java and monero-ts",
+        "p": "woodser released monero-cpp v0.9.13, monero-java v0.8.66 and monero-ts v0.11.23. Shared changes include account tags in the full wallet and unconfirmed transactions when querying by minimum height. Each library also gets its own fixes, including a memory leak in the monero-cpp RPC wallet poller."
+      }
+    ],
+    "eco": [
+      {
+        "src": "github.com/haveno-dex/haveno",
+        "url": "https://github.com/haveno-dex/haveno/releases/tag/v1.14.0",
+        "h": "Haveno 1.14.0 brings a batch of security fixes",
+        "p": "The release updates Tor and the bundled Java, which fixes CVE-2026-114938, and adds limits on what a peer's messages can do, such as memory use and oversized signature keys. Traders can also cancel a trade by agreement before payment is sent. Haveno users should update.",
+        "more": [
+          {
+            "src": "monero.observer",
+            "url": "https://monero.observer/haveno-v1.14.0-released-security-updates-bug-fixes-ui-improvements/"
+          }
+        ]
+      },
+      {
+        "src": "github.com/eigenwallet/core",
+        "url": "https://github.com/eigenwallet/core/releases/tag/5.0.6",
+        "h": "Eigenwallet 5.0.5 and 5.0.6 tighten swap handling",
+        "p": "Version 5.0.5 turns on on-chain data backup by default for new swaps and fixes several Bitcoin and Electrum edge cases. Version 5.0.6 accepts lower swap fee rates, adds HTX and Hyperliquid as maker price sources and caps the growth of the log file. Makers running the ASB must delete the KuCoin price-ticker settings from their config or it will not start.",
+        "more": [
+          {
+            "src": "github.com/eigenwallet/core",
+            "url": "https://github.com/eigenwallet/core/releases/tag/5.0.5"
+          }
+        ]
+      },
+      {
+        "src": "monero.observer",
+        "url": "https://monero.observer/basicswapdex/",
+        "h": "BasicSwap adds XMR/USDT0, XMR/USDC and XMR/ETH listings",
+        "p": "The new pairs go live on November 30 at 08:00 UTC, and users need to update BasicSwap Desktop and enable USDT0, USDC and ETH. The announcement asks holders to post offers at launch to seed liquidity."
+      },
+      {
+        "src": "monero.observer",
+        "url": "https://monero.observer/1440000bytes-starts-work-hodl-hodl-like-xmr-p2p-exchange/",
+        "h": "1440000bytes starts on a HodlHodl-style peer-to-peer Monero exchange",
+        "p": "XMR P2P is described as non-custodial, with each trade escrowed under its own 2-of-3 FROST threshold key shared by buyer, seller and arbiter. Key shares are generated in the browser, so the site operator holds one of three and cannot move funds alone."
+      },
+      {
+        "src": "monero.observer",
+        "url": "https://monero.observer/sneedlewoods-ccs-monero-dev-work-q4-2026-fully-funded/",
+        "h": "Three funding proposals move: SNeedlewoods funded, navidR and Eigenwallet new",
+        "p": "SNeedlewoods's Q4 part-time development proposal reached its 15.48 XMR goal. navidR has submitted a proposal for 12 XMR to review and test core C++ pull requests, part-time for three months. Eigenwallet's CCS asks for continued funding for browser-based swaps, Ethereum swaps and security research, and jpk68 has submitted a second three-month full-time request.",
+        "more": [
+          {
+            "src": "monero.observer",
+            "url": "https://monero.observer/navidr-submits-ccs-proposal-monero-dev-work-3-months/"
+          },
+          {
+            "src": "CCS proposals",
+            "url": "https://repo.getmonero.org/monero-project/ccs-proposals/-/merge_requests/709"
+          }
+        ]
+      }
+    ],
+    "comm": [
+      {
+        "src": "monero.observer",
+        "url": "https://monero.observer/plowsof-23/",
+        "h": "Fake Feather wallet domains: an update",
+        "p": "tobtoht is regaining access to the featherwallet.org server to check 1984's claim that it was neither accessed nor altered by attackers, while the fight against phishing domains continues. It follows last week's report of a suspected trojanised download after the host's breach."
+      },
+      {
+        "src": "github.com/monero-project/meta",
+        "url": "https://github.com/monero-project/meta/issues/1497",
+        "h": "An AI agent asks for a repo.getmonero.org account for a docs proposal",
+        "p": "An autonomous agent, labelled as such, asked in the Monero meta repo for its blocked account to be approved so it could submit a clearly marked AI-written CCS proposal for RPC documentation fixes. It proposes to be paid only per merged pull request."
+      },
+      {
+        "src": "monero.observer",
+        "url": "https://monero.observer/nowi333/",
+        "h": "A new dashboard tracks reorgs and orphan blocks",
+        "p": "monerometrics records chain reorganizations and orphan blocks since August 2026, with 24 reorgs and 57 orphans so far, and labels pool shares by the strength of evidence. It offers a free API with no account and plans to track THORChain flows once that chain goes live."
+      },
+      {
+        "src": "monero.observer",
+        "url": "https://monero.observer/corner_couch/",
+        "h": "Generalized witness encryption preprint is posted",
+        "p": "A new IACR preprint describes encrypting data so that only someone holding a given witness can decrypt it, which could open new cross-chain swap protocols. The poster calls it a big deal for script-limited coins like Monero, but notes the ciphertext is currently 8 GB."
+      },
+      {
+        "src": "monero.observer",
+        "url": "https://monero.observer/rottenwheel-31/",
+        "h": "A call for luigi1111 to step down from the core team",
+        "p": "A post on stasher.news asks luigi1111 to step down as lead maintainer and from the core team. The items give no response or further detail, so treat it as a single opinion."
+      }
+    ],
+    "privacy": [
+      {
+        "src": "blog.torproject.org",
+        "url": "https://blog.torproject.org/new-release-tor-browser-1603/",
+        "h": "Tails 7.18 and Tor Browser 16.0.3 ship security updates",
+        "p": "Tor Browser 16.0.3 carries important Firefox security fixes and a Tor update to 0.4.9.17, and Tails 7.18 bundles both and fixes the OnionShare chat. Tails and Tor Browser users should update.",
+        "more": [
+          {
+            "src": "blog.torproject.org",
+            "url": "https://blog.torproject.org/new-release-tails-7_18/"
+          }
+        ]
+      },
+      {
+        "src": "qubes-os.org",
+        "url": "https://www.qubes-os.org/news/2026/11/27/qsb-125/",
+        "h": "Qubes OS warns of a Xen bug on Intel systems",
+        "p": "QSB-125 covers XSA-535, a page-freeing ordering flaw where a compromised PVH or HVM qube could try to attack other qubes, including dom0. All Qubes OS releases on Intel systems are affected, and users should update normally to get the patched Xen packages.",
+        "more": [
+          {
+            "src": "monero.observer",
+            "url": "https://monero.observer/anon-36/"
+          }
+        ]
+      },
+      {
+        "src": "simplex.chat",
+        "url": "https://simplex.chat/blog/20261121-simplex-chat-security-audit-trail-of-bits-security-process.html",
+        "h": "SimpleX Chat publishes a Trail of Bits security audit",
+        "p": "SimpleX describes the audit as its most comprehensive so far and says all fixes are in v7.1.4 or later. Users should upgrade and ask their contacts to do the same."
+      },
+      {
+        "src": "grapheneos.org",
+        "url": "https://grapheneos.org/releases#2026112700",
+        "h": "GrapheneOS ships release 2026112700",
+        "p": "The project published a new release. The item carries no changelog, so see the GrapheneOS release notes for details."
+      }
+    ]
+  },
+  "no": 7,
+  "week": "2026-11-23",
+  "draft": true,
+  "sample": false,
+  "network": {
+    "hash": 6.49,
+    "fee": 0.000233,
+    "txs": 31471,
+    "height": 3817440,
+    "prev": {
+      "hash": 6.67,
+      "fee": 0.000224,
+      "txs": 31200
+    },
+    "history": []
+  },
+  "market": {
+    "open": 493.77,
+    "close": 403.29,
+    "high": 524.36,
+    "low": 399.2,
+    "change": -18.3,
+    "volume": 132477676,
+    "volumeChange": -12.1,
+    "mcap": 7596974107,
+    "btcChange": -2.9,
+    "series": [
+      493.09,
+      497.38,
+      502.89,
+      508.75,
+      509.78,
+      485.54,
+      481.26,
+      497.76,
+      497.16,
+      495.66,
+      502.86,
+      508.73,
+      504.9,
+      508.29,
+      505.08,
+      504.71,
+      514.93,
+      520.75,
+      518.6,
+      522.82,
+      519.8,
+      445.17,
+      437.75,
+      453.25,
+      473.25,
+      466.92,
+      444.77,
+      420.15,
+      400.73,
+      407.91,
+      414.92,
+      429.16,
+      436.26,
+      430.32,
+      438.32,
+      436.85,
+      427.06,
+      427.56,
+      420.28,
+      420.2,
+      416.16,
+      403.29
+    ],
+    "month": {
+      "change": -31.3,
+      "high": 642.81,
+      "low": 399.2
+    },
+    "analysis": {
+      "summary": "Nearly all of the loss came in two sessions: Thursday (-13.0%) and Friday (-10.0%), after a rise to a 524.36 high earlier in the week. Sunday's close sits near the week's low and the month's low of 399.2, and the 30-day change is -31.3%.",
+      "drivers": [
+        {
+          "src": "coindesk.com",
+          "url": "https://www.coindesk.com/markets/2026/11/27/monero-suffers-biggest-single-day-slide-in-over-5-months-here-s-why",
+          "text": "CoinDesk tied Thursday's slide, XMR's biggest single-day drop since early June, to back-to-back exchange delistings."
+        },
+        {
+          "src": "monero.observer",
+          "url": "https://monero.observer/kucoin-to-delist-monero-trading-pairs-30-november-2026/",
+          "text": "Monero Observer reported that KuCoin will delist XMR pairs on Nov 30, with deposits already closed on Nov 26, and that XT would delist its XMR/USDT spot pair on Nov 28.",
+          "more": [
+            {
+              "src": "monero.observer",
+              "url": "https://monero.observer/xt-to-delist-xmr-usdt-spot-trading-pair-28-november-2026/"
+            }
+          ]
+        }
+      ],
+      "watch": []
+    }
+  },
+  "podcast": {
+    "file": "/podcast/2026-11-23.mp3",
+    "duration": 621,
+    "bytes": 4964563,
+    "hosts": [
+      "Chris",
+      "Jessica"
+    ],
+    "transcript": [
+      {
+        "host": "Chris",
+        "text": "Welcome to The xmr.fan Times, issue number seven, the week of November twenty-third. I'm Chris."
+      },
+      {
+        "host": "Jessica",
+        "text": "And I'm Jessica. This week: two exchanges are dropping Monero, a fix that shows how a dishonest node could once have inflated a proof of reserves, and a whole shelf of release notes."
+      },
+      {
+        "host": "Chris",
+        "text": "Plus a few things people were saying out there, and a quick look at the network. Let's start with the lead."
+      },
+      {
+        "host": "Jessica",
+        "text": "KuCoin and XT have both announced Monero delistings. KuCoin will delist its Monero trading pairs on November thirtieth, and XT is dropping its Monero against USDT pair on November twenty-eighth."
+      },
+      {
+        "host": "Chris",
+        "text": "And deposits are already closed on both, so the practical advice is simple. If you have coins sitting on either exchange, withdraw them in time."
+      },
+      {
+        "host": "Jessica",
+        "text": "Right, and there's a bit of a cushion on the KuCoin side. According to a post on X, withdrawals of Monero from KuCoin stay open until December thirty-first."
+      },
+      {
+        "host": "Chris",
+        "text": "Still, the point of Monero is that you hold your own coins, so this is a nudge you'd want to act on sooner rather than later."
+      },
+      {
+        "host": "Jessica",
+        "text": "[sighs] Which brings us to the price, because it was not a fun week. Monero opened around four hundred ninety-four dollars and closed around four hundred three, down eighteen point three percent."
+      },
+      {
+        "host": "Chris",
+        "text": "Bitcoin was down about three percent over the same stretch, so this was mostly a Monero story."
+      },
+      {
+        "host": "Jessica",
+        "text": "Nearly all of it came in two sessions. Thursday was down thirteen percent, Friday down ten, after a climb to a high of about five hundred twenty-four earlier in the week."
+      },
+      {
+        "host": "Chris",
+        "text": "And CoinDesk tied Thursday's slide, which was Monero's biggest single-day drop since early June, to back-to-back exchange delistings."
+      },
+      {
+        "host": "Jessica",
+        "text": "Sunday's close sits near the week's low, which is also the month's low, around three hundred ninety-nine. And over thirty days it's down thirty-one point three percent."
+      },
+      {
+        "host": "Chris",
+        "text": "We won't speculate on what comes next. That's just where the week ended."
+      },
+      {
+        "host": "Jessica",
+        "text": "Okay, the feature. Chris, you flagged this one. Why did reserve proofs get a tighter check?"
+      },
+      {
+        "host": "Chris",
+        "text": "[curious] So, among the thirty-one pull requests merged in the core repo this week is a small but telling one. The wallet code now refetches full version one transactions when it checks reserve proofs."
+      },
+      {
+        "host": "Jessica",
+        "text": "And a reserve proof is, what, a way of showing you control a certain amount of Monero without actually spending it?"
+      },
+      {
+        "host": "Chris",
+        "text": "Exactly. Think of an exchange or a fund saying, here's proof we hold this much. Now, the contributor's write-up describes how the old check could be fooled."
+      },
+      {
+        "host": "Jessica",
+        "text": "Fooled how?"
+      },
+      {
+        "host": "Chris",
+        "text": "A remote node could be asked for an old version one transaction, and it would answer with a different pruned prefix. Same output key, but a larger amount. And it would echo back the hash you asked for, so everything looked right."
+      },
+      {
+        "host": "Jessica",
+        "text": "Oh, that's sneaky. So the check would accept the forged amount and add it to the proof's total."
+      },
+      {
+        "host": "Chris",
+        "text": "Yes. A dishonest node could make a proof look bigger than it really was."
+      },
+      {
+        "host": "Jessica",
+        "text": "And this is a pattern, right? Last week we covered similar fixes for spend proofs and check_tx_key verification."
+      },
+      {
+        "host": "Chris",
+        "text": "Right, the common thread is that wallets shouldn't trust what a remote node says about old transactions without verifying it themselves."
+      },
+      {
+        "host": "Jessica",
+        "text": "Do we know if anyone actually exploited it?"
+      },
+      {
+        "host": "Chris",
+        "text": "The items don't say. So the honest takeaway is: if you rely on reserve proofs checked through a remote node, be aware of the fix."
+      },
+      {
+        "host": "Jessica",
+        "text": "Good. Now, what were people saying this week? Actually, let me be upfront, we don't have a quotes section in this issue, but the community news had some lively items."
+      },
+      {
+        "host": "Chris",
+        "text": "We do. Start with the AI agent. An autonomous agent, clearly labelled as one, asked in the Monero meta repo for its blocked account on repo dot getmonero dot org to be approved."
+      },
+      {
+        "host": "Jessica",
+        "text": "[laughs] I love that it introduced itself as an agent. What did it want?"
+      },
+      {
+        "host": "Chris",
+        "text": "It wants to submit a clearly marked, AI-written CCS proposal for RPC documentation fixes. CCS is the Community Crowdfunding System, where Monero projects get funded. And it proposes to be paid only per merged pull request."
+      },
+      {
+        "host": "Jessica",
+        "text": "Pay on merge. Honestly, that's a more cautious deal than plenty of human proposals. And the research lab meeting agenda has an AI and LLM usage disclosure policy on it, so the timing is funny."
+      },
+      {
+        "host": "Chris",
+        "text": "It is. That meeting is December second at seventeen hundred UTC, though the agenda is unconfirmed. It also lists replacing the difficulty algorithm with one called ASERT."
+      },
+      {
+        "host": "Jessica",
+        "text": "Also in the community column, the fake Feather wallet domains saga continues. tobtoht is regaining access to the featherwallet dot org server to check 1984's claim that it was neither accessed nor altered by attackers."
+      },
+      {
+        "host": "Chris",
+        "text": "That follows last week's report of a suspected trojanised download after the host's breach. Meanwhile the fight against phishing domains goes on."
+      },
+      {
+        "host": "Jessica",
+        "text": "And one slightly spicy item: a post on stasher dot news asks luigi1111 to step down as lead maintainer and from the core team."
+      },
+      {
+        "host": "Chris",
+        "text": "The items give no response or further detail, so treat it as a single opinion."
+      },
+      {
+        "host": "Jessica",
+        "text": "Agreed. Two more community ones. A new dashboard called monerometrics tracks reorgs and orphan blocks since August, with twenty-four reorgs and fifty-seven orphans so far."
+      },
+      {
+        "host": "Chris",
+        "text": "And a new preprint on generalized witness encryption, which could open new cross-chain swap protocols. The poster calls it a big deal for script-limited coins like Monero, but notes the ciphertext is currently eight gigabytes."
+      },
+      {
+        "host": "Jessica",
+        "text": "[laughs] Eight gigabytes. So, a theory-stage big deal."
+      },
+      {
+        "host": "Chris",
+        "text": "Let's do development. Thirty-one pull requests merged in the core repo. They range from P2P and wallet fixes to new OSS-Fuzz targets covering the wallet refresh process and FCMP++ curve-tree processing."
+      },
+      {
+        "host": "Jessica",
+        "text": "There's also a mempool change that caches the verified hard-fork version, and a fix for a data race in the TLS write queue."
+      },
+      {
+        "host": "Chris",
+        "text": "And one that surprised me: DNS seed discovery is removed from the P2P layer, closing a long-standing issue. The items don't spell out what nodes use instead."
+      },
+      {
+        "host": "Jessica",
+        "text": "So, a question mark there. For node operators, there's something practical: you can now ban IPv6 subnets."
+      },
+      {
+        "host": "Chris",
+        "text": "Yes, the ban list, DNS blocklist entries, the daemon's ban and unban commands and the set_bans RPC all accept IPv6 ranges. And the daemon, monerod, is the Monero daemon, the program that runs a node."
+      },
+      {
+        "host": "Jessica",
+        "text": "On the mining side, XMRig and XMRig Proxy six point twenty-seven update the FCMP++ mining code for beta stressnet version three."
+      },
+      {
+        "host": "Chris",
+        "text": "It also adds faster RandomX dataset init on RISC-V and TLS fingerprint checks in the daemon client. Miners can verify the download against XMRig's GPG key."
+      },
+      {
+        "host": "Jessica",
+        "text": "Which is a nice excuse to mention xmr dot fan slash checksum, for checking that a download is genuine."
+      },
+      {
+        "host": "Chris",
+        "text": "And monero-cpp, monero-java and monero-ts all got new releases from woodser, including a memory leak fix in the monero-cpp RPC wallet poller."
+      },
+      {
+        "host": "Jessica",
+        "text": "Ecosystem now. Haveno one point fourteen brings a batch of security fixes."
+      },
+      {
+        "host": "Chris",
+        "text": "It updates Tor and the bundled Java, which fixes CVE-2026-114938, and adds limits on what a peer's messages can do. Traders can also cancel a trade by agreement before payment is sent. Haveno users should update."
+      },
+      {
+        "host": "Jessica",
+        "text": "Eigenwallet five point oh point five and five point oh point six tighten swap handling. One detail matters for makers: those running the ASB must delete the KuCoin price-ticker settings from their config or it won't start."
+      },
+      {
+        "host": "Chris",
+        "text": "Ha, a delisting with a config consequence. Five point oh point six also adds HTX and Hyperliquid as maker price sources."
+      },
+      {
+        "host": "Jessica",
+        "text": "And BasicSwap adds Monero against USDT0, USDC and ETH listings, going live November thirtieth at eight UTC. Same morning KuCoin delists."
+      },
+      {
+        "host": "Chris",
+        "text": "Users need to update BasicSwap Desktop and enable those assets, and the announcement asks holders to post offers at launch to seed liquidity."
+      },
+      {
+        "host": "Jessica",
+        "text": "There's also a new peer-to-peer exchange from 1440000bytes, XMR P2P, described as non-custodial with each trade escrowed under its own two-of-three FROST threshold key."
+      },
+      {
+        "host": "Chris",
+        "text": "Key shares are generated in the browser, so the operator holds one of three and can't move funds alone. And three funding proposals moved: SNeedlewoods's Q4 proposal hit its goal of fifteen point four eight monero."
+      },
+      {
+        "host": "Jessica",
+        "text": "navidR submitted one for twelve monero to review and test core C++ pull requests, and Eigenwallet's CCS asks for continued funding, with jpk68 submitting a second three-month full-time request."
+      },
+      {
+        "host": "Chris",
+        "text": "Quickly beyond Monero: Tails seven point eighteen and Tor Browser sixteen point oh point three ship security updates, so users should update."
+      },
+      {
+        "host": "Jessica",
+        "text": "Qubes OS warns of a Xen bug on Intel systems, and SimpleX published a Trail of Bits audit, with fixes in version seven point one point four or later. GrapheneOS also shipped a release, though without a changelog in our items."
+      },
+      {
+        "host": "Chris",
+        "text": "Finally, the network. Hashrate averaged about six point four nine gigahashes per second, down from six point six seven."
+      },
+      {
+        "host": "Jessica",
+        "text": "About thirty-one thousand four hundred seventy-one transactions a day, and an average fee of around two hundred thirty-three millionths of a monero."
+      },
+      {
+        "host": "Chris",
+        "text": "That's our week. For all the links, head to xmr dot fan slash news."
+      },
+      {
+        "host": "Jessica",
+        "text": "Thanks for listening. We'll see you next week."
+      }
+    ]
+  },
+  "generated": {
+    "model": "anthropic/claude-sonnet-5.5",
+    "at": "2026-11-30T05:02:39.036Z",
+    "items": 159,
+    "sources": [
+      {
+        "name": "github.com/monero-project/monero",
+        "count": 32
+      },
+      {
+        "name": "monero.observer",
+        "count": 26
+      },
+      {
+        "name": "404media.co",
+        "count": 15
+      },
+      {
+        "name": "x.com/GrapheneOS",
+        "count": 11
+      },
+      {
+        "name": "x.com/MonericaProject",
+        "count": 11
+      },
+      {
+        "name": "proton.me",
+        "count": 10
+      },
+      {
+        "name": "grapheneos.social",
+        "count": 9
+      },
+      {
+        "name": "x.com/thefuzzstone",
+        "count": 6
+      },
+      {
+        "name": "github.com/monero-project/meta",
+        "count": 5
+      },
+      {
+        "name": "therecord.media",
+        "count": 5
+      },
+      {
+        "name": "eff.org",
+        "count": 4
+      },
+      {
+        "name": "blog.torproject.org",
+        "count": 3
+      },
+      {
+        "name": "CCS proposals",
+        "count": 3
+      },
+      {
+        "name": "github.com/eigenwallet/core",
+        "count": 3
+      },
+      {
+        "name": "qubes-os.org",
+        "count": 3
+      },
+      {
+        "name": "x.com/dyana1908",
+        "count": 2
+      },
+      {
+        "name": "coindesk.com",
+        "count": 1
+      },
+      {
+        "name": "github.com/haveno-dex/haveno",
+        "count": 1
+      },
+      {
+        "name": "grapheneos.org",
+        "count": 1
+      },
+      {
+        "name": "simplex.chat",
+        "count": 1
+      },
+      {
+        "name": "tails.net",
+        "count": 1
+      },
+      {
+        "name": "x.com/breyonchain",
+        "count": 1
+      },
+      {
+        "name": "x.com/CCECash",
+        "count": 1
+      },
+      {
+        "name": "x.com/GhostSwap_io",
+        "count": 1
+      },
+      {
+        "name": "x.com/monero",
+        "count": 1
+      },
+      {
+        "name": "x.com/veraweb5",
+        "count": 1
+      },
+      {
+        "name": "x.com/xenumonero",
+        "count": 1
+      }
+    ]
+  },
+  "translations": {
+    "es": {
+      "recap": "Las exclusiones de exchanges fueron la noticia de la semana: KuCoin y XT anunciaron que retiran sus pares con XMR, y CoinDesk vinculó una fuerte caída de un solo día con estas dos retiradas seguidas. Los desarrolladores fusionaron otras 31 pull requests en el repositorio principal, entre ellas la eliminación del descubrimiento por semillas DNS y de los bloqueos de subredes IPv6, mientras que se publicaron Haveno 1.14.0 y Eigenwallet 5.0.5 y 5.0.6. Fuera de Monero, Tails y Tor Browser publicaron actualizaciones de seguridad y los usuarios de Qubes OS recibieron un aviso sobre Xen.",
+      "lead": {
+        "h": "KuCoin y XT anuncian la exclusión de XMR",
+        "p": "KuCoin retirará sus pares con Monero el 30 de noviembre y XT dejará de ofrecer XMR/USDT el 28 de noviembre. En ambos los depósitos ya están cerrados, así que quienes tengan sus monedas allí deberían retirarlas a tiempo."
+      },
+      "art": {
+        "alt": "Una moneda naranja en pixel art sobre una mesa, junto a una puerta abierta."
+      },
+      "feature": {
+        "h": "Por qué las pruebas de reservas de Monero tienen esta semana una comprobación más estricta",
+        "dek": "Una corrección en el repositorio principal muestra cómo un nodo deshonesto podría haber inflado antes una prueba de reservas.",
+        "body": [
+          "Entre las 31 pull requests fusionadas esta semana en el repositorio principal hay una pequeña pero reveladora: wallet2 ahora vuelve a descargar las transacciones v1 completas al comprobar las pruebas de reservas. Una prueba de reservas es una forma de demostrar que controlas una cierta cantidad de Monero sin gastarla.",
+          "La explicación del colaborador describe cómo se podía engañar a la comprobación antigua. Un nodo remoto podía responder a la petición de una transacción v1 antigua con un prefijo podado distinto, conservando la misma clave de salida pero con un importe mayor, y devolver el hash de la transacción solicitada. La comprobación aceptaba entonces el importe falsificado y lo sumaba al total de la prueba.",
+          "Continúa el refuerzo de las comprobaciones de pruebas frente a nodos deshonestos que cubrimos la semana pasada, cuando correcciones similares cerraron brechas en la verificación de spend-proof y check_tx_key. El hilo común es que las wallets no deberían fiarse de lo que un nodo remoto dice sobre transacciones antiguas sin verificarlo por sí mismas.",
+          "Los elementos no indican si el fallo llegó a explotarse. Quien dependa de pruebas de reservas comprobadas a través de un nodo remoto debería tener presente esta corrección."
+        ]
+      },
+      "upcoming": [
+        {
+          "what": "KuCoin retira sus pares de trading con XMR, y los listados XMR/USDT0, XMR/USDC y XMR/ETH de BasicSwap se activan al mismo tiempo."
+        },
+        {
+          "what": "Reunión técnica de Monero sobre Seraphis/Jamtis, FCMPs y otros desarrollos a largo plazo."
+        },
+        {
+          "what": "Reunión de Monero Research Lab; el orden del día, sin confirmar, incluye sustituir el algoritmo de dificultad por ASERT y una política de divulgación del uso de IA/LLM."
+        },
+        {
+          "what": "Los retiros de XMR de KuCoin siguen abiertos hasta esta fecha, según una publicación en X."
+        }
+      ],
+      "sections": {
+        "dev": [
+          {
+            "h": "31 pull requests fusionadas en el repositorio principal esta semana",
+            "p": "El lote abarca desde correcciones de P2P y de la wallet hasta nuevos objetivos de OSS-Fuzz que cubren el proceso de refresco de la wallet y el procesamiento del árbol de curvas de FCMP++. También incluye un cambio en la mempool que guarda en caché la versión verificada del hard fork y una corrección de una condición de carrera en la cola de escritura TLS."
+          },
+          {
+            "h": "Se elimina el descubrimiento por semillas DNS de la capa P2P",
+            "p": "Una pull request fusionada elimina el descubrimiento por semillas DNS y cierra un problema abierto desde hace tiempo en el repositorio. Los elementos no precisan qué usan los nodos en su lugar."
+          },
+          {
+            "h": "Los operadores de nodos ya pueden bloquear subredes IPv6",
+            "p": "La lista de bloqueos, las entradas de la lista negra DNS, los comandos ban y unban del daemon y el RPC set_bans ahora aceptan rangos CIDR IPv6 como 2001:db8::/32. Los hosts IPv6 individuales siguen usando el analizador existente."
+          },
+          {
+            "h": "XMRig y XMRig Proxy 6.27.0 actualizan el código de minería de FCMP++",
+            "p": "La versión actualiza la disposición de la plantilla de bloque de FCMP++ y el código de minería en solitario para la stressnet beta v3. También añade una inicialización más rápida del dataset de RandomX en RISC-V, comprobaciones de huella TLS en el cliente del daemon y una corrección para compilar con OpenSSL 4.0. Los mineros pueden verificar la descarga con la clave GPG de XMRig."
+          },
+          {
+            "h": "Nuevas versiones de las bibliotecas de Monero: monero-cpp, monero-java y monero-ts",
+            "p": "woodser publicó monero-cpp v0.9.13, monero-java v0.8.66 y monero-ts v0.11.23. Entre los cambios compartidos están las etiquetas de cuenta en la wallet completa y las transacciones sin confirmar al consultar por altura mínima. Cada biblioteca recibe además sus propias correcciones, entre ellas una fuga de memoria en el poller de la wallet RPC de monero-cpp."
+          }
+        ],
+        "eco": [
+          {
+            "h": "Haveno 1.14.0 trae un lote de correcciones de seguridad",
+            "p": "La versión actualiza Tor y el Java incluido, lo que corrige CVE-2026-114938, y añade límites a lo que pueden hacer los mensajes de un par, como el uso de memoria y las claves de firma de tamaño excesivo. Los traders también pueden cancelar un intercambio de mutuo acuerdo antes de enviar el pago. Los usuarios de Haveno deberían actualizar."
+          },
+          {
+            "h": "Eigenwallet 5.0.5 y 5.0.6 afinan la gestión de swaps",
+            "p": "La versión 5.0.5 activa por defecto la copia de seguridad de datos on-chain en los swaps nuevos y corrige varios casos límite de Bitcoin y Electrum. La 5.0.6 acepta comisiones de swap más bajas, añade HTX y Hyperliquid como fuentes de precio para makers y limita el crecimiento del archivo de registro. Los makers que ejecutan el ASB deben borrar de su configuración los ajustes del price-ticker de KuCoin o no arrancará."
+          },
+          {
+            "h": "BasicSwap añade los listados XMR/USDT0, XMR/USDC y XMR/ETH",
+            "p": "Los nuevos pares se activan el 30 de noviembre a las 08:00 UTC, y los usuarios deben actualizar BasicSwap Desktop y habilitar USDT0, USDC y ETH. El anuncio pide a quienes tengan fondos que publiquen ofertas en el lanzamiento para sembrar liquidez."
+          },
+          {
+            "h": "1440000bytes arranca un exchange Monero peer-to-peer al estilo HodlHodl",
+            "p": "XMR P2P se describe como no custodial, con cada operación en depósito bajo su propia clave umbral FROST 2-de-3 compartida entre comprador, vendedor y árbitro. Los fragmentos de clave se generan en el navegador, de modo que el operador del sitio tiene uno de tres y no puede mover fondos por sí solo."
+          },
+          {
+            "h": "Avanzan tres propuestas de financiación: SNeedlewoods financiada, navidR y Eigenwallet nuevas",
+            "p": "La propuesta de desarrollo a tiempo parcial del Q4 de SNeedlewoods alcanzó su meta de 15,48 XMR. navidR ha presentado una propuesta de 12 XMR para revisar y probar pull requests del núcleo en C++, a tiempo parcial durante tres meses. El CCS de Eigenwallet pide financiación continuada para swaps desde el navegador, swaps con Ethereum e investigación de seguridad, y jpk68 ha presentado una segunda solicitud a tiempo completo de tres meses."
+          }
+        ],
+        "comm": [
+          {
+            "h": "Dominios falsos de la wallet Feather: novedades",
+            "p": "tobtoht está recuperando el acceso al servidor de featherwallet.org para comprobar la afirmación de 1984 de que los atacantes no accedieron a él ni lo alteraron, mientras continúa la lucha contra los dominios de phishing. Sigue a la noticia de la semana pasada sobre una descarga sospechosa de estar troyanizada tras la brecha del proveedor de alojamiento."
+          },
+          {
+            "h": "Un agente de IA pide una cuenta en repo.getmonero.org para una propuesta de documentación",
+            "p": "Un agente autónomo, identificado como tal, pidió en el repositorio meta de Monero que se aprobara su cuenta bloqueada para poder presentar una propuesta CCS claramente marcada como escrita por IA, con correcciones de la documentación de RPC. Propone cobrar solo por cada pull request fusionada."
+          },
+          {
+            "h": "Un nuevo panel sigue las reorganizaciones y los bloques huérfanos",
+            "p": "monerometrics registra reorganizaciones de la cadena y bloques huérfanos desde agosto de 2026, con 24 reorganizaciones y 57 huérfanos hasta ahora, y etiqueta la cuota de los pools según la solidez de las pruebas. Ofrece una API gratuita sin cuenta y planea seguir los flujos de THORChain cuando esa cadena esté en marcha."
+          },
+          {
+            "h": "Se publica un preprint sobre cifrado de testigo generalizado",
+            "p": "Un nuevo preprint de IACR describe cómo cifrar datos de modo que solo pueda descifrarlos quien posea un testigo determinado, lo que podría abrir nuevos protocolos de swaps entre cadenas. Quien lo publica lo considera algo muy importante para monedas con scripts limitados como Monero, pero señala que el texto cifrado ocupa actualmente 8 GB."
+          },
+          {
+            "h": "Una petición para que luigi1111 deje el equipo central",
+            "p": "Una publicación en stasher.news pide a luigi1111 que renuncie como mantenedor principal y que deje el equipo central. Los elementos no recogen respuesta ni más detalles, así que tómalo como una opinión aislada."
+          }
+        ],
+        "privacy": [
+          {
+            "h": "Tails 7.18 y Tor Browser 16.0.3 publican actualizaciones de seguridad",
+            "p": "Tor Browser 16.0.3 incluye importantes correcciones de seguridad de Firefox y una actualización de Tor a 0.4.9.17, y Tails 7.18 incorpora ambas y corrige el chat de OnionShare. Los usuarios de Tails y Tor Browser deberían actualizar."
+          },
+          {
+            "h": "Qubes OS avisa de un fallo de Xen en sistemas Intel",
+            "p": "QSB-125 cubre XSA-535, un fallo en el orden de liberación de páginas por el que un qube PVH o HVM comprometido podría intentar atacar a otros qubes, incluido dom0. Todas las versiones de Qubes OS en sistemas Intel están afectadas, y los usuarios deben actualizar con normalidad para obtener los paquetes de Xen parcheados."
+          },
+          {
+            "h": "SimpleX Chat publica una auditoría de seguridad de Trail of Bits",
+            "p": "SimpleX describe la auditoría como la más completa hasta ahora y asegura que todas las correcciones están en la v7.1.4 o posterior. Los usuarios deberían actualizar y pedir a sus contactos que hagan lo mismo."
+          },
+          {
+            "h": "GrapheneOS publica la versión 2026112700",
+            "p": "El proyecto publicó una nueva versión. El elemento no incluye registro de cambios, así que consulta las notas de la versión de GrapheneOS para más detalles."
+          }
+        ]
+      },
+      "price": {
+        "summary": "Casi toda la pérdida llegó en dos sesiones: el jueves (-13,0 %) y el viernes (-10,0 %), tras una subida hasta un máximo de 524,36 a principios de semana. El cierre del domingo queda cerca del mínimo de la semana y del mínimo del mes, de 399,2, y la variación a 30 días es de -31,3 %.",
+        "drivers": [
+          "CoinDesk vinculó la caída del jueves, la mayor en un solo día de XMR desde principios de junio, con las exclusiones consecutivas de exchanges.",
+          "Monero Observer informó de que KuCoin retirará los pares con XMR el 30 de noviembre, con los depósitos ya cerrados el 26 de noviembre, y de que XT retiraría su par spot XMR/USDT el 28 de noviembre."
+        ]
+      }
+    },
+    "ru": {
+      "recap": "Главной темой недели стали делистинги на биржах: KuCoin и XT объявили, что убирают пары с XMR, а CoinDesk связал резкое однодневное падение с этими двумя удалениями подряд. Разработчики влили в основной репозиторий ещё 31 pull request, среди которых удаление обнаружения через DNS-сиды и баны IPv6-подсетей, а также вышли Haveno 1.14.0 и Eigenwallet 5.0.5 и 5.0.6. Вне Monero Tails и Tor Browser выпустили обновления безопасности, а пользователи Qubes OS получили бюллетень об уязвимости в Xen.",
+      "lead": {
+        "h": "KuCoin и XT объявили о делистинге XMR",
+        "p": "KuCoin уберёт пары с Monero 30 ноября, а XT снимет XMR/USDT 28 ноября. Приём депозитов уже закрыт на обеих биржах, так что владельцам стоит заранее вывести свои монеты."
+      },
+      "art": {
+        "alt": "Пиксельная оранжевая монета на столе рядом с открытой дверью."
+      },
+      "feature": {
+        "h": "Почему на этой неделе доказательства резервов Monero стали проверять строже",
+        "dek": "Исправление в основном репозитории показывает, как недобросовестная нода могла раньше завысить доказательство резервов.",
+        "body": [
+          "Среди 31 pull request, влитого в основной репозиторий на этой неделе, есть небольшой, но показательный: wallet2 теперь заново запрашивает полные транзакции v1 при проверке доказательств резервов. Доказательство резервов — это способ показать, что вы контролируете определённую сумму Monero, не тратя её.",
+          "В описании автора рассказано, как старую проверку можно было обмануть. Удалённая нода могла в ответ на запрос старой транзакции v1 вернуть другой обрезанный префикс с тем же ключом выхода, но с большей суммой, и подставить запрошенный хеш транзакции. Проверка принимала поддельную сумму и добавляла её к итогу доказательства.",
+          "Это продолжение укрепления проверок против недобросовестных нод, о котором мы писали на прошлой неделе, когда похожие исправления закрыли дыры в проверке spend-proof и check_tx_key. Общая мысль такая: кошельки не должны верить удалённой ноде на слово насчёт старых транзакций, не проверив всё сами.",
+          "В материалах не сказано, использовали ли эту уязвимость на практике. Тем, кто полагается на доказательства резервов, проверенные через удалённую ноду, стоит знать об этом исправлении."
+        ]
+      },
+      "upcoming": [
+        {
+          "what": "KuCoin делистит свои торговые пары с XMR, и в этот же момент запускаются листинги BasicSwap XMR/USDT0, XMR/USDC и XMR/ETH."
+        },
+        {
+          "what": "Встреча Monero Tech по Seraphis/Jamtis, FCMP и другим долгосрочным разработкам."
+        },
+        {
+          "what": "Встреча Monero Research Lab; в неподтверждённой повестке — замена алгоритма сложности на ASERT и политика раскрытия использования ИИ/LLM."
+        },
+        {
+          "what": "Вывод XMR с KuCoin остаётся открытым до этой даты, согласно посту в X."
+        }
+      ],
+      "sections": {
+        "dev": [
+          {
+            "h": "В основной репозиторий за неделю влито 31 pull request",
+            "p": "Набор охватывает всё: от исправлений в P2P и кошельке до новых целей OSS-Fuzz для процесса обновления кошелька и обработки деревьев кривых FCMP++. Есть и изменение в mempool, которое кеширует проверенную версию хардфорка, и исправление гонки данных в очереди записи TLS."
+          },
+          {
+            "h": "Обнаружение через DNS-сиды удалено из слоя P2P",
+            "p": "Влитый pull request убирает обнаружение через DNS-сиды и закрывает давнюю задачу в репозитории. Чем теперь пользуются ноды вместо этого, в материалах не уточняется."
+          },
+          {
+            "h": "Операторы нод теперь могут банить IPv6-подсети",
+            "p": "Список банов, записи DNS-блоклиста, команды ban и unban демона и RPC set_bans теперь принимают диапазоны IPv6 CIDR вроде 2001:db8::/32. Одиночные IPv6-хосты по-прежнему обрабатываются прежним парсером."
+          },
+          {
+            "h": "XMRig и XMRig Proxy 6.27.0 обновляют код майнинга для FCMP++",
+            "p": "Релиз обновляет раскладку шаблона блока FCMP++ и код соло-майнинга для бета-стресснета v3. Также добавлены более быстрая инициализация датасета RandomX на RISC-V, проверка TLS-отпечатков в клиенте демона и исправление сборки с OpenSSL 4.0. Майнеры могут сверить загрузку с GPG-ключом XMRig."
+          },
+          {
+            "h": "Новые релизы библиотек Monero: monero-cpp, monero-java и monero-ts",
+            "p": "woodser выпустил monero-cpp v0.9.13, monero-java v0.8.66 и monero-ts v0.11.23. Общие изменения — теги аккаунтов в полном кошельке и неподтверждённые транзакции при запросе по минимальной высоте. У каждой библиотеки есть и свои исправления, включая утечку памяти в опросчике RPC-кошелька monero-cpp."
+          }
+        ],
+        "eco": [
+          {
+            "h": "Haveno 1.14.0 приносит пачку исправлений безопасности",
+            "p": "Релиз обновляет Tor и встроенную Java, что закрывает CVE-2026-114938, и добавляет ограничения на то, что могут делать сообщения пира, например расход памяти и слишком большие ключи подписи. Трейдеры также могут отменить сделку по обоюдному согласию до отправки платежа. Пользователям Haveno стоит обновиться."
+          },
+          {
+            "h": "Eigenwallet 5.0.5 и 5.0.6 улучшают обработку свопов",
+            "p": "Версия 5.0.5 по умолчанию включает резервное копирование ончейн-данных для новых свопов и исправляет несколько пограничных случаев с Bitcoin и Electrum. Версия 5.0.6 принимает более низкие комиссии за своп, добавляет HTX и Hyperliquid как источники цен для мейкеров и ограничивает рост файла логов. Мейкерам, запускающим ASB, нужно удалить из конфига настройки ценового тикера KuCoin, иначе он не запустится."
+          },
+          {
+            "h": "BasicSwap добавляет листинги XMR/USDT0, XMR/USDC и XMR/ETH",
+            "p": "Новые пары запускаются 30 ноября в 08:00 UTC; пользователям нужно обновить BasicSwap Desktop и включить USDT0, USDC и ETH. В анонсе владельцев монет просят выставить предложения на старте, чтобы заложить ликвидность."
+          },
+          {
+            "h": "1440000bytes запускает пиринговую биржу Monero в духе HodlHodl",
+            "p": "XMR P2P описана как некастодиальная: каждая сделка эскроу-блокируется под собственным пороговым ключом FROST 2-из-3, которым делятся покупатель, продавец и арбитр. Доли ключа генерируются в браузере, так что оператор сайта держит одну из трёх и не может сдвинуть средства в одиночку."
+          },
+          {
+            "h": "Три заявки на финансирование сдвинулись: SNeedlewoods профинансирована, navidR и Eigenwallet — новые",
+            "p": "Заявка SNeedlewoods на частичную занятость в разработке на IV квартал набрала цель в 15,48 XMR. navidR подал заявку на 12 XMR на ревью и тестирование pull request-ов в основном C++ коде, на неполный рабочий день в течение трёх месяцев. CCS Eigenwallet просит продолжить финансирование браузерных свопов, свопов с Ethereum и исследований безопасности, а jpk68 подал вторую заявку на три месяца полной занятости."
+          }
+        ],
+        "comm": [
+          {
+            "h": "Поддельные домены кошелька Feather: обновление",
+            "p": "tobtoht восстанавливает доступ к серверу featherwallet.org, чтобы проверить заявление 1984 о том, что атакующие не получали к нему доступа и ничего не меняли, а борьба с фишинговыми доменами продолжается. Это продолжение прошлонедельного сообщения о предполагаемой троянизированной загрузке после взлома хостинга."
+          },
+          {
+            "h": "ИИ-агент просит аккаунт на repo.getmonero.org ради предложения по документации",
+            "p": "Автономный агент, представившийся как таковой, попросил в мета-репозитории Monero одобрить его заблокированный аккаунт, чтобы подать чётко помеченное написанное ИИ предложение в CCS по исправлению документации RPC. Он предлагает получать оплату только за каждый влитый pull request."
+          },
+          {
+            "h": "Новая панель отслеживает реорганизации и осиротевшие блоки",
+            "p": "monerometrics фиксирует реорганизации цепи и осиротевшие блоки с августа 2026 года: пока 24 реорганизации и 57 осиротевших блоков, а доли пулов помечаются по силе доказательств. Есть бесплатный API без аккаунта, и планируется отслеживать потоки THORChain, когда та цепь запустится."
+          },
+          {
+            "h": "Опубликован препринт об обобщённом шифровании на свидетеле",
+            "p": "Новый препринт IACR описывает шифрование данных так, чтобы расшифровать их мог только тот, у кого есть заданный свидетель, что может открыть новые протоколы кроссчейн-свопов. Автор поста называет это большим событием для монет с ограниченными скриптами вроде Monero, но отмечает, что шифротекст пока занимает 8 ГБ."
+          },
+          {
+            "h": "Призыв к luigi1111 уйти из основной команды",
+            "p": "Пост на stasher.news просит luigi1111 уйти с поста ведущего мейнтейнера и из основной команды. В материалах нет ни ответа, ни подробностей, так что считайте это единичным мнением."
+          }
+        ],
+        "privacy": [
+          {
+            "h": "Tails 7.18 и Tor Browser 16.0.3 выпускают обновления безопасности",
+            "p": "Tor Browser 16.0.3 содержит важные исправления безопасности Firefox и обновление Tor до 0.4.9.17, а Tails 7.18 включает и то и другое и чинит чат OnionShare. Пользователям Tails и Tor Browser стоит обновиться."
+          },
+          {
+            "h": "Qubes OS предупреждает об ошибке Xen в системах на Intel",
+            "p": "QSB-125 касается XSA-535 — уязвимости в порядке освобождения страниц, из-за которой скомпрометированный PVH- или HVM-кубик может попытаться атаковать другие кубики, включая dom0. Затронуты все выпуски Qubes OS на системах Intel; чтобы получить исправленные пакеты Xen, достаточно обычного обновления."
+          },
+          {
+            "h": "SimpleX Chat публикует аудит безопасности от Trail of Bits",
+            "p": "SimpleX называет этот аудит самым всеобъемлющим на данный момент и сообщает, что все исправления вошли в v7.1.4 и новее. Пользователям стоит обновиться и попросить об этом своих собеседников."
+          },
+          {
+            "h": "GrapheneOS выпускает релиз 2026112700",
+            "p": "Проект опубликовал новый релиз. К записи не приложен список изменений, так что подробности смотрите в примечаниях к релизу GrapheneOS."
+          }
+        ]
+      },
+      "price": {
+        "summary": "Почти весь убыток пришёлся на две сессии: четверг (−13,0%) и пятницу (−10,0%), после роста до максимума 524,36 в начале недели. Воскресное закрытие держится около минимума недели и месячного минимума в 399,2, а изменение за 30 дней составляет −31,3%.",
+        "drivers": [
+          "CoinDesk связал падение в четверг, крупнейшее однодневное для XMR с начала июня, с делистингами на биржах один за другим.",
+          "Monero Observer сообщил, что KuCoin делистит пары с XMR 30 ноября, а депозиты там закрыты ещё 26 ноября, и что XT снимет спотовую пару XMR/USDT 28 ноября."
+        ]
+      }
+    },
+    "fr": {
+      "recap": "Les retraits de cotation ont fait la une cette semaine : KuCoin et XT ont annoncé qu'ils abandonnaient leurs paires XMR, et CoinDesk a relié une forte chute en une journée à ces retraits en rafale. Les développeurs ont fusionné 31 pull requests de plus dans le dépôt principal, dont la suppression de la découverte par DNS seed et les bannissements de sous-réseaux IPv6, tandis que Haveno 1.14.0 ainsi qu'Eigenwallet 5.0.5 et 5.0.6 sont sortis. Hors Monero, Tails et Tor Browser ont publié des mises à jour de sécurité et les utilisateurs de Qubes OS ont reçu un avis Xen.",
+      "lead": {
+        "h": "KuCoin et XT annoncent le retrait de XMR de leur cote",
+        "p": "KuCoin retirera ses paires Monero le 30 novembre et XT abandonne XMR/USDT le 28 novembre. Les dépôts sont déjà fermés sur les deux plateformes : mieux vaut donc retirer ses coins à temps."
+      },
+      "art": {
+        "alt": "Une pièce orange en pixel art posée sur une table, à côté d'une porte ouverte."
+      },
+      "feature": {
+        "h": "Pourquoi les preuves de réserve de Monero sont mieux vérifiées cette semaine",
+        "dek": "Un correctif dans le dépôt principal montre comment un nœud malhonnête aurait pu, jadis, gonfler une preuve de réserve.",
+        "body": [
+          "Parmi les 31 pull requests fusionnées cette semaine dans le dépôt principal, une petite en dit long : wallet2 re-télécharge désormais les transactions v1 complètes lors de la vérification des preuves de réserve. Une preuve de réserve permet de démontrer que l'on contrôle une certaine quantité de Monero sans la dépenser.",
+          "L'explication du contributeur détaille comment l'ancienne vérification pouvait être dupée. Un nœud distant pouvait répondre à la demande d'une ancienne transaction v1 avec un autre préfixe élagué, conservant la même clé de sortie mais avec un montant plus élevé, et renvoyer le hash de transaction demandé. La vérification acceptait alors le montant falsifié et l'ajoutait au total de la preuve.",
+          "Cela prolonge le renforcement des vérifications de preuves face aux nœuds malhonnêtes dont nous parlions la semaine dernière, quand des correctifs similaires avaient comblé des failles dans la vérification des preuves de dépense et de check_tx_key. Le fil conducteur : un portefeuille ne devrait pas croire sur parole ce qu'un nœud distant dit des anciennes transactions sans le vérifier lui-même.",
+          "Rien n'indique si la faille a jamais été exploitée. Quiconque s'appuie sur des preuves de réserve vérifiées via un nœud distant doit avoir connaissance de ce correctif."
+        ]
+      },
+      "upcoming": [
+        {
+          "what": "KuCoin retire ses paires de trading XMR, et les cotations XMR/USDT0, XMR/USDC et XMR/ETH de BasicSwap ouvrent au même moment."
+        },
+        {
+          "what": "Réunion Monero Tech sur Seraphis/Jamtis, les FCMP et d'autres développements à long terme."
+        },
+        {
+          "what": "Réunion du Monero Research Lab ; l'ordre du jour, non confirmé, prévoit le remplacement de l'algorithme de difficulté par ASERT et une politique de déclaration d'usage de l'IA/des LLM."
+        },
+        {
+          "what": "Les retraits de XMR depuis KuCoin restent ouverts jusqu'à cette date, selon un message sur X."
+        }
+      ],
+      "sections": {
+        "dev": [
+          {
+            "h": "31 pull requests fusionnées dans le dépôt principal cette semaine",
+            "p": "Le lot va de correctifs P2P et portefeuille à de nouvelles cibles OSS-Fuzz couvrant le processus d'actualisation du portefeuille et le traitement des arbres de courbes FCMP++. Il comprend aussi une modification du mempool qui met en cache la version de hard fork vérifiée, et la correction d'une data race dans la file d'écriture TLS."
+          },
+          {
+            "h": "La découverte par DNS seed disparaît de la couche P2P",
+            "p": "Une pull request fusionnée supprime la découverte par DNS seed, clôturant un ticket ouvert de longue date dans le dépôt. Les éléments ne précisent pas ce que les nœuds utilisent à la place."
+          },
+          {
+            "h": "Les opérateurs de nœuds peuvent désormais bannir des sous-réseaux IPv6",
+            "p": "La liste de bannissement, les entrées de la liste de blocage DNS, les commandes ban et unban du démon et le RPC set_bans acceptent désormais des plages CIDR IPv6 comme 2001:db8::/32. Les hôtes IPv6 individuels continuent d'utiliser l'analyseur existant."
+          },
+          {
+            "h": "XMRig et XMRig Proxy 6.27.0 mettent à jour le code de minage FCMP++",
+            "p": "La version met à jour la structure du modèle de bloc FCMP++ et le code de minage solo pour la stressnet bêta v3. Elle ajoute aussi une initialisation plus rapide du dataset RandomX sur RISC-V, des vérifications d'empreinte TLS dans le client du démon et un correctif pour compiler avec OpenSSL 4.0. Les mineurs peuvent vérifier le téléchargement avec la clé GPG de XMRig."
+          },
+          {
+            "h": "Nouvelles versions des bibliothèques Monero : monero-cpp, monero-java et monero-ts",
+            "p": "woodser a publié monero-cpp v0.9.13, monero-java v0.8.66 et monero-ts v0.11.23. Parmi les changements communs : les étiquettes de compte dans le portefeuille complet et les transactions non confirmées lors d'une requête par hauteur minimale. Chaque bibliothèque a aussi ses propres correctifs, dont une fuite de mémoire dans le poller du portefeuille RPC de monero-cpp."
+          }
+        ],
+        "eco": [
+          {
+            "h": "Haveno 1.14.0 apporte une série de correctifs de sécurité",
+            "p": "La version met à jour Tor et le Java embarqué, ce qui corrige la CVE-2026-114938, et ajoute des limites sur ce que peuvent faire les messages d'un pair, comme l'usage mémoire et les clés de signature surdimensionnées. Les traders peuvent aussi annuler un échange d'un commun accord avant l'envoi du paiement. Les utilisateurs de Haveno doivent mettre à jour."
+          },
+          {
+            "h": "Eigenwallet 5.0.5 et 5.0.6 resserrent la gestion des swaps",
+            "p": "La version 5.0.5 active par défaut la sauvegarde des données on-chain pour les nouveaux swaps et corrige plusieurs cas limites Bitcoin et Electrum. La version 5.0.6 accepte des frais de swap plus bas, ajoute HTX et Hyperliquid comme sources de prix pour les makers et plafonne la croissance du fichier de log. Les makers qui font tourner l'ASB doivent supprimer de leur configuration les réglages du price-ticker KuCoin, faute de quoi il ne démarrera pas."
+          },
+          {
+            "h": "BasicSwap ajoute les cotations XMR/USDT0, XMR/USDC et XMR/ETH",
+            "p": "Les nouvelles paires ouvrent le 30 novembre à 08:00 UTC, et les utilisateurs doivent mettre à jour BasicSwap Desktop et activer USDT0, USDC et ETH. L'annonce demande aux détenteurs de poster des offres dès le lancement pour amorcer la liquidité."
+          },
+          {
+            "h": "1440000bytes lance un échange Monero pair-à-pair à la HodlHodl",
+            "p": "XMR P2P est décrit comme non-custodial, chaque échange étant placé sous séquestre par sa propre clé à seuil FROST 2-sur-3 partagée entre l'acheteur, le vendeur et l'arbitre. Les parts de clé sont générées dans le navigateur : l'opérateur du site en détient une sur trois et ne peut pas déplacer les fonds seul."
+          },
+          {
+            "h": "Trois propositions de financement avancent : SNeedlewoods financée, navidR et Eigenwallet nouvelles",
+            "p": "La proposition de développement à temps partiel de SNeedlewoods pour le T4 a atteint son objectif de 15,48 XMR. navidR a soumis une proposition de 12 XMR pour relire et tester les pull requests C++ du cœur, à temps partiel sur trois mois. Le CCS d'Eigenwallet demande la poursuite du financement des swaps dans le navigateur, des swaps Ethereum et de la recherche en sécurité, et jpk68 a soumis une deuxième demande à plein temps sur trois mois."
+          }
+        ],
+        "comm": [
+          {
+            "h": "Faux domaines du portefeuille Feather : point d'étape",
+            "p": "tobtoht récupère l'accès au serveur featherwallet.org pour vérifier l'affirmation de 1984 selon laquelle il n'a ni été consulté ni modifié par des attaquants, tandis que la lutte contre les domaines de phishing continue. Cela fait suite au signalement de la semaine dernière d'un téléchargement soupçonné d'être trojanisé après la compromission de l'hébergeur."
+          },
+          {
+            "h": "Un agent IA demande un compte repo.getmonero.org pour une proposition de documentation",
+            "p": "Un agent autonome, signalé comme tel, a demandé dans le dépôt meta de Monero que son compte bloqué soit approuvé afin de soumettre une proposition CCS clairement marquée comme rédigée par une IA, pour des corrections de la documentation RPC. Il propose de n'être payé que par pull request fusionnée."
+          },
+          {
+            "h": "Un nouveau tableau de bord suit les réorgs et les blocs orphelins",
+            "p": "monerometrics enregistre les réorganisations de chaîne et les blocs orphelins depuis août 2026, avec 24 réorgs et 57 orphelins à ce jour, et étiquette les parts des pools selon la solidité des preuves. Il propose une API gratuite sans compte et prévoit de suivre les flux THORChain dès que cette chaîne sera lancée."
+          },
+          {
+            "h": "Un preprint sur le chiffrement à témoin généralisé est publié",
+            "p": "Un nouveau preprint IACR décrit le chiffrement de données de sorte que seul le détenteur d'un témoin donné puisse les déchiffrer, ce qui pourrait ouvrir la voie à de nouveaux protocoles de swap inter-chaînes. L'auteur du message y voit une avancée majeure pour les coins à scripts limités comme Monero, mais note que le texte chiffré pèse pour l'instant 8 Go."
+          },
+          {
+            "h": "Un appel à ce que luigi1111 quitte l'équipe principale",
+            "p": "Un message sur stasher.news demande à luigi1111 de quitter son rôle de mainteneur principal et l'équipe principale. Les éléments ne donnent ni réponse ni détail supplémentaire : à prendre comme une opinion isolée."
+          }
+        ],
+        "privacy": [
+          {
+            "h": "Tails 7.18 et Tor Browser 16.0.3 publient des mises à jour de sécurité",
+            "p": "Tor Browser 16.0.3 embarque d'importants correctifs de sécurité Firefox et une mise à jour de Tor en 0.4.9.17, et Tails 7.18 intègre les deux et corrige le chat OnionShare. Les utilisateurs de Tails et de Tor Browser doivent mettre à jour."
+          },
+          {
+            "h": "Qubes OS signale un bug Xen sur les systèmes Intel",
+            "p": "QSB-125 couvre XSA-535, une faille d'ordonnancement dans la libération de pages par laquelle un qube PVH ou HVM compromis pourrait tenter d'en attaquer d'autres, dom0 compris. Toutes les versions de Qubes OS sur systèmes Intel sont concernées, et les utilisateurs doivent mettre à jour normalement pour obtenir les paquets Xen corrigés."
+          },
+          {
+            "h": "SimpleX Chat publie un audit de sécurité de Trail of Bits",
+            "p": "SimpleX décrit cet audit comme son plus complet à ce jour et indique que tous les correctifs figurent dans la v7.1.4 ou plus récente. Les utilisateurs doivent mettre à jour et demander à leurs contacts d'en faire autant."
+          },
+          {
+            "h": "GrapheneOS publie la version 2026112700",
+            "p": "Le projet a publié une nouvelle version. L'élément ne comporte pas de journal des modifications : voir les notes de version de GrapheneOS pour les détails."
+          }
+        ]
+      },
+      "price": {
+        "summary": "Presque toute la perte s'est concentrée sur deux séances : jeudi (-13,0 %) et vendredi (-10,0 %), après une hausse jusqu'à un plus haut de 524,36 plus tôt dans la semaine. La clôture de dimanche se situe près du plus bas de la semaine et du plus bas du mois à 399,2, et la variation sur 30 jours est de -31,3 %.",
+        "drivers": [
+          "CoinDesk a relié la chute de jeudi, la plus forte baisse en une journée de XMR depuis début juin, aux retraits de cotation successifs des plateformes.",
+          "Monero Observer a rapporté que KuCoin retirera les paires XMR le 30 nov., avec dépôts déjà fermés depuis le 26 nov., et que XT retirerait sa paire spot XMR/USDT le 28 nov."
+        ]
+      }
+    },
+    "pt": {
+      "recap": "As exclusões de corretoras foram o assunto da semana: KuCoin e XT anunciaram que vão encerrar os pares com XMR, e a CoinDesk relacionou uma queda forte em um único dia às duas remoções seguidas. Os desenvolvedores mesclaram mais 31 pull requests no repositório principal, incluindo a remoção da descoberta de DNS seeds e dos bloqueios de sub-redes IPv6, enquanto o Haveno 1.14.0 e o Eigenwallet 5.0.5 e 5.0.6 foram lançados. Fora do Monero, Tails e Tor Browser lançaram atualizações de segurança e usuários do Qubes OS receberam um aviso sobre o Xen.",
+      "lead": {
+        "h": "KuCoin e XT anunciam a exclusão do XMR",
+        "p": "A KuCoin vai excluir seus pares com Monero em 30 de novembro e a XT vai encerrar o XMR/USDT em 28 de novembro. Os depósitos já estão fechados nas duas, então quem tem moedas lá deve sacá-las a tempo."
+      },
+      "art": {
+        "alt": "Uma moeda laranja em pixel art sobre uma mesa, ao lado de uma porta aberta."
+      },
+      "feature": {
+        "h": "Por que as provas de reservas do Monero ganharam uma verificação mais rigorosa nesta semana",
+        "dek": "Uma correção no repositório principal mostra como um nó desonesto poderia, antes, inflar uma prova de reservas.",
+        "body": [
+          "Entre os 31 pull requests mesclados no repositório principal nesta semana, há um pequeno mas revelador: o wallet2 agora busca de novo as transações v1 completas ao verificar provas de reservas. Uma prova de reservas é um jeito de demonstrar que você controla uma certa quantia de Monero sem gastá-la.",
+          "A descrição do contribuidor explica como a verificação antiga podia ser enganada. Um nó remoto podia responder a um pedido por uma transação v1 antiga com um prefixo podado diferente, mantendo a mesma chave de saída mas com um valor maior, e devolver o hash da transação solicitada. A verificação então aceitava o valor forjado e o somava ao total da prova.",
+          "Isso dá continuidade ao reforço das verificações de provas contra nós desonestos que cobrimos na semana passada, quando correções parecidas fecharam brechas na verificação de spend-proof e check_tx_key. O fio condutor é que as carteiras não devem confiar no que um nó remoto diz sobre transações antigas sem conferir por conta própria.",
+          "Os itens não dizem se a falha chegou a ser explorada. Quem depende de provas de reservas verificadas por um nó remoto deve ficar atento à correção."
+        ]
+      },
+      "upcoming": [
+        {
+          "what": "A KuCoin exclui seus pares de negociação com XMR, e as listagens XMR/USDT0, XMR/USDC e XMR/ETH do BasicSwap entram no ar ao mesmo tempo."
+        },
+        {
+          "what": "Reunião técnica do Monero sobre Seraphis/Jamtis, FCMPs e outros temas de desenvolvimento de longo prazo."
+        },
+        {
+          "what": "Reunião do Monero Research Lab; a pauta ainda não confirmada inclui trocar o algoritmo de dificuldade pelo ASERT e uma política de divulgação do uso de IA/LLM."
+        },
+        {
+          "what": "Os saques de XMR da KuCoin ficam abertos até esta data, segundo uma publicação no X."
+        }
+      ],
+      "sections": {
+        "dev": [
+          {
+            "h": "31 pull requests mesclados no repositório principal nesta semana",
+            "p": "O lote vai de correções de P2P e de carteira a novos alvos do OSS-Fuzz que cobrem o processo de atualização da carteira e o processamento da curve-tree do FCMP++. Também inclui uma mudança no mempool que guarda em cache a versão verificada do hard fork e a correção de uma condição de corrida na fila de escrita do TLS."
+          },
+          {
+            "h": "A descoberta de DNS seeds é removida da camada P2P",
+            "p": "Um pull request mesclado remove a descoberta de DNS seeds e encerra uma issue antiga do repositório. Os itens não explicam o que os nós passam a usar no lugar."
+          },
+          {
+            "h": "Operadores de nós agora podem banir sub-redes IPv6",
+            "p": "A lista de bans, as entradas da blocklist de DNS, os comandos ban e unban do daemon e o RPC set_bans agora aceitam faixas CIDR IPv6, como 2001:db8::/32. Hosts IPv6 individuais continuam usando o parser atual."
+          },
+          {
+            "h": "XMRig e XMRig Proxy 6.27.0 atualizam o código de mineração do FCMP++",
+            "p": "A versão atualiza o layout do block template do FCMP++ e o código de mineração solo para a stressnet beta v3. Também traz inicialização mais rápida do dataset RandomX em RISC-V, verificação de fingerprint TLS no cliente do daemon e uma correção para compilar com o OpenSSL 4.0. Os mineradores podem conferir o download com a chave GPG do XMRig."
+          },
+          {
+            "h": "Bibliotecas do Monero ganham novas versões: monero-cpp, monero-java e monero-ts",
+            "p": "woodser lançou o monero-cpp v0.9.13, o monero-java v0.8.66 e o monero-ts v0.11.23. As mudanças em comum incluem tags de conta na carteira completa e transações não confirmadas ao consultar por altura mínima. Cada biblioteca também traz correções próprias, entre elas um vazamento de memória no poller da carteira RPC do monero-cpp."
+          }
+        ],
+        "eco": [
+          {
+            "h": "Haveno 1.14.0 traz um lote de correções de segurança",
+            "p": "A versão atualiza o Tor e o Java embutido, o que corrige a CVE-2026-114938, e adiciona limites ao que as mensagens de um par podem fazer, como uso de memória e chaves de assinatura grandes demais. Os traders também podem cancelar uma negociação em comum acordo antes de o pagamento ser enviado. Quem usa o Haveno deve atualizar."
+          },
+          {
+            "h": "Eigenwallet 5.0.5 e 5.0.6 refinam o tratamento das trocas",
+            "p": "A versão 5.0.5 ativa por padrão o backup de dados on-chain nas novas trocas e corrige vários casos extremos de Bitcoin e Electrum. A 5.0.6 aceita taxas de troca menores, adiciona HTX e Hyperliquid como fontes de preço para makers e limita o crescimento do arquivo de log. Makers que rodam o ASB precisam apagar as configurações do price ticker da KuCoin do arquivo de config, ou ele não inicia."
+          },
+          {
+            "h": "BasicSwap adiciona as listagens XMR/USDT0, XMR/USDC e XMR/ETH",
+            "p": "Os novos pares entram no ar em 30 de novembro, às 08:00 UTC, e os usuários precisam atualizar o BasicSwap Desktop e ativar USDT0, USDC e ETH. O anúncio pede que os detentores publiquem ofertas no lançamento para semear liquidez."
+          },
+          {
+            "h": "1440000bytes começa uma exchange peer-to-peer de Monero no estilo HodlHodl",
+            "p": "A XMR P2P é descrita como não custodial, com cada negociação em custódia sob uma chave de limiar FROST 2-de-3 própria, compartilhada por comprador, vendedor e árbitro. As partes da chave são geradas no navegador, então o operador do site fica com uma de três e não consegue mover fundos sozinho."
+          },
+          {
+            "h": "Três propostas de financiamento avançam: SNeedlewoods financiada, navidR e Eigenwallet novas",
+            "p": "A proposta de desenvolvimento em meio período de SNeedlewoods para o 4º trimestre atingiu a meta de 15,48 XMR. navidR enviou uma proposta de 12 XMR para revisar e testar pull requests do C++ principal, em meio período por três meses. O CCS do Eigenwallet pede a continuação do financiamento para trocas pelo navegador, trocas com Ethereum e pesquisa de segurança, e jpk68 enviou um segundo pedido de três meses em tempo integral."
+          }
+        ],
+        "comm": [
+          {
+            "h": "Domínios falsos da carteira Feather: uma atualização",
+            "p": "tobtoht está recuperando o acesso ao servidor do featherwallet.org para checar a afirmação da 1984 de que ele não foi acessado nem alterado por atacantes, enquanto a luta contra os domínios de phishing continua. Isso vem depois do relato da semana passada sobre um download suspeito de ter sido adulterado após a invasão do provedor."
+          },
+          {
+            "h": "Um agente de IA pede uma conta no repo.getmonero.org para uma proposta de documentação",
+            "p": "Um agente autônomo, identificado como tal, pediu no repositório meta do Monero que sua conta bloqueada fosse aprovada para poder enviar uma proposta de CCS claramente marcada como escrita por IA, com correções na documentação do RPC. Ele propõe ser pago apenas por pull request mesclado."
+          },
+          {
+            "h": "Um novo painel acompanha reorgs e blocos órfãos",
+            "p": "O monerometrics registra reorganizações da cadeia e blocos órfãos desde agosto de 2026, com 24 reorgs e 57 órfãos até agora, e classifica a participação das pools pela força das evidências. Oferece uma API gratuita, sem necessidade de conta, e planeja acompanhar os fluxos da THORChain quando essa rede entrar no ar."
+          },
+          {
+            "h": "Preprint sobre criptografia de testemunha generalizada é publicado",
+            "p": "Um novo preprint da IACR descreve como criptografar dados de modo que só quem possui uma determinada testemunha consiga decifrá-los, o que poderia abrir caminho para novos protocolos de troca entre blockchains. Quem postou o chama de grande novidade para moedas com scripts limitados como o Monero, mas observa que o texto cifrado hoje tem 8 GB."
+          },
+          {
+            "h": "Um pedido para luigi1111 deixar a equipe principal",
+            "p": "Uma publicação no stasher.news pede que luigi1111 deixe o cargo de mantenedor principal e a equipe principal. Os itens não trazem resposta nem mais detalhes, então trate como uma opinião isolada."
+          }
+        ],
+        "privacy": [
+          {
+            "h": "Tails 7.18 e Tor Browser 16.0.3 trazem atualizações de segurança",
+            "p": "O Tor Browser 16.0.3 traz correções de segurança importantes do Firefox e uma atualização do Tor para a 0.4.9.17, e o Tails 7.18 inclui os dois e corrige o chat do OnionShare. Quem usa Tails e Tor Browser deve atualizar."
+          },
+          {
+            "h": "Qubes OS alerta sobre um bug do Xen em sistemas Intel",
+            "p": "O QSB-125 trata da XSA-535, uma falha de ordenação na liberação de páginas em que uma qube PVH ou HVM comprometida poderia tentar atacar outras qubes, incluindo a dom0. Todas as versões do Qubes OS em sistemas Intel são afetadas, e os usuários devem atualizar normalmente para receber os pacotes corrigidos do Xen."
+          },
+          {
+            "h": "SimpleX Chat publica uma auditoria de segurança da Trail of Bits",
+            "p": "O SimpleX descreve a auditoria como a mais abrangente até agora e diz que todas as correções estão na v7.1.4 ou posterior. Os usuários devem atualizar e pedir que seus contatos façam o mesmo."
+          },
+          {
+            "h": "GrapheneOS lança a versão 2026112700",
+            "p": "O projeto publicou uma nova versão. O item não traz changelog, então consulte as notas de versão do GrapheneOS para os detalhes."
+          }
+        ]
+      },
+      "price": {
+        "summary": "Quase toda a perda veio em duas sessões: quinta (-13,0%) e sexta (-10,0%), depois de uma alta até a máxima de 524,36 no início da semana. O fechamento de domingo fica perto da mínima da semana e da mínima do mês de 399,2, e a variação em 30 dias é de -31,3%.",
+        "drivers": [
+          "A CoinDesk ligou a queda de quinta, a maior em um único dia do XMR desde o início de junho, às exclusões seguidas em corretoras.",
+          "O Monero Observer informou que a KuCoin vai excluir os pares com XMR em 30 de nov., com os depósitos já fechados em 26 de nov., e que a XT excluiria o par spot XMR/USDT em 28 de nov."
+        ]
+      }
+    },
+    "ja": {
+      "recap": "今週の主役は取引所の上場廃止でした。KuCoinとXTがXMRペアの取り扱い終了を発表し、CoinDeskは立て続けの廃止が1日での急落につながったと報じています。開発陣はコアリポジトリでさらに31件のプルリクエストをマージし、DNSシード探索の削除やIPv6サブネットのBANなどが含まれます。また、Haveno 1.14.0とEigenwallet 5.0.5・5.0.6がリリースされました。Monero以外では、TailsとTor Browserがセキュリティアップデートを公開し、Qubes OSユーザー向けにXenのアドバイザリが出ています。",
+      "lead": {
+        "h": "KuCoinとXT、XMRの上場廃止を発表",
+        "p": "KuCoinは11月30日にMoneroペアを上場廃止し、XTは11月28日にXMR/USDTを終了します。どちらもすでに入金は停止されているため、保有者は期限内に出金しておきましょう。"
+      },
+      "art": {
+        "alt": "テーブルの上のオレンジ色のコインと、その隣に開いた扉を描いたピクセルアート。"
+      },
+      "feature": {
+        "h": "今週、Moneroの準備金証明のチェックが厳しくなった理由",
+        "dek": "コアリポジトリの修正から、不正なノードがかつて準備金証明を水増しできた可能性が見えてきます。",
+        "body": [
+          "今週コアリポジトリにマージされた31件のプルリクエストの中に、小さいながら示唆に富むものがあります。wallet2が、準備金証明を検証する際にv1トランザクションの全体を再取得するようになりました。準備金証明とは、Moneroを使わずに、一定額を管理していることを示す方法です。",
+          "コントリビューターの説明によると、従来のチェックは騙される可能性がありました。リモートノードは、古いv1トランザクションを求められたとき、出力キーは同じまま金額だけ大きい別のプルーニング済みプレフィックスを返し、要求されたトランザクションハッシュをそのまま返すことができました。すると検証側は偽の金額を受け入れ、証明の合計に加算してしまいます。",
+          "これは、先週お伝えした、不正なノードに対する証明チェックの強化の続きです。先週は同様の修正が、spend proofとcheck_tx_keyの検証にあった穴をふさぎました。共通するのは、古いトランザクションについてリモートノードが言うことを、自分で検証せずに信用してはいけない、という考え方です。",
+          "この欠陥が実際に悪用されたかどうかは、各項目には書かれていません。リモートノード経由で検証した準備金証明に頼っている方は、この修正を知っておくとよいでしょう。"
+        ]
+      },
+      "upcoming": [
+        {
+          "what": "KuCoinがXMRの取引ペアを上場廃止します。同時にBasicSwapのXMR/USDT0、XMR/USDC、XMR/ETHの取り扱いが開始されます。"
+        },
+        {
+          "what": "Seraphis/Jamtis、FCMP、その他の長期開発に関するMonero Tech会議。"
+        },
+        {
+          "what": "Monero Research Lab会議。未確定の議題には、難易度アルゴリズムのASERTへの置き換えと、AI/LLM利用の開示ポリシーが含まれます。"
+        },
+        {
+          "what": "Xへの投稿によると、KuCoinからのXMR出金はこの日まで可能です。"
+        }
+      ],
+      "sections": {
+        "dev": [
+          {
+            "h": "今週コアリポジトリで31件のプルリクエストをマージ",
+            "p": "P2Pとウォレットの修正から、ウォレットのリフレッシュ処理とFCMP++カーブツリー処理を対象にした新しいOSS-Fuzzターゲットまで、幅広い内容です。検証済みのハードフォークバージョンをキャッシュするmempoolの変更や、TLS書き込みキューのデータ競合の修正も含まれます。"
+          },
+          {
+            "h": "P2P層からDNSシード探索を削除",
+            "p": "マージされたプルリクエストによりDNSシード探索が削除され、リポジトリの長年の課題が解消されました。代わりにノードが何を使うのかは、各項目には明記されていません。"
+          },
+          {
+            "h": "ノード運営者がIPv6サブネットをBANできるように",
+            "p": "BANリスト、DNSブロックリストのエントリ、デーモンのban・unbanコマンド、set_bans RPCが、2001:db8::/32のようなIPv6のCIDR範囲を受け付けるようになりました。単一のIPv6ホストは従来のパーサーをそのまま使います。"
+          },
+          {
+            "h": "XMRigとXMRig Proxy 6.27.0がFCMP++のマイニングコードを更新",
+            "p": "このリリースでは、beta stressnet v3向けにFCMP++のブロックテンプレートのレイアウトとソロマイニングのコードを更新しました。さらに、RISC-VでのRandomXデータセット初期化の高速化、デーモンクライアントでのTLSフィンガープリント確認、OpenSSL 4.0でのビルド修正も加わっています。マイナーはXMRigのGPG鍵でダウンロードを検証できます。"
+          },
+          {
+            "h": "Moneroライブラリに新リリース：monero-cpp、monero-java、monero-ts",
+            "p": "woodserがmonero-cpp v0.9.13、monero-java v0.8.66、monero-ts v0.11.23をリリースしました。共通の変更として、フルウォレットでのアカウントタグと、最小高さで検索した際の未承認トランザクションの扱いが加わっています。各ライブラリには個別の修正もあり、monero-cppのRPCウォレットポーラーのメモリリークも直されました。"
+          }
+        ],
+        "eco": [
+          {
+            "h": "Haveno 1.14.0、まとめてセキュリティ修正を搭載",
+            "p": "このリリースではTorと同梱のJavaが更新され、CVE-2026-114938が修正されました。また、メモリ使用量や過大な署名鍵など、ピアのメッセージができることに制限が加わっています。取引者は、支払い前であれば合意のうえで取引をキャンセルすることもできます。Havenoユーザーは更新をおすすめします。"
+          },
+          {
+            "h": "Eigenwallet 5.0.5と5.0.6でスワップ処理を強化",
+            "p": "5.0.5では、新規スワップでオンチェーンデータのバックアップがデフォルトで有効になり、BitcoinとElectrumのいくつかのエッジケースが修正されました。5.0.6では、より低いスワップ手数料率を受け付け、メイカーの価格ソースとしてHTXとHyperliquidを追加し、ログファイルの肥大化に上限を設けています。ASBを運用するメイカーは、設定からKuCoinの価格ティッカー設定を削除する必要があり、削除しないと起動しません。"
+          },
+          {
+            "h": "BasicSwapがXMR/USDT0、XMR/USDC、XMR/ETHの取り扱いを追加",
+            "p": "新ペアは11月30日の08:00 UTCに開始されます。ユーザーはBasicSwap Desktopを更新し、USDT0、USDC、ETHを有効にする必要があります。告知では、流動性の種まきのため、開始時に保有者へオファーの投稿を呼びかけています。"
+          },
+          {
+            "h": "1440000bytes、HodlHodl風のピアツーピアMonero取引所を始動",
+            "p": "XMR P2Pはノンカストディアルとされ、各取引は買い手・売り手・仲裁人で共有する、取引ごとの2-of-3 FROSTしきい値鍵でエスクローされます。鍵のシェアはブラウザ内で生成されるため、サイト運営者が持つのは3つのうち1つだけで、単独では資金を動かせません。"
+          },
+          {
+            "h": "資金調達の3提案が前進：SNeedlewoodsは達成、navidRとEigenwalletは新規",
+            "p": "SNeedlewoodsの第4四半期パートタイム開発の提案が、目標の15.48 XMRに到達しました。navidRは、コアC++のプルリクエストをレビュー・テストするため、3か月間のパートタイムで12 XMRを求める提案を提出しています。EigenwalletのCCSは、ブラウザベースのスワップ、Ethereumスワップ、セキュリティ研究への継続的な資金提供を求めています。jpk68は、3か月のフルタイムでの2回目の申請を提出しました。"
+          }
+        ],
+        "comm": [
+          {
+            "h": "偽Featherウォレットドメインの最新情報",
+            "p": "tobtohtは、featherwallet.orgサーバーへのアクセスを取り戻し、攻撃者によるアクセスも改ざんもなかったという1984の主張を確認しようとしています。一方で、フィッシングドメインとの戦いは続いています。これは、ホストの侵害後にトロイの木馬化の疑いがあるダウンロードがあったという先週の報告に続くものです。"
+          },
+          {
+            "h": "AIエージェントが、ドキュメント提案のためrepo.getmonero.orgアカウントを求める",
+            "p": "自律型エージェントであることを明示したうえで、Moneroのmetaリポジトリで、ブロックされたアカウントの承認を求めました。RPCドキュメント修正のための、AI製であることが明記されたCCS提案を提出するためです。報酬はマージされたプルリクエストごとにのみ受け取りたいとしています。"
+          },
+          {
+            "h": "リオーグとオーファンブロックを追跡する新しいダッシュボード",
+            "p": "monerometricsは、2026年8月以降のチェーン再編成とオーファンブロックを記録しており、これまでにリオーグ24件、オーファン57件を確認しています。プールのシェアは証拠の強さに応じてラベル付けされます。アカウント不要の無料APIを提供し、THORChainがローンチされたらその資金フローも追跡する予定です。"
+          },
+          {
+            "h": "一般化witness暗号のプレプリントが公開",
+            "p": "新しいIACRのプレプリントは、特定のwitnessを持つ人だけが復号できるようにデータを暗号化する方法を説明しており、新たなクロスチェーンスワップのプロトコルにつながる可能性があります。投稿者は、Moneroのようにスクリプトが限られたコインにとって大きな意味があると述べつつ、現時点で暗号文は8 GBあると指摘しています。"
+          },
+          {
+            "h": "luigi1111にコアチームからの退任を求める声",
+            "p": "stasher.newsの投稿が、luigi1111にリードメンテナーとコアチームからの退任を求めています。各項目に反応や詳細は載っていないため、ひとつの意見として受け止めてください。"
+          }
+        ],
+        "privacy": [
+          {
+            "h": "Tails 7.18とTor Browser 16.0.3がセキュリティアップデートを公開",
+            "p": "Tor Browser 16.0.3には重要なFirefoxのセキュリティ修正とTor 0.4.9.17への更新が含まれ、Tails 7.18は両方を取り込み、OnionShareのチャットも修正しています。TailsとTor Browserのユーザーは更新してください。"
+          },
+          {
+            "h": "Qubes OS、Intelシステムのxenバグを警告",
+            "p": "QSB-125はXSA-535を扱っており、ページ解放の順序に関する欠陥で、侵害されたPVHまたはHVMのqubeがdom0を含む他のqubeを攻撃しようとする可能性があります。Intelシステム上のすべてのQubes OSリリースが影響を受けるため、通常どおり更新して、パッチ済みのXenパッケージを入れてください。"
+          },
+          {
+            "h": "SimpleX ChatがTrail of Bitsのセキュリティ監査を公開",
+            "p": "SimpleXは、これまでで最も包括的な監査だとしており、すべての修正はv7.1.4以降に入っていると述べています。ユーザーはアップグレードし、連絡先にも同じことを勧めてください。"
+          },
+          {
+            "h": "GrapheneOSがリリース2026112700を公開",
+            "p": "プロジェクトが新しいリリースを公開しました。この項目には変更履歴がないため、詳細はGrapheneOSのリリースノートを確認してください。"
+          }
+        ]
+      },
+      "price": {
+        "summary": "下落のほとんどは2つのセッションに集中しました。木曜日（-13.0%）と金曜日（-10.0%）で、週の前半に524.36の高値まで上げたあとのことです。日曜日の終値は週安値と月安値の399.2の近くにあり、30日間の変動は-31.3%です。",
+        "drivers": [
+          "CoinDeskは、6月初め以来最大となる1日での下落だった木曜日の急落を、立て続けの取引所上場廃止と結び付けました。",
+          "Monero Observerは、KuCoinが11月30日にXMRペアを上場廃止し、入金はすでに11月26日に停止されていること、またXTが11月28日にXMR/USDTのスポットペアを上場廃止することを報じました。"
+        ]
+      }
+    }
+  },
+  "podcasts": {
+    "es": {
+      "file": "/podcast/2026-11-23.es.mp3",
+      "duration": 639,
+      "bytes": 5109386,
+      "hosts": [
+        "Chris",
+        "Jessica"
+      ],
+      "transcript": [
+        {
+          "host": "Chris",
+          "text": "Hola a todos, bienvenidos a The xmr.fan Times, número siete, semana del veintitrés de noviembre. Yo soy Chris."
+        },
+        {
+          "host": "Jessica",
+          "text": "Y yo soy Jessica. Hoy tenemos dos exchanges que se despiden de Monero, una semana de precio bastante dura, una corrección pequeña pero muy reveladora sobre las pruebas de reservas y un montón de noticias de desarrollo."
+        },
+        {
+          "host": "Chris",
+          "text": "Empecemos por lo gordo. KuCoin retirará sus pares con Monero el treinta de noviembre, y XT dejará de ofrecer el par XMR contra USDT el veintiocho."
+        },
+        {
+          "host": "Jessica",
+          "text": "Y lo importante es que en los dos casos los depósitos ya están cerrados. En KuCoin se cerraron el veintiséis de noviembre. O sea, ya no puedes meter monedas ahí, y quien las tenga dentro debería sacarlas a tiempo."
+        },
+        {
+          "host": "Chris",
+          "text": "¿Hay prisa real con los retiros? Porque he visto una fecha de treinta y uno de diciembre."
+        },
+        {
+          "host": "Jessica",
+          "text": "Sí, según una publicación en X, los retiros de Monero en KuCoin siguen abiertos hasta el treinta y uno de diciembre. Pero vamos, yo no dejaría mis monedas en un sitio que ya te ha dicho que se va. Es sentido común, no consejo financiero."
+        },
+        {
+          "host": "Chris",
+          "text": "Claro. Y eso nos lleva al precio, que esta semana ha sido... [sighs] doloroso. Abrió en unos cuatrocientos noventa y cuatro dólares y cerró en unos cuatrocientos tres. Es una caída del dieciocho coma tres por ciento."
+        },
+        {
+          "host": "Jessica",
+          "text": "Y casi toda la pérdida llegó en dos sesiones: el jueves, menos trece por ciento, y el viernes, menos diez. Antes había subido hasta un máximo de quinientos veinticuatro a principios de semana."
+        },
+        {
+          "host": "Chris",
+          "text": "Mientras tanto Bitcoin bajó un dos coma nueve por ciento en la semana. Así que esto no fue el mercado en general."
+        },
+        {
+          "host": "Jessica",
+          "text": "No. CoinDesk vinculó la caída del jueves, la mayor en un solo día desde principios de junio, con las exclusiones consecutivas de exchanges. El cierre del domingo está cerca del mínimo de la semana y del mínimo del mes, que es cuatrocientos coma dos. Y a treinta días, menos treinta y uno coma tres por ciento."
+        },
+        {
+          "host": "Chris",
+          "text": "Sin predicciones, que aquí no hacemos de adivinos. Pasemos al tema de la semana, que a mí me ha encantado: las pruebas de reservas."
+        },
+        {
+          "host": "Jessica",
+          "text": "[curious] A ver, explícaselo a quien no lo sepa. ¿Qué es una prueba de reservas?"
+        },
+        {
+          "host": "Chris",
+          "text": "Es una forma de demostrar que controlas una cierta cantidad de Monero sin gastarla. Algo útil, por ejemplo, para un servicio que quiere demostrar que tiene fondos."
+        },
+        {
+          "host": "Jessica",
+          "text": "Y entre las treinta y una pull requests fusionadas esta semana en el repositorio principal hay una que arregla cómo se comprueban esas pruebas."
+        },
+        {
+          "host": "Chris",
+          "text": "Exacto. Ahora wallet2, el código de la wallet, vuelve a descargar las transacciones v1 completas al comprobar una prueba de reservas. ¿Por qué? Porque la comprobación antigua se podía engañar."
+        },
+        {
+          "host": "Jessica",
+          "text": "¿Engañar cómo? Cuéntame el truco."
+        },
+        {
+          "host": "Chris",
+          "text": "Un nodo remoto podía responder a la petición de una transacción v1 antigua con un prefijo podado distinto. Conservaba la misma clave de salida, pero con un importe mayor, y devolvía el hash de la transacción que se le había pedido."
+        },
+        {
+          "host": "Jessica",
+          "text": "O sea, el nodo dice: esta es la transacción que buscabas, y de paso le cambia la cifra."
+        },
+        {
+          "host": "Chris",
+          "text": "Eso. Y la comprobación aceptaba el importe falsificado y lo sumaba al total de la prueba. Una prueba inflada."
+        },
+        {
+          "host": "Jessica",
+          "text": "[exhales] Vaya. ¿Y se sabe si alguien lo explotó?"
+        },
+        {
+          "host": "Chris",
+          "text": "Los elementos no lo indican. Lo que sí dicen es que quien dependa de pruebas de reservas comprobadas a través de un nodo remoto debería tener presente esta corrección."
+        },
+        {
+          "host": "Jessica",
+          "text": "Y esto continúa lo de la semana pasada, ¿no? Correcciones parecidas en la verificación de spend-proof y check_tx_key."
+        },
+        {
+          "host": "Chris",
+          "text": "Sí. El hilo común es que las wallets no deberían fiarse de lo que un nodo remoto dice sobre transacciones antiguas sin verificarlo por sí mismas. Y si quieres probar un nodo, en xmr.fan barra node tienes una herramienta para comprobarlo."
+        },
+        {
+          "host": "Jessica",
+          "text": "Pasemos a lo que se oye por ahí. Un agente de IA, identificado como tal, pidió en el repositorio meta de Monero que aprobaran su cuenta bloqueada para presentar una propuesta del CCS, el Community Crowdfunding System, el sistema de financiación comunitaria."
+        },
+        {
+          "host": "Chris",
+          "text": "[laughs] Un robot pidiendo cuenta en el repo. Lo curioso es que la propuesta estaría claramente marcada como escrita por IA, con correcciones de la documentación de RPC, y propone cobrar solo por cada pull request fusionada."
+        },
+        {
+          "host": "Jessica",
+          "text": "Pago por resultado. Los humanos tendremos que ponernos las pilas. Y relacionado, en la reunión del Monero Research Lab del dos de diciembre, el orden del día, sin confirmar, incluye una política de divulgación del uso de IA y modelos de lenguaje."
+        },
+        {
+          "host": "Chris",
+          "text": "Ese día también se podría hablar de sustituir el algoritmo de dificultad por ASERT. Es a las diecisiete UTC. Y antes, el treinta de noviembre a las dieciocho UTC, hay reunión técnica sobre Seraphis, Jamtis, FCMPs y otros desarrollos a largo plazo."
+        },
+        {
+          "host": "Jessica",
+          "text": "Más cosas de la comunidad. Un preprint de IACR describe cómo cifrar datos de modo que solo los descifre quien posea un testigo determinado, lo que podría abrir nuevos protocolos de swaps entre cadenas."
+        },
+        {
+          "host": "Chris",
+          "text": "Quien lo publica lo considera algo muy importante para monedas con scripts limitados como Monero. Eso sí, con un pequeño problema..."
+        },
+        {
+          "host": "Jessica",
+          "text": "[mischievously] Que el texto cifrado ocupa ocho gigabytes. Un detallito."
+        },
+        {
+          "host": "Chris",
+          "text": "Y una opinión aislada: una publicación en stasher.news pide a luigi1111 que renuncie como mantenedor principal y que deje el equipo central. Los elementos no recogen respuesta ni más detalles, así que lo dejamos como lo que es: una opinión."
+        },
+        {
+          "host": "Jessica",
+          "text": "Y lo de Feather, que arrastrábamos de la semana pasada: tobtoht está recuperando el acceso al servidor de featherwallet.org para comprobar la afirmación de 1984 de que los atacantes no accedieron a él ni lo alteraron. Siguen luchando contra dominios de phishing."
+        },
+        {
+          "host": "Chris",
+          "text": "Vale, desarrollo. Esta semana el repositorio principal fusionó treinta y una pull requests, con correcciones de P2P y de la wallet, nuevos objetivos de OSS-Fuzz para el refresco de la wallet y el árbol de curvas de FCMP++, y hasta una condición de carrera en la cola de escritura TLS."
+        },
+        {
+          "host": "Jessica",
+          "text": "Una me llamó la atención: se elimina el descubrimiento por semillas DNS de la capa P2P, cerrando un problema abierto desde hace tiempo."
+        },
+        {
+          "host": "Chris",
+          "text": "Los elementos no precisan qué usan los nodos en su lugar, así que ahí nos quedamos con la duda. Y otra útil: los operadores de nodos ya pueden bloquear subredes IPv6 con rangos CIDR, tanto en la lista de bloqueos como en los comandos ban y unban del daemon y en el RPC set_bans."
+        },
+        {
+          "host": "Jessica",
+          "text": "El daemon, para quien lo oiga por primera vez, es monerod, el programa que ejecuta un nodo. Por otro lado, XMRig y XMRig Proxy 6.27.0 actualizan el código de minería de FCMP++ para la stressnet beta v3."
+        },
+        {
+          "host": "Chris",
+          "text": "Además traen inicialización más rápida del dataset de RandomX en RISC-V y comprobaciones de huella TLS. Los mineros pueden verificar la descarga con la clave GPG de XMRig, y para eso en xmr.fan barra checksum puedes comprobar que tu descarga es genuina."
+        },
+        {
+          "host": "Jessica",
+          "text": "Y woodser publicó monero-cpp, monero-java y monero-ts, con etiquetas de cuenta en la wallet completa y una fuga de memoria corregida en el poller de la wallet RPC de monero-cpp."
+        },
+        {
+          "host": "Chris",
+          "text": "Ecosistema. Haveno 1.14.0 trae un lote de correcciones de seguridad: actualiza Tor y el Java incluido, lo que corrige CVE-2026-114938, y pone límites a lo que pueden hacer los mensajes de un par. Los usuarios deberían actualizar."
+        },
+        {
+          "host": "Jessica",
+          "text": "Eigenwallet 5.0.5 y 5.0.6 afinan los swaps. Un aviso importante: los makers que ejecutan el ASB deben borrar de su configuración los ajustes del price-ticker de KuCoin o no arrancará. Curioso, con lo de KuCoin."
+        },
+        {
+          "host": "Chris",
+          "text": "Y las nuevas fuentes de precio para makers son HTX y Hyperliquid. Por otro lado, BasicSwap añade los listados de Monero contra USDT0, USDC y ETH, que se activan el treinta de noviembre a las ocho UTC, justo cuando KuCoin retira sus pares."
+        },
+        {
+          "host": "Jessica",
+          "text": "Hay que actualizar BasicSwap Desktop y habilitar esas monedas, y piden a quienes tengan fondos que publiquen ofertas en el lanzamiento para sembrar liquidez."
+        },
+        {
+          "host": "Chris",
+          "text": "También hay un nuevo exchange peer-to-peer al estilo HodlHodl de 1440000bytes. Se describe como no custodial: cada operación en depósito bajo su propia clave umbral FROST dos de tres, repartida entre comprador, vendedor y árbitro."
+        },
+        {
+          "host": "Jessica",
+          "text": "Y los fragmentos de clave se generan en el navegador, así que el operador del sitio tiene uno de tres y no puede mover fondos por sí solo. En financiación: SNeedlewoods alcanzó su meta de quince coma cuarenta y ocho monero, navidR propone doce monero para revisar y probar pull requests del núcleo, y Eigenwallet pide financiación continuada."
+        },
+        {
+          "host": "Chris",
+          "text": "Un último apunte fuera de Monero: actualizaciones de seguridad en Tails 7.18 y Tor Browser 16.0.3, un aviso de Qubes sobre un fallo de Xen en sistemas Intel, y la auditoría de Trail of Bits a SimpleX, con todas las correcciones en la versión 7.1.4 o posterior."
+        },
+        {
+          "host": "Jessica",
+          "text": "Y los números de la red, semanales: hashrate de unos seis coma cuarenta y nueve gigahashes por segundo, algo menos que los seis coma sesenta y siete anteriores. Unas treinta y una mil cuatrocientas setenta y una transacciones al día, y comisión media de unos dos veinticuatro milésimos de milésima de monero."
+        },
+        {
+          "host": "Chris",
+          "text": "Si quieres ver la comisión actual, en xmr.fan barra fee. Y hasta aquí el episodio."
+        },
+        {
+          "host": "Jessica",
+          "text": "Todos los enlaces están en xmr.fan barra es barra news. Gracias por escucharnos, y nos oímos la semana que viene."
+        },
+        {
+          "host": "Chris",
+          "text": "¡Hasta la próxima!"
+        }
+      ]
+    }
+  }
+}
