@@ -243,7 +243,7 @@
   },
   "no": 8,
   "week": "2026-11-30",
-  "draft": true,
+  "draft": false,
   "sample": false,
   "network": {
     "hash": 6.08,
@@ -591,6 +591,215 @@
         "text": "See you next week."
       }
     ]
+  },
+  "podcasts": {
+    "es": {
+      "file": "/podcast/2026-11-30.es.mp3",
+      "duration": 662,
+      "bytes": 5293706,
+      "hosts": [
+        "Chris",
+        "Jessica"
+      ],
+      "transcript": [
+        {
+          "host": "Chris",
+          "text": "Hola a todos, bienvenidos a The xmr.fan Times, el episodio de la semana del treinta de noviembre. Yo soy Chris."
+        },
+        {
+          "host": "Jessica",
+          "text": "Y yo soy Jessica. Hoy hablamos de criptografía poscuántica, de una semana de precio bastante movida, de una versión nueva de Monero y de unas cuantas noticias de privacidad."
+        },
+        {
+          "host": "Chris",
+          "text": "Empecemos por la noticia principal. tevador, colaborador de Monero, ha publicado un borrador de propuesta para un protocolo totalmente poscuántico."
+        },
+        {
+          "host": "Jessica",
+          "text": "Y con una migración mediante algo que llaman torniquete poscuántico. Dice que los acontecimientos recientes obligan a acelerar la investigación. Y llega justo después de una advertencia de migración de la Agencia de Seguridad Nacional de Estados Unidos."
+        },
+        {
+          "host": "Chris",
+          "text": "Vale, pero antes de que alguien entre en pánico: ¿esto es el fin del mundo para Monero?"
+        },
+        {
+          "host": "Jessica",
+          "text": "[laughs] No, y esa es la parte buena. La EFF publicó esta semana un artículo cuyo mensaje es literalmente que es importante, pero no es el fin del mundo. Ya existen mejores algoritmos."
+        },
+        {
+          "host": "Chris",
+          "text": "Entonces, ¿qué tiene que hacer el usuario normal? Porque suena a tarea enorme."
+        },
+        {
+          "host": "Jessica",
+          "text": "Pues es deliciosamente aburrido. Mantener el software actualizado, para recibir cuanto antes los algoritmos mejorados. Y lo básico de siempre: contraseñas únicas y autenticación en dos pasos, para que si un servicio se vuelve menos seguro, sigas protegido en los demás."
+        },
+        {
+          "host": "Chris",
+          "text": "O sea, la industria tiene que dar un empujón grande y urgente, pero a ti te toca darle a actualizar."
+        },
+        {
+          "host": "Jessica",
+          "text": "Exacto. Y los proyectos ya se mueven. GrapheneOS ha hecho del intercambio de claves híbrido poscuántico la opción predeterminada en su última versión. Android lo admite desde junio de dos mil veinticinco, pero solo como opción voluntaria para las apps."
+        },
+        {
+          "host": "Chris",
+          "text": "Y GrapheneOS tiene opiniones. Cito, traducido del inglés, a la cuenta de GrapheneOS: «Hay una supuesta ruptura de la ECC, y los proyectos se están alejando de las curvas de 256 bits que apuntan a 128 bits de seguridad, por precaución.»"
+        },
+        {
+          "host": "Jessica",
+          "text": "Y otra, también traducida: «Toda la criptografía de clave pública se apoya en cimientos inestables, y ahora el progreso en matemáticas y criptoanálisis es mucho más rápido.»"
+        },
+        {
+          "host": "Chris",
+          "text": "Hm, esa suena menos tranquilizadora que lo de la EFF. [curious] ¿Dónde queda Monero en todo esto?"
+        },
+        {
+          "host": "Jessica",
+          "text": "El borrador de tevador está pensado justo para acelerar la investigación hacia un diseño poscuántico. Y el Monero Research Lab lo tiene en el orden del día de su reunión del nueve de diciembre, aunque el orden del día aún no está confirmado."
+        },
+        {
+          "host": "Chris",
+          "text": "Apuntado. Pasemos al precio, que esta semana fue... complicado."
+        },
+        {
+          "host": "Jessica",
+          "text": "[sighs] Sí. Abrió en unos cuatrocientos nueve dólares y cerró en unos doscientos noventa, una caída del veintiocho coma ocho por ciento. Bitcoin, por comparación, bajó un veintitrés coma seis."
+        },
+        {
+          "host": "Chris",
+          "text": "Y casi todo el daño llegó en dos días."
+        },
+        {
+          "host": "Jessica",
+          "text": "Viernes y sábado juntos borraron cerca de un treinta y tres por ciento, antes de un rebote del veinte por ciento el domingo. El mínimo semanal fue de doscientos cuarenta y uno con cuarenta y siete, que además es el mínimo de treinta días. El máximo de treinta días fue de seiscientos catorce con dieciocho."
+        },
+        {
+          "host": "Chris",
+          "text": "Y el contexto son las exclusiones de exchanges. El resumen de noviembre de Monero Observer recoge que KuCoin excluyó XMR el treinta de noviembre, después de que MEXC retirara pares el diecisiete y XT el veintiocho."
+        },
+        {
+          "host": "Jessica",
+          "text": "Y hay un dato curioso. Según la cuenta BelugaExchange, unos cien millones de dólares de volumen diario de Monero desaparecieron con la salida de KuCoin y no se trasladaron a otros exchanges. Aunque esa misma cuenta calificó la exclusión de irrelevante."
+        },
+        {
+          "host": "Chris",
+          "text": "Dos lecturas bastante distintas del mismo hecho. Bueno, sin predicciones, que aquí no hacemos de eso. Vamos con desarrollo."
+        },
+        {
+          "host": "Jessica",
+          "text": "Se ha etiquetado Monero v0.18.5.5, de nombre Fluorine Fermi. Elimina el descubrimiento de nodos por semillas DNS, registra los intentos de conexión de la lista de pares por dirección, y corrige el manejo de fallos de handshake y una carrera de datos en la cola de escritura TLS."
+        },
+        {
+          "host": "Chris",
+          "text": "Y trae una advertencia sobre exponer ZMQ RPC y PUB a clientes no confiables. Los binarios llegarán en breve, y piden a los colaboradores que compartan los resultados de sus compilaciones deterministas."
+        },
+        {
+          "host": "Jessica",
+          "text": "Cuando salgan, ojo, que puedes comprobar que tu descarga es auténtica en xmr punto fan barra checksum."
+        },
+        {
+          "host": "Chris",
+          "text": "Además, doce pull requests fusionadas en el repositorio principal. Entre ellas, la preparación de la versión, actualizaciones de checkpoints, y la construcción diferida de pares de claves efímeras durante los escaneos de la cartera."
+        },
+        {
+          "host": "Jessica",
+          "text": "Y Linenoise gana movimiento por palabras con alt u option. Un detalle pequeño, pero a quien use la línea de comandos le va a encantar."
+        },
+        {
+          "host": "Chris",
+          "text": "Otra cosa: jeffro256 presentó su tercer informe de avance de Carrot y FCMP++."
+        },
+        {
+          "host": "Jessica",
+          "text": "Dice que gran parte del ciclo se fue en responder a una avalancha de informes de errores y vulnerabilidades generados por modelos de lenguaje. Publicó correcciones para el conjunto de funciones hot y cold, y un problema en get_tx_key encontrado por uno de esos modelos también afectaba a Carrot."
+        },
+        {
+          "host": "Chris",
+          "text": "O sea que la inteligencia artificial encuentra errores de verdad, pero también genera mucho ruido que hay que filtrar."
+        },
+        {
+          "host": "Jessica",
+          "text": "Eso parece. Y en la cartera de línea de comandos, get_tx_key y set_tx_key ahora verifican el txid de las transacciones versión uno, en lugar de fiarse del que afirma el daemon. El daemon es monerod, el programa que ejecuta un nodo."
+        },
+        {
+          "host": "Chris",
+          "text": "Y una fecha como el treinta y uno de febrero de dos mil veintiséis ahora se rechaza. Antes pasaba al tres de marzo y podía iniciar un escaneo demasiado tarde. [laughs] Febrero, siempre dando problemas."
+        },
+        {
+          "host": "Jessica",
+          "text": "Pasemos al ecosistema. selsta pide tres meses más de financiación a tiempo completo en el CCS, el Community Crowdfunding System. Son cuarenta horas semanales de diciembre a finales de febrero, a sesenta euros la hora, unos ochenta y siete monero."
+        },
+        {
+          "host": "Chris",
+          "text": "Con foco en preparar la v0.19.0.0, probar, revisar pull requests, y la ingeniería de versiones para la CLI y la GUI. Y hay más propuestas abiertas a debate."
+        },
+        {
+          "host": "Jessica",
+          "text": "Gingeropolous tiene dos, una para reparar y mejorar el MRC y otra para continuar el trabajo en Monerosim. Y navidR, jpk68 y acx tienen propuestas nuevas: trabajo a tiempo parcial, una segunda solicitud a tiempo completo, y trabajo en Monfluo, respectivamente."
+        },
+        {
+          "host": "Chris",
+          "text": "En carteras, MMGen Wallet 17.1.0 trae una corrección de seguridad importante para usuarios de Monero. Las notas de la versión en GitHub tienen los detalles. Y Eigenwallet 5.1.0 permite maximizar la ventana, y la interfaz hace zoom del cincuenta al trescientos por ciento."
+        },
+        {
+          "host": "Jessica",
+          "text": "Además, la configuración de swaps ahora exige firmas Bitcoin de tipo low-S. Y Edge añade transferencias bancarias directas de Monero para algunos europeos, a través de DFX, en euros o francos suizos. Es la primera vía de entrada y salida de dinero fiat para Monero en Edge."
+        },
+        {
+          "host": "Chris",
+          "text": "Eso sí, DFX exige verificación de identidad, aunque la privacidad en cadena de Monero sigue ocultando saldos y transacciones posteriores."
+        },
+        {
+          "host": "Jessica",
+          "text": "En comunidad, el cofundador de THORChain, jpthor, informa de una orden de registro. Dice que se hicieron imágenes de todos sus dispositivos, cuentas y credenciales, y que debe informar de cualquier cambio en sus cuentas."
+        },
+        {
+          "host": "Chris",
+          "text": "Pide que quien dependiera de él actualice sus procedimientos, y que no se fíen de contactos suyos salvo que se verifiquen por varios canales o en persona."
+        },
+        {
+          "host": "Jessica",
+          "text": "Y Crypto Train inicia un registro mensual de swaps sin KYC retenidos. Enumera catorce casos para dos mil veintiséis, ocho aún abiertos. En noviembre, swaps retenidos en PegasusSwap, una congelación de FixedFloat, y seis swaps de Exolix marcados como expirados pese a depósitos confirmados, reembolsados después."
+        },
+        {
+          "host": "Chris",
+          "text": "Su lección: comprueba tú mismo los depósitos en la cadena. Y por cierto, un aviso para usuarios de Linux: hay una vulnerabilidad crítica de Netfilter en el kernel, con vector de ataque remoto, que puede mitigarse desactivando IPv6. Mira el aviso de tu distribución."
+        },
+        {
+          "host": "Jessica",
+          "text": "Fuera de Monero: investigadores encontraron en la App Store de Apple un software malicioso gubernamental llamado UltraMob. Podía activar el micrófono, rastrear la ubicación y, en algunos casos, acceder a chats de WhatsApp."
+        },
+        {
+          "host": "Chris",
+          "text": "Y la EFF advierte de que la STOP CSAM Act, añadida a la versión del Senado de la ley de defensa, amenaza la privacidad y la seguridad de la mensajería cifrada. Dice que no debería aprobarse tal como está, y menos dentro de una ley de aprobación obligada con debate limitado."
+        },
+        {
+          "host": "Jessica",
+          "text": "Qubes OS publicó el boletín ciento veintiséis por un error de Xen, y los usuarios deben seguir actualizando con normalidad con la herramienta Qubes Update. Arti dos punto nueve punto cero, la reescritura en Rust de Tor, avanza hacia los relays e incluye una corrección de seguridad de gravedad media."
+        },
+        {
+          "host": "Chris",
+          "text": "Y GrapheneOS sacó tres versiones, detectó un error de Android diecisiete QPR dos, y rota su clave de firma de los zips de instalación a ECDSA P-521. Ahora, los números de la red."
+        },
+        {
+          "host": "Jessica",
+          "text": "El hashrate semanal medio fue de unos seis coma cero ocho gigahashes por segundo, frente a seis coma cuarenta y nueve. Unas treinta mil quinientas transacciones al día, frente a treinta y una mil cuatrocientas setenta y una, y una comisión media de unas dos coma seis milésimas de monero, algo más que la semana anterior."
+        },
+        {
+          "host": "Chris",
+          "text": "Y en lo que viene: el nueve de diciembre, a las diecisiete UTC, reunión del Monero Research Lab, con propuestas poscuánticas y el ajuste de dificultad ASERT en el orden del día. El doce de diciembre, a las dieciséis UTC, lanza su mainnet Zecnero, una cadena independiente que usa RandomX versión dos con su propia sal. No es Monero."
+        },
+        {
+          "host": "Jessica",
+          "text": "Eso es todo por esta semana. Todos los enlaces están en xmr punto fan barra es barra news."
+        },
+        {
+          "host": "Chris",
+          "text": "Gracias por escucharnos. Nos oímos la semana que viene."
+        }
+      ]
+    }
   },
   "generated": {
     "model": "anthropic/claude-sonnet-5.5",
@@ -1316,215 +1525,6 @@
           "@BelugaExchangeによれば、KuCoinの上場廃止で1日あたり約1億ドル分のXMR取引高が消え、ほかの取引所へは移りませんでした。ただし同アカウントは、この上場廃止は無意味だとも述べています。"
         ]
       }
-    }
-  },
-  "podcasts": {
-    "es": {
-      "file": "/podcast/2026-11-30.es.mp3",
-      "duration": 662,
-      "bytes": 5293706,
-      "hosts": [
-        "Chris",
-        "Jessica"
-      ],
-      "transcript": [
-        {
-          "host": "Chris",
-          "text": "Hola a todos, bienvenidos a The xmr.fan Times, el episodio de la semana del treinta de noviembre. Yo soy Chris."
-        },
-        {
-          "host": "Jessica",
-          "text": "Y yo soy Jessica. Hoy hablamos de criptografía poscuántica, de una semana de precio bastante movida, de una versión nueva de Monero y de unas cuantas noticias de privacidad."
-        },
-        {
-          "host": "Chris",
-          "text": "Empecemos por la noticia principal. tevador, colaborador de Monero, ha publicado un borrador de propuesta para un protocolo totalmente poscuántico."
-        },
-        {
-          "host": "Jessica",
-          "text": "Y con una migración mediante algo que llaman torniquete poscuántico. Dice que los acontecimientos recientes obligan a acelerar la investigación. Y llega justo después de una advertencia de migración de la Agencia de Seguridad Nacional de Estados Unidos."
-        },
-        {
-          "host": "Chris",
-          "text": "Vale, pero antes de que alguien entre en pánico: ¿esto es el fin del mundo para Monero?"
-        },
-        {
-          "host": "Jessica",
-          "text": "[laughs] No, y esa es la parte buena. La EFF publicó esta semana un artículo cuyo mensaje es literalmente que es importante, pero no es el fin del mundo. Ya existen mejores algoritmos."
-        },
-        {
-          "host": "Chris",
-          "text": "Entonces, ¿qué tiene que hacer el usuario normal? Porque suena a tarea enorme."
-        },
-        {
-          "host": "Jessica",
-          "text": "Pues es deliciosamente aburrido. Mantener el software actualizado, para recibir cuanto antes los algoritmos mejorados. Y lo básico de siempre: contraseñas únicas y autenticación en dos pasos, para que si un servicio se vuelve menos seguro, sigas protegido en los demás."
-        },
-        {
-          "host": "Chris",
-          "text": "O sea, la industria tiene que dar un empujón grande y urgente, pero a ti te toca darle a actualizar."
-        },
-        {
-          "host": "Jessica",
-          "text": "Exacto. Y los proyectos ya se mueven. GrapheneOS ha hecho del intercambio de claves híbrido poscuántico la opción predeterminada en su última versión. Android lo admite desde junio de dos mil veinticinco, pero solo como opción voluntaria para las apps."
-        },
-        {
-          "host": "Chris",
-          "text": "Y GrapheneOS tiene opiniones. Cito, traducido del inglés, a la cuenta de GrapheneOS: «Hay una supuesta ruptura de la ECC, y los proyectos se están alejando de las curvas de 256 bits que apuntan a 128 bits de seguridad, por precaución.»"
-        },
-        {
-          "host": "Jessica",
-          "text": "Y otra, también traducida: «Toda la criptografía de clave pública se apoya en cimientos inestables, y ahora el progreso en matemáticas y criptoanálisis es mucho más rápido.»"
-        },
-        {
-          "host": "Chris",
-          "text": "Hm, esa suena menos tranquilizadora que lo de la EFF. [curious] ¿Dónde queda Monero en todo esto?"
-        },
-        {
-          "host": "Jessica",
-          "text": "El borrador de tevador está pensado justo para acelerar la investigación hacia un diseño poscuántico. Y el Monero Research Lab lo tiene en el orden del día de su reunión del nueve de diciembre, aunque el orden del día aún no está confirmado."
-        },
-        {
-          "host": "Chris",
-          "text": "Apuntado. Pasemos al precio, que esta semana fue... complicado."
-        },
-        {
-          "host": "Jessica",
-          "text": "[sighs] Sí. Abrió en unos cuatrocientos nueve dólares y cerró en unos doscientos noventa, una caída del veintiocho coma ocho por ciento. Bitcoin, por comparación, bajó un veintitrés coma seis."
-        },
-        {
-          "host": "Chris",
-          "text": "Y casi todo el daño llegó en dos días."
-        },
-        {
-          "host": "Jessica",
-          "text": "Viernes y sábado juntos borraron cerca de un treinta y tres por ciento, antes de un rebote del veinte por ciento el domingo. El mínimo semanal fue de doscientos cuarenta y uno con cuarenta y siete, que además es el mínimo de treinta días. El máximo de treinta días fue de seiscientos catorce con dieciocho."
-        },
-        {
-          "host": "Chris",
-          "text": "Y el contexto son las exclusiones de exchanges. El resumen de noviembre de Monero Observer recoge que KuCoin excluyó XMR el treinta de noviembre, después de que MEXC retirara pares el diecisiete y XT el veintiocho."
-        },
-        {
-          "host": "Jessica",
-          "text": "Y hay un dato curioso. Según la cuenta BelugaExchange, unos cien millones de dólares de volumen diario de Monero desaparecieron con la salida de KuCoin y no se trasladaron a otros exchanges. Aunque esa misma cuenta calificó la exclusión de irrelevante."
-        },
-        {
-          "host": "Chris",
-          "text": "Dos lecturas bastante distintas del mismo hecho. Bueno, sin predicciones, que aquí no hacemos de eso. Vamos con desarrollo."
-        },
-        {
-          "host": "Jessica",
-          "text": "Se ha etiquetado Monero v0.18.5.5, de nombre Fluorine Fermi. Elimina el descubrimiento de nodos por semillas DNS, registra los intentos de conexión de la lista de pares por dirección, y corrige el manejo de fallos de handshake y una carrera de datos en la cola de escritura TLS."
-        },
-        {
-          "host": "Chris",
-          "text": "Y trae una advertencia sobre exponer ZMQ RPC y PUB a clientes no confiables. Los binarios llegarán en breve, y piden a los colaboradores que compartan los resultados de sus compilaciones deterministas."
-        },
-        {
-          "host": "Jessica",
-          "text": "Cuando salgan, ojo, que puedes comprobar que tu descarga es auténtica en xmr punto fan barra checksum."
-        },
-        {
-          "host": "Chris",
-          "text": "Además, doce pull requests fusionadas en el repositorio principal. Entre ellas, la preparación de la versión, actualizaciones de checkpoints, y la construcción diferida de pares de claves efímeras durante los escaneos de la cartera."
-        },
-        {
-          "host": "Jessica",
-          "text": "Y Linenoise gana movimiento por palabras con alt u option. Un detalle pequeño, pero a quien use la línea de comandos le va a encantar."
-        },
-        {
-          "host": "Chris",
-          "text": "Otra cosa: jeffro256 presentó su tercer informe de avance de Carrot y FCMP++."
-        },
-        {
-          "host": "Jessica",
-          "text": "Dice que gran parte del ciclo se fue en responder a una avalancha de informes de errores y vulnerabilidades generados por modelos de lenguaje. Publicó correcciones para el conjunto de funciones hot y cold, y un problema en get_tx_key encontrado por uno de esos modelos también afectaba a Carrot."
-        },
-        {
-          "host": "Chris",
-          "text": "O sea que la inteligencia artificial encuentra errores de verdad, pero también genera mucho ruido que hay que filtrar."
-        },
-        {
-          "host": "Jessica",
-          "text": "Eso parece. Y en la cartera de línea de comandos, get_tx_key y set_tx_key ahora verifican el txid de las transacciones versión uno, en lugar de fiarse del que afirma el daemon. El daemon es monerod, el programa que ejecuta un nodo."
-        },
-        {
-          "host": "Chris",
-          "text": "Y una fecha como el treinta y uno de febrero de dos mil veintiséis ahora se rechaza. Antes pasaba al tres de marzo y podía iniciar un escaneo demasiado tarde. [laughs] Febrero, siempre dando problemas."
-        },
-        {
-          "host": "Jessica",
-          "text": "Pasemos al ecosistema. selsta pide tres meses más de financiación a tiempo completo en el CCS, el Community Crowdfunding System. Son cuarenta horas semanales de diciembre a finales de febrero, a sesenta euros la hora, unos ochenta y siete monero."
-        },
-        {
-          "host": "Chris",
-          "text": "Con foco en preparar la v0.19.0.0, probar, revisar pull requests, y la ingeniería de versiones para la CLI y la GUI. Y hay más propuestas abiertas a debate."
-        },
-        {
-          "host": "Jessica",
-          "text": "Gingeropolous tiene dos, una para reparar y mejorar el MRC y otra para continuar el trabajo en Monerosim. Y navidR, jpk68 y acx tienen propuestas nuevas: trabajo a tiempo parcial, una segunda solicitud a tiempo completo, y trabajo en Monfluo, respectivamente."
-        },
-        {
-          "host": "Chris",
-          "text": "En carteras, MMGen Wallet 17.1.0 trae una corrección de seguridad importante para usuarios de Monero. Las notas de la versión en GitHub tienen los detalles. Y Eigenwallet 5.1.0 permite maximizar la ventana, y la interfaz hace zoom del cincuenta al trescientos por ciento."
-        },
-        {
-          "host": "Jessica",
-          "text": "Además, la configuración de swaps ahora exige firmas Bitcoin de tipo low-S. Y Edge añade transferencias bancarias directas de Monero para algunos europeos, a través de DFX, en euros o francos suizos. Es la primera vía de entrada y salida de dinero fiat para Monero en Edge."
-        },
-        {
-          "host": "Chris",
-          "text": "Eso sí, DFX exige verificación de identidad, aunque la privacidad en cadena de Monero sigue ocultando saldos y transacciones posteriores."
-        },
-        {
-          "host": "Jessica",
-          "text": "En comunidad, el cofundador de THORChain, jpthor, informa de una orden de registro. Dice que se hicieron imágenes de todos sus dispositivos, cuentas y credenciales, y que debe informar de cualquier cambio en sus cuentas."
-        },
-        {
-          "host": "Chris",
-          "text": "Pide que quien dependiera de él actualice sus procedimientos, y que no se fíen de contactos suyos salvo que se verifiquen por varios canales o en persona."
-        },
-        {
-          "host": "Jessica",
-          "text": "Y Crypto Train inicia un registro mensual de swaps sin KYC retenidos. Enumera catorce casos para dos mil veintiséis, ocho aún abiertos. En noviembre, swaps retenidos en PegasusSwap, una congelación de FixedFloat, y seis swaps de Exolix marcados como expirados pese a depósitos confirmados, reembolsados después."
-        },
-        {
-          "host": "Chris",
-          "text": "Su lección: comprueba tú mismo los depósitos en la cadena. Y por cierto, un aviso para usuarios de Linux: hay una vulnerabilidad crítica de Netfilter en el kernel, con vector de ataque remoto, que puede mitigarse desactivando IPv6. Mira el aviso de tu distribución."
-        },
-        {
-          "host": "Jessica",
-          "text": "Fuera de Monero: investigadores encontraron en la App Store de Apple un software malicioso gubernamental llamado UltraMob. Podía activar el micrófono, rastrear la ubicación y, en algunos casos, acceder a chats de WhatsApp."
-        },
-        {
-          "host": "Chris",
-          "text": "Y la EFF advierte de que la STOP CSAM Act, añadida a la versión del Senado de la ley de defensa, amenaza la privacidad y la seguridad de la mensajería cifrada. Dice que no debería aprobarse tal como está, y menos dentro de una ley de aprobación obligada con debate limitado."
-        },
-        {
-          "host": "Jessica",
-          "text": "Qubes OS publicó el boletín ciento veintiséis por un error de Xen, y los usuarios deben seguir actualizando con normalidad con la herramienta Qubes Update. Arti dos punto nueve punto cero, la reescritura en Rust de Tor, avanza hacia los relays e incluye una corrección de seguridad de gravedad media."
-        },
-        {
-          "host": "Chris",
-          "text": "Y GrapheneOS sacó tres versiones, detectó un error de Android diecisiete QPR dos, y rota su clave de firma de los zips de instalación a ECDSA P-521. Ahora, los números de la red."
-        },
-        {
-          "host": "Jessica",
-          "text": "El hashrate semanal medio fue de unos seis coma cero ocho gigahashes por segundo, frente a seis coma cuarenta y nueve. Unas treinta mil quinientas transacciones al día, frente a treinta y una mil cuatrocientas setenta y una, y una comisión media de unas dos coma seis milésimas de monero, algo más que la semana anterior."
-        },
-        {
-          "host": "Chris",
-          "text": "Y en lo que viene: el nueve de diciembre, a las diecisiete UTC, reunión del Monero Research Lab, con propuestas poscuánticas y el ajuste de dificultad ASERT en el orden del día. El doce de diciembre, a las dieciséis UTC, lanza su mainnet Zecnero, una cadena independiente que usa RandomX versión dos con su propia sal. No es Monero."
-        },
-        {
-          "host": "Jessica",
-          "text": "Eso es todo por esta semana. Todos los enlaces están en xmr punto fan barra es barra news."
-        },
-        {
-          "host": "Chris",
-          "text": "Gracias por escucharnos. Nos oímos la semana que viene."
-        }
-      ]
     }
   }
 }
