@@ -222,7 +222,7 @@
   },
   "no": 9,
   "week": "2026-12-07",
-  "draft": true,
+  "draft": false,
   "sample": false,
   "network": {
     "hash": 5.98,
@@ -567,6 +567,203 @@
         "text": "Thanks for listening, and we'll see you next week."
       }
     ]
+  },
+  "podcasts": {
+    "es": {
+      "file": "/podcast/2026-12-07.es.mp3",
+      "duration": 638,
+      "bytes": 5102071,
+      "hosts": [
+        "Chris",
+        "Jessica"
+      ],
+      "transcript": [
+        {
+          "host": "Chris",
+          "text": "Hola a todos, bienvenidos a The xmr.fan Times, la semana del siete de diciembre. Yo soy Chris."
+        },
+        {
+          "host": "Jessica",
+          "text": "Y yo soy Jessica. Hoy tenemos una versión nueva de Monero, el seguimiento del tema cuántico, o más bien de las curvas elípticas, y un repaso a la actualidad."
+        },
+        {
+          "host": "Chris",
+          "text": "Y no nos olvidemos del precio, que esta semana tiene tela. Pero empecemos por lo práctico: ya salió Monero v0.18.5.5, 'Fluorine Fermi'."
+        },
+        {
+          "host": "Jessica",
+          "text": "Es la versión menor recomendada, tanto para las carteras de línea de comandos como para la GUI. Corrige un problema con las marcas de tiempo en cadenas alternativas, una condición de carrera de datos en TLS y algunos errores del estado de las transacciones en la GUI."
+        },
+        {
+          "host": "Chris",
+          "text": "Y hay un cambio que a mí me llama la atención: elimina el descubrimiento de semillas por DNS. [curious] ¿Eso qué significa en cristiano?"
+        },
+        {
+          "host": "Jessica",
+          "text": "Que los nodos ya no usan DNS para encontrar nodos semilla, esos primeros contactos para entrar en la red. Además, ahora avisa cuando ZMQ está expuesto al exterior. Y ojo, que esto lo hace monerod, el Monero daemon, el programa que ejecuta un nodo."
+        },
+        {
+          "host": "Chris",
+          "text": "Muy bien. Pasemos al tema grande. La semana pasada contamos el borrador de tevador para un protocolo de Monero totalmente poscuántico, justo después del aviso de migración de la NSA."
+        },
+        {
+          "host": "Jessica",
+          "text": "Y esta semana la conversación se volvió más concreta. Mullvad lo resumió muy bien en una publicación sobre la nueva guía. Dice que las fuertes recomendaciones de pasar a la criptografía poscuántica no parecen deberse a ningún avance de los ordenadores cuánticos, sino a que las curvas elípticas parecen haber sido rotas también frente a atacantes convencionales."
+        },
+        {
+          "host": "Chris",
+          "text": "[exhales] Ahí está el giro. No es que venga el ordenador cuántico, es que la criptografía de curva elíptica, que es muy usada, parece tener un problema ya hoy. Eso lo dice Mullvad, ojo, lo tomamos como el resumen del ambiente."
+        },
+        {
+          "host": "Jessica",
+          "text": "Y a Monero le toca de lleno, porque se apoya mucho en las curvas elípticas. El Monero Research Lab se reunió el nueve de diciembre, y al día siguiente jeffro256 presentó una propuesta al CCS, el Community Crowdfunding System, que cita esa reunión."
+        },
+        {
+          "host": "Chris",
+          "text": "¿Y qué pide exactamente?"
+        },
+        {
+          "host": "Jessica",
+          "text": "Quiere trabajar a tiempo completo durante tres meses en una implementación e integración de Carrot y Jamtis de trescientos ochenta y tres bits, con la esperanza de tenerla lista a finales de año. Pide ciento veinte monero."
+        },
+        {
+          "host": "Chris",
+          "text": "Recordemos qué es cada cosa: Carrot es el nuevo esquema de direcciones que se está construyendo junto a FCMP++, y Jamtis es el diseño de direcciones del que surgió."
+        },
+        {
+          "host": "Jessica",
+          "text": "Exacto. Y el tema no se queda en Monero. GrapheneOS se preguntó en voz alta por qué alguien se conformaría con P-384, que sospecha que ahora podría ofrecer solo unos ciento veintiocho bits de seguridad, cuando hay opciones más fuertes que casi no cuestan rendimiento."
+        },
+        {
+          "host": "Chris",
+          "text": "Y el Certbot de la EFF ya ha empezado a actualizar los certificados de los usuarios a P-384 en la renovación. [sighs] Un buen recordatorio de que las consecuencias llegan mucho más allá de Monero."
+        },
+        {
+          "host": "Jessica",
+          "text": "Y de paso, Monero Talk dedicó su episodio cuatrocientos cuatro a preguntarse si la NSA tiene puertas traseras en las curvas elípticas. Es el tema que dominó la discusión de investigación esta semana."
+        },
+        {
+          "host": "Chris",
+          "text": "Vale, y ahora el precio, que merece su momento. Abrió la semana en unos doscientos noventa y siete dólares y cerró en unos trescientos cincuenta y seis. Una subida del diecinueve coma ocho por ciento."
+        },
+        {
+          "host": "Jessica",
+          "text": "[curious] Mientras que Bitcoin subió un tres por ciento. Casi toda la subida llegó en los dos primeros días, con el martes como mayor movimiento individual."
+        },
+        {
+          "host": "Chris",
+          "text": "Luego hubo un retroceso el jueves y el viernes, y el fin de semana volvió a subir hasta terminar en la zona máxima de la semana. El rango fue de unos doscientos noventa y siete a unos trescientos sesenta y dos dólares."
+        },
+        {
+          "host": "Jessica",
+          "text": "Eso sí, con matices: la semana solo recupera una parte de una caída de alrededor del treinta y tres por ciento en el último mes, y el volumen fue muy inferior al de la semana anterior."
+        },
+        {
+          "host": "Chris",
+          "text": "Vale, pasemos a desarrollo. Hay un pull request que propone Tx Relay v2: anunciar hashes en vez de transacciones completas."
+        },
+        {
+          "host": "Jessica",
+          "text": "Ahora mismo, en la fase fluff, los nodos difunden transacciones completas. Con la propuesta, se anuncian hashes, y cada nodo descarga una transacción una sola vez en lugar de recibir copias de todos sus pares. También añade la expulsión de pares según un umbral."
+        },
+        {
+          "host": "Chris",
+          "text": "Otro arreglo con una cifra que impresiona: en la RPC de la cartera, get_bulk_payments multiplicaba los resultados cuando repetías IDs de pago."
+        },
+        {
+          "host": "Jessica",
+          "text": "[laughs] El informe citaba tres mil copias de un mismo ID que producían trescientos mil pagos, una respuesta de ciento treinta y un megabytes y mil cien megabytes de memoria usada. La corrección los deduplica."
+        },
+        {
+          "host": "Chris",
+          "text": "Y hay otro error, este en los archivos de boost, que podía pedir una lectura enorme. Un byte de longitud 0x80 daba la vuelta, pasaba la comprobación de tamaño y provocaba una petición de lectura de casi el tamaño máximo. El pull request rechaza longitudes fuera de rango al cargar archivos portables."
+        },
+        {
+          "host": "Jessica",
+          "text": "Y una más, sobre multifirma: las carteras multifirma dejarán de escribir una dirección antes de terminar la configuración, para que nadie comparta una dirección inválida. Es un cambio de compatibilidad: ya no escriben el archivo punto address punto txt, y la dirección aparece al completar la configuración."
+        },
+        {
+          "host": "Chris",
+          "text": "Pasamos al ecosistema. Cake Wallet y Monero.com sacaron la versión seis punto seis punto uno, tras la seis punto seis punto cero de principios de semana."
+        },
+        {
+          "host": "Jessica",
+          "text": "Agiliza el flujo de intercambio, sincroniza saldos e historial en silencio en segundo plano, amplía la oferta de stablecoins y añade una pestaña de Más acciones."
+        },
+        {
+          "host": "Chris",
+          "text": "Biscuit Wallet 1.3.0 es su primera versión tras la caída del alojamiento. Biscuit dice que enviar y recibir siguió funcionando mientras su servidor estuvo caído, pero los intercambios, los precios, la comprobación de actualizaciones y las descargas se vieron afectados."
+        },
+        {
+          "host": "Jessica",
+          "text": "La versión añade TRX y USDT en Tron y una advertencia sobre direcciones parecidas. Y hablando de financiación: las propuestas de j-berman y acx pasan a la fase de financiación."
+        },
+        {
+          "host": "Chris",
+          "text": "Son tres meses de trabajo a tiempo parcial en FCMP++ y Carrot de j-berman, y el mantenimiento de la cartera Monfluo de acx para el cuarto trimestre. Ya buscan donaciones en la página Funding Required."
+        },
+        {
+          "host": "Jessica",
+          "text": "Y una de intercambios: según Crypto Train, FixedFloat no cotiza Monero desde el treinta de noviembre. En una comparación de dos mil setecientas veintiuna cotizaciones en cincuenta y cinco pares de Monero, CCECash tuvo el mejor precio el veinticuatro por ciento de las veces, con Baltex y PegasusSwap en un dieciséis por ciento cada uno."
+        },
+        {
+          "host": "Chris",
+          "text": "En comunidad, Eigenwallet avisa de una página de phishing que imita su app. Dice que es una estafa y que solo debe descargarse desde eigenwallet.org o su GitHub."
+        },
+        {
+          "host": "Jessica",
+          "text": "Y un lector pidió en el repositorio meta el atrasado informe de transparencia del Fondo General. Señala que el informe semestral lleva casi dos años de retraso, y espera que Monero esté bien dotado de recursos para los retos de la IA y la era poscuántica que se avecinan."
+        },
+        {
+          "host": "Chris",
+          "text": "Y fuera de Monero, la noticia fuerte viene de Francia. Según Decrypt, un proyecto de ley propone penas de cinco años de cárcel por usar monedas de privacidad."
+        },
+        {
+          "host": "Jessica",
+          "text": "Penalizaría las transacciones con criptomonedas que refuercen el anonimato y con mezcladores, y exigiría declarar las carteras de autocustodia de más de cincuenta mil euros."
+        },
+        {
+          "host": "Chris",
+          "text": "En actualizaciones: Tor Browser 16.0.4 y Tails 7.19 traen correcciones de seguridad. Tor Browser incluye importantes arreglos de Firefox y un Tor actualizado, y Tails se basa en él y añade un aviso cuando el Almacenamiento Persistente se está llenando. Conviene actualizar."
+        },
+        {
+          "host": "Jessica",
+          "text": "Qubes OS publicó tres boletines, del ciento veintisiete al ciento veintinueve. Hablan de inyección en el portapapeles global, de una evasión del marco de color en ciertas ventanas y de errores de use-after-free en los backends PV de Linux. Se sigue actualizando con normalidad con la herramienta Qubes Update."
+        },
+        {
+          "host": "Chris",
+          "text": "Y GrapheneOS sacó la versión dos cero dos seis uno dos uno cero cero cero. Informó de un error poco frecuente de Android 17 QPR2 que afecta a algunos usuarios con un espacio Privado en un usuario secundario, y dice que ya está corregido. Hay una versión experimental para Pixel 11."
+        },
+        {
+          "host": "Jessica",
+          "text": "Y cerramos con Nestlé, que confirma una filtración de datos. Dice que se accedió a datos de empleados, consumidores y socios, mientras que las operaciones del negocio no se ven afectadas. Los atacantes exigen ochenta millones de dólares, en bitcoin o monero."
+        },
+        {
+          "host": "Chris",
+          "text": "[sarcastic] Qué cosas. Bueno, y para mirar adelante: el catorce de diciembre a las seis de la tarde UTC hay reunión de Monero Tech, con Seraphis y Jamtis, FCMP y otros temas a largo plazo. El quince, reunión de Cuprate."
+        },
+        {
+          "host": "Jessica",
+          "text": "Y el miércoles dieciséis a las cinco de la tarde UTC, el Monero Research Lab, con una posible respuesta al anuncio de la NSA sobre curvas elípticas y el ajuste de dificultad ASERT o WTEMA en el borrador del orden del día. Hay también un encuentro en Limasol, en Chipre, el quince a las siete de la tarde, hora local."
+        },
+        {
+          "host": "Chris",
+          "text": "Y los números de la red, rápido. El hashrate semanal medio fue de unos cinco coma noventa y ocho gigahashes por segundo, frente a seis coma cero ocho la semana anterior."
+        },
+        {
+          "host": "Jessica",
+          "text": "Casi veintinueve mil transacciones al día, contra unas treinta mil quinientas, y una comisión media de unas dos diezmilésimas de monero, algo menos que la semana pasada."
+        },
+        {
+          "host": "Chris",
+          "text": "Y hasta aquí el episodio. Todos los enlaces están en xmr.fan barra es barra news."
+        },
+        {
+          "host": "Jessica",
+          "text": "Gracias por escucharnos, y hasta la semana que viene."
+        }
+      ]
+    }
   },
   "generated": {
     "model": "anthropic/claude-sonnet-5.5",
@@ -1262,203 +1459,6 @@
         "summary": "上昇分の大半は最初の2日間に集中し、火曜日が最大の値動きでした。木曜と金曜の反落を経て、週末に再び上昇し、週の高値圏で終えました。それでも今週の上昇は、過去1か月の約33%の下落の一部を取り戻したにすぎず、取引高も前週を大きく下回りました。",
         "drivers": []
       }
-    }
-  },
-  "podcasts": {
-    "es": {
-      "file": "/podcast/2026-12-07.es.mp3",
-      "duration": 638,
-      "bytes": 5102071,
-      "hosts": [
-        "Chris",
-        "Jessica"
-      ],
-      "transcript": [
-        {
-          "host": "Chris",
-          "text": "Hola a todos, bienvenidos a The xmr.fan Times, la semana del siete de diciembre. Yo soy Chris."
-        },
-        {
-          "host": "Jessica",
-          "text": "Y yo soy Jessica. Hoy tenemos una versión nueva de Monero, el seguimiento del tema cuántico, o más bien de las curvas elípticas, y un repaso a la actualidad."
-        },
-        {
-          "host": "Chris",
-          "text": "Y no nos olvidemos del precio, que esta semana tiene tela. Pero empecemos por lo práctico: ya salió Monero v0.18.5.5, 'Fluorine Fermi'."
-        },
-        {
-          "host": "Jessica",
-          "text": "Es la versión menor recomendada, tanto para las carteras de línea de comandos como para la GUI. Corrige un problema con las marcas de tiempo en cadenas alternativas, una condición de carrera de datos en TLS y algunos errores del estado de las transacciones en la GUI."
-        },
-        {
-          "host": "Chris",
-          "text": "Y hay un cambio que a mí me llama la atención: elimina el descubrimiento de semillas por DNS. [curious] ¿Eso qué significa en cristiano?"
-        },
-        {
-          "host": "Jessica",
-          "text": "Que los nodos ya no usan DNS para encontrar nodos semilla, esos primeros contactos para entrar en la red. Además, ahora avisa cuando ZMQ está expuesto al exterior. Y ojo, que esto lo hace monerod, el Monero daemon, el programa que ejecuta un nodo."
-        },
-        {
-          "host": "Chris",
-          "text": "Muy bien. Pasemos al tema grande. La semana pasada contamos el borrador de tevador para un protocolo de Monero totalmente poscuántico, justo después del aviso de migración de la NSA."
-        },
-        {
-          "host": "Jessica",
-          "text": "Y esta semana la conversación se volvió más concreta. Mullvad lo resumió muy bien en una publicación sobre la nueva guía. Dice que las fuertes recomendaciones de pasar a la criptografía poscuántica no parecen deberse a ningún avance de los ordenadores cuánticos, sino a que las curvas elípticas parecen haber sido rotas también frente a atacantes convencionales."
-        },
-        {
-          "host": "Chris",
-          "text": "[exhales] Ahí está el giro. No es que venga el ordenador cuántico, es que la criptografía de curva elíptica, que es muy usada, parece tener un problema ya hoy. Eso lo dice Mullvad, ojo, lo tomamos como el resumen del ambiente."
-        },
-        {
-          "host": "Jessica",
-          "text": "Y a Monero le toca de lleno, porque se apoya mucho en las curvas elípticas. El Monero Research Lab se reunió el nueve de diciembre, y al día siguiente jeffro256 presentó una propuesta al CCS, el Community Crowdfunding System, que cita esa reunión."
-        },
-        {
-          "host": "Chris",
-          "text": "¿Y qué pide exactamente?"
-        },
-        {
-          "host": "Jessica",
-          "text": "Quiere trabajar a tiempo completo durante tres meses en una implementación e integración de Carrot y Jamtis de trescientos ochenta y tres bits, con la esperanza de tenerla lista a finales de año. Pide ciento veinte monero."
-        },
-        {
-          "host": "Chris",
-          "text": "Recordemos qué es cada cosa: Carrot es el nuevo esquema de direcciones que se está construyendo junto a FCMP++, y Jamtis es el diseño de direcciones del que surgió."
-        },
-        {
-          "host": "Jessica",
-          "text": "Exacto. Y el tema no se queda en Monero. GrapheneOS se preguntó en voz alta por qué alguien se conformaría con P-384, que sospecha que ahora podría ofrecer solo unos ciento veintiocho bits de seguridad, cuando hay opciones más fuertes que casi no cuestan rendimiento."
-        },
-        {
-          "host": "Chris",
-          "text": "Y el Certbot de la EFF ya ha empezado a actualizar los certificados de los usuarios a P-384 en la renovación. [sighs] Un buen recordatorio de que las consecuencias llegan mucho más allá de Monero."
-        },
-        {
-          "host": "Jessica",
-          "text": "Y de paso, Monero Talk dedicó su episodio cuatrocientos cuatro a preguntarse si la NSA tiene puertas traseras en las curvas elípticas. Es el tema que dominó la discusión de investigación esta semana."
-        },
-        {
-          "host": "Chris",
-          "text": "Vale, y ahora el precio, que merece su momento. Abrió la semana en unos doscientos noventa y siete dólares y cerró en unos trescientos cincuenta y seis. Una subida del diecinueve coma ocho por ciento."
-        },
-        {
-          "host": "Jessica",
-          "text": "[curious] Mientras que Bitcoin subió un tres por ciento. Casi toda la subida llegó en los dos primeros días, con el martes como mayor movimiento individual."
-        },
-        {
-          "host": "Chris",
-          "text": "Luego hubo un retroceso el jueves y el viernes, y el fin de semana volvió a subir hasta terminar en la zona máxima de la semana. El rango fue de unos doscientos noventa y siete a unos trescientos sesenta y dos dólares."
-        },
-        {
-          "host": "Jessica",
-          "text": "Eso sí, con matices: la semana solo recupera una parte de una caída de alrededor del treinta y tres por ciento en el último mes, y el volumen fue muy inferior al de la semana anterior."
-        },
-        {
-          "host": "Chris",
-          "text": "Vale, pasemos a desarrollo. Hay un pull request que propone Tx Relay v2: anunciar hashes en vez de transacciones completas."
-        },
-        {
-          "host": "Jessica",
-          "text": "Ahora mismo, en la fase fluff, los nodos difunden transacciones completas. Con la propuesta, se anuncian hashes, y cada nodo descarga una transacción una sola vez en lugar de recibir copias de todos sus pares. También añade la expulsión de pares según un umbral."
-        },
-        {
-          "host": "Chris",
-          "text": "Otro arreglo con una cifra que impresiona: en la RPC de la cartera, get_bulk_payments multiplicaba los resultados cuando repetías IDs de pago."
-        },
-        {
-          "host": "Jessica",
-          "text": "[laughs] El informe citaba tres mil copias de un mismo ID que producían trescientos mil pagos, una respuesta de ciento treinta y un megabytes y mil cien megabytes de memoria usada. La corrección los deduplica."
-        },
-        {
-          "host": "Chris",
-          "text": "Y hay otro error, este en los archivos de boost, que podía pedir una lectura enorme. Un byte de longitud 0x80 daba la vuelta, pasaba la comprobación de tamaño y provocaba una petición de lectura de casi el tamaño máximo. El pull request rechaza longitudes fuera de rango al cargar archivos portables."
-        },
-        {
-          "host": "Jessica",
-          "text": "Y una más, sobre multifirma: las carteras multifirma dejarán de escribir una dirección antes de terminar la configuración, para que nadie comparta una dirección inválida. Es un cambio de compatibilidad: ya no escriben el archivo punto address punto txt, y la dirección aparece al completar la configuración."
-        },
-        {
-          "host": "Chris",
-          "text": "Pasamos al ecosistema. Cake Wallet y Monero.com sacaron la versión seis punto seis punto uno, tras la seis punto seis punto cero de principios de semana."
-        },
-        {
-          "host": "Jessica",
-          "text": "Agiliza el flujo de intercambio, sincroniza saldos e historial en silencio en segundo plano, amplía la oferta de stablecoins y añade una pestaña de Más acciones."
-        },
-        {
-          "host": "Chris",
-          "text": "Biscuit Wallet 1.3.0 es su primera versión tras la caída del alojamiento. Biscuit dice que enviar y recibir siguió funcionando mientras su servidor estuvo caído, pero los intercambios, los precios, la comprobación de actualizaciones y las descargas se vieron afectados."
-        },
-        {
-          "host": "Jessica",
-          "text": "La versión añade TRX y USDT en Tron y una advertencia sobre direcciones parecidas. Y hablando de financiación: las propuestas de j-berman y acx pasan a la fase de financiación."
-        },
-        {
-          "host": "Chris",
-          "text": "Son tres meses de trabajo a tiempo parcial en FCMP++ y Carrot de j-berman, y el mantenimiento de la cartera Monfluo de acx para el cuarto trimestre. Ya buscan donaciones en la página Funding Required."
-        },
-        {
-          "host": "Jessica",
-          "text": "Y una de intercambios: según Crypto Train, FixedFloat no cotiza Monero desde el treinta de noviembre. En una comparación de dos mil setecientas veintiuna cotizaciones en cincuenta y cinco pares de Monero, CCECash tuvo el mejor precio el veinticuatro por ciento de las veces, con Baltex y PegasusSwap en un dieciséis por ciento cada uno."
-        },
-        {
-          "host": "Chris",
-          "text": "En comunidad, Eigenwallet avisa de una página de phishing que imita su app. Dice que es una estafa y que solo debe descargarse desde eigenwallet.org o su GitHub."
-        },
-        {
-          "host": "Jessica",
-          "text": "Y un lector pidió en el repositorio meta el atrasado informe de transparencia del Fondo General. Señala que el informe semestral lleva casi dos años de retraso, y espera que Monero esté bien dotado de recursos para los retos de la IA y la era poscuántica que se avecinan."
-        },
-        {
-          "host": "Chris",
-          "text": "Y fuera de Monero, la noticia fuerte viene de Francia. Según Decrypt, un proyecto de ley propone penas de cinco años de cárcel por usar monedas de privacidad."
-        },
-        {
-          "host": "Jessica",
-          "text": "Penalizaría las transacciones con criptomonedas que refuercen el anonimato y con mezcladores, y exigiría declarar las carteras de autocustodia de más de cincuenta mil euros."
-        },
-        {
-          "host": "Chris",
-          "text": "En actualizaciones: Tor Browser 16.0.4 y Tails 7.19 traen correcciones de seguridad. Tor Browser incluye importantes arreglos de Firefox y un Tor actualizado, y Tails se basa en él y añade un aviso cuando el Almacenamiento Persistente se está llenando. Conviene actualizar."
-        },
-        {
-          "host": "Jessica",
-          "text": "Qubes OS publicó tres boletines, del ciento veintisiete al ciento veintinueve. Hablan de inyección en el portapapeles global, de una evasión del marco de color en ciertas ventanas y de errores de use-after-free en los backends PV de Linux. Se sigue actualizando con normalidad con la herramienta Qubes Update."
-        },
-        {
-          "host": "Chris",
-          "text": "Y GrapheneOS sacó la versión dos cero dos seis uno dos uno cero cero cero. Informó de un error poco frecuente de Android 17 QPR2 que afecta a algunos usuarios con un espacio Privado en un usuario secundario, y dice que ya está corregido. Hay una versión experimental para Pixel 11."
-        },
-        {
-          "host": "Jessica",
-          "text": "Y cerramos con Nestlé, que confirma una filtración de datos. Dice que se accedió a datos de empleados, consumidores y socios, mientras que las operaciones del negocio no se ven afectadas. Los atacantes exigen ochenta millones de dólares, en bitcoin o monero."
-        },
-        {
-          "host": "Chris",
-          "text": "[sarcastic] Qué cosas. Bueno, y para mirar adelante: el catorce de diciembre a las seis de la tarde UTC hay reunión de Monero Tech, con Seraphis y Jamtis, FCMP y otros temas a largo plazo. El quince, reunión de Cuprate."
-        },
-        {
-          "host": "Jessica",
-          "text": "Y el miércoles dieciséis a las cinco de la tarde UTC, el Monero Research Lab, con una posible respuesta al anuncio de la NSA sobre curvas elípticas y el ajuste de dificultad ASERT o WTEMA en el borrador del orden del día. Hay también un encuentro en Limasol, en Chipre, el quince a las siete de la tarde, hora local."
-        },
-        {
-          "host": "Chris",
-          "text": "Y los números de la red, rápido. El hashrate semanal medio fue de unos cinco coma noventa y ocho gigahashes por segundo, frente a seis coma cero ocho la semana anterior."
-        },
-        {
-          "host": "Jessica",
-          "text": "Casi veintinueve mil transacciones al día, contra unas treinta mil quinientas, y una comisión media de unas dos diezmilésimas de monero, algo menos que la semana pasada."
-        },
-        {
-          "host": "Chris",
-          "text": "Y hasta aquí el episodio. Todos los enlaces están en xmr.fan barra es barra news."
-        },
-        {
-          "host": "Jessica",
-          "text": "Gracias por escucharnos, y hasta la semana que viene."
-        }
-      ]
     }
   }
 }
