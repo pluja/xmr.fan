@@ -163,7 +163,7 @@
   },
   "no": 10,
   "week": "2026-12-14",
-  "draft": true,
+  "draft": false,
   "sample": false,
   "network": {
     "hash": 6.15,
@@ -524,6 +524,391 @@
         "text": "And I'm Jessica. See you next week."
       }
     ]
+  },
+  "podcasts": {
+    "es": {
+      "file": "/podcast/2026-12-14.es.mp3",
+      "duration": 723,
+      "bytes": 5787315,
+      "hosts": [
+        "Chris",
+        "Jessica"
+      ],
+      "transcript": [
+        {
+          "host": "Chris",
+          "text": "Hola, hola, y bienvenidos a The xmr.fan Times, el repaso semanal de lo que pasa en Monero. Soy Chris, estoy con Jessica, y esta es la semana del catorce de diciembre."
+        },
+        {
+          "host": "Jessica",
+          "text": "Y venimos con tema: un exchange descentralizado que pausa el trading por un hackeo, un borrador de especificaciones de Jamtis, y una buena ración de noticias de privacidad fuera de Monero. Más el precio y los números de la red."
+        },
+        {
+          "host": "Chris",
+          "text": "¿Empezamos por lo que más se ha movido?"
+        },
+        {
+          "host": "Jessica",
+          "text": "Sí, porque es lo que la gente quiere saber. Retoswap, un exchange descentralizado de Monero, ha pausado el trading tras un hackeo."
+        },
+        {
+          "host": "Chris",
+          "text": "¿Y dónde se ha anunciado?"
+        },
+        {
+          "host": "Jessica",
+          "text": "Según un anuncio compartido en Monero Town. Ahí está la información, y por ahora es todo lo que hay."
+        },
+        {
+          "host": "Chris",
+          "text": "O sea que si lo usas, toca esperar a que el equipo dé más información."
+        },
+        {
+          "host": "Jessica",
+          "text": "Exacto. Poco más se sabe de momento, así que lo prudente es leerlo así, sin conclusiones de más."
+        },
+        {
+          "host": "Chris",
+          "text": "Y sin especular con lo que no sabemos."
+        },
+        {
+          "host": "Jessica",
+          "text": "Mejor no. Cuando haya detalle, lo contamos."
+        },
+        {
+          "host": "Chris",
+          "text": "Vamos al precio, que esta semana se movió."
+        },
+        {
+          "host": "Jessica",
+          "text": "Abrimos en trescientos sesenta y dos coma siete dólares y cerramos en trescientos ochenta y uno coma veintidós. Un cinco coma uno por ciento arriba."
+        },
+        {
+          "host": "Chris",
+          "text": "Con un rango entre trescientos cuarenta coma cero cinco y trescientos ochenta y nueve."
+        },
+        {
+          "host": "Jessica",
+          "text": "Las subidas llegaron en dos saltos: el jueves, un seis coma cinco por ciento, y el sábado, un cinco coma dos. Antes de eso, el miércoles, habíamos tocado el mínimo de la semana."
+        },
+        {
+          "host": "Chris",
+          "text": "El fin de semana fue plano. Y el bitcoin, un tres coma cuatro por ciento abajo."
+        },
+        {
+          "host": "Jessica",
+          "text": "Lo que me llama la atención es el contexto: aunque cerremos arriba, seguimos bastante por debajo de donde estábamos hace un mes."
+        },
+        {
+          "host": "Chris",
+          "text": "Cuando llegó a cotizar hasta quinientos veinticuatro coma treinta y seis dólares."
+        },
+        {
+          "host": "Jessica",
+          "text": "Eso es. Y ahí lo dejamos, que no hacemos predicciones."
+        },
+        {
+          "host": "Chris",
+          "text": "Nosotros contamos lo que pasa, no lo que va a pasar. [sarcastic] Lo de adivinar el precio se lo dejamos a otros."
+        },
+        {
+          "host": "Jessica",
+          "text": "Vamos al tema técnico, que esta semana es bonito."
+        },
+        {
+          "host": "Chris",
+          "text": "Tevador ha publicado en el Monero Research Lab los borradores de especificaciones de una variante de Jamtis de trescientos ochenta y tres bits. Está marcada como borrador."
+        },
+        {
+          "host": "Jessica",
+          "text": "Para quien no sepa qué es Jamtis: es un protocolo de direccionamiento previsto para la próxima actualización, FCMP++. Trae un nuevo formato de dirección, con direcciones de doscientos cuarenta y siete caracteres, y nuevas funciones de privacidad y usabilidad."
+        },
+        {
+          "host": "Chris",
+          "text": "Doscientos cuarenta y siete caracteres... eso no se copia a mano."
+        },
+        {
+          "host": "Jessica",
+          "text": "Ni se te ocurra intentarlo. [laughs] Aunque la idea es que sean más cómodas, no más incómodas."
+        },
+        {
+          "host": "Chris",
+          "text": "Y tevador dice que el diseño está recortado hasta el hueso. Es su frase: recortado hasta el hueso."
+        },
+        {
+          "host": "Jessica",
+          "text": "Recortado hasta el hueso para reducir la complejidad y el coste de auditarlo e implementarlo. Su comparación es que la complejidad ahora es bastante similar a la de Carrot."
+        },
+        {
+          "host": "Chris",
+          "text": "¿Y Carrot no era el otro esquema de direccionamiento que se estaba desarrollando para esa misma actualización?"
+        },
+        {
+          "host": "Jessica",
+          "text": "Eso es. Carrot ya iba por ahí. Así que esta semana, de esos dos caminos, uno ha dejado un borrador de especificaciones sobre la mesa."
+        },
+        {
+          "host": "Chris",
+          "text": "[curious] ¿Y esto qué significa para mi cartera? ¿Tengo que hacer algo?"
+        },
+        {
+          "host": "Jessica",
+          "text": "Hoy no. Es trabajo en fase temprana. Nada que los usuarios tengamos que hacer hoy."
+        },
+        {
+          "host": "Chris",
+          "text": "La próxima reunión del Monero Research Lab es el veintitrés de diciembre, y en la agenda, aún sin confirmar, asoma una posible respuesta al anuncio de la NSA sobre curvas elípticas."
+        },
+        {
+          "host": "Jessica",
+          "text": "Y esta semana también apareció un informe de diseño de Generalized Bulletproofs estrella."
+        },
+        {
+          "host": "Chris",
+          "text": "También en fase temprana, ¿no?"
+        },
+        {
+          "host": "Jessica",
+          "text": "También. Que no nos pase lo de siempre: es papel, no es un lanzamiento."
+        },
+        {
+          "host": "Chris",
+          "text": "Y todo esto conecta con la conversación de financiación de la semana pasada."
+        },
+        {
+          "host": "Jessica",
+          "text": "Conecta, y una de esas propuestas ya está totalmente financiada. De eso hablamos en un rato."
+        },
+        {
+          "host": "Chris",
+          "text": "Vamos con el resto de noticias, que hay unas cuantas."
+        },
+        {
+          "host": "Jessica",
+          "text": "Treinta pull requests fusionadas en el repo principal esta semana."
+        },
+        {
+          "host": "Chris",
+          "text": "Y bastante variado: actualizaciones de dependencias, con OpenSSL, unbound, hidapi y alguna más; varias correcciones de P2P, como saltarse los nodos semilla baneados y excluir a los pares ocultos del objetivo de sincronización; y nuevos objetivos de fuzzing."
+        },
+        {
+          "host": "Jessica",
+          "text": "Y un cambio curioso: los flags de refuerzo del sistema de compilación pasaron a ser opcionales."
+        },
+        {
+          "host": "Chris",
+          "text": "¿Y eso qué implica?"
+        },
+        {
+          "host": "Jessica",
+          "text": "Que quien compile decide si los activa o no. Menos rigidez al compilar, digamos."
+        },
+        {
+          "host": "Chris",
+          "text": "Otra que me gusta: una pull request nueva impone un relay de transacciones retardado y solo entrante por Tor e I2P."
+        },
+        {
+          "host": "Jessica",
+          "text": "¿Solo entrante?"
+        },
+        {
+          "host": "Chris",
+          "text": "Solo entrante y retardado. Es una alternativa a una propuesta anterior, replanteada tras los comentarios de vtnerd."
+        },
+        {
+          "host": "Jessica",
+          "text": "O sea, que si tienes un monerod en casa, es decir, el daemon de Monero, el programa que ejecuta un nodo, esas transacciones no salen disparadas."
+        },
+        {
+          "host": "Chris",
+          "text": "Esa es la idea. Y además había una condición de carrera en P2P que podía seguir enviando transacciones a una conexión cerrada."
+        },
+        {
+          "host": "Jessica",
+          "text": "Suena a esos bugs que nadie ve hasta que duelen."
+        },
+        {
+          "host": "Chris",
+          "text": "La corrección registra a los pares salientes en el notifier dentro del manejador del handshake. Antes, una conexión saliente cerrada podía seguir registrada, así que las transacciones de la fase fluff seguían encolándose hacia ella."
+        },
+        {
+          "host": "Jessica",
+          "text": "O sea, hablando a un teléfono descolgado."
+        },
+        {
+          "host": "Chris",
+          "text": "Exacto. Y otra parecida: el límite de in-peers ahora comprueba las conexiones activas."
+        },
+        {
+          "host": "Jessica",
+          "text": "¿Y qué pasaba antes?"
+        },
+        {
+          "host": "Chris",
+          "text": "Que una ráfaga de conexiones entrantes podía saltarse el límite, porque cada una veía un recuento desactualizado. Y acababas con más pares entrantes de los que permite el flag in-peers."
+        },
+        {
+          "host": "Jessica",
+          "text": "[laughs] Un recuento que no cuenta. Muy bonito."
+        },
+        {
+          "host": "Chris",
+          "text": "Y la última del bloque: una pull request hace que la wallet valide las claves de los miembros del anillo al gestionar pruebas de gasto y la firma en frío heredada."
+        },
+        {
+          "host": "Jessica",
+          "text": "Pruebas de gasto y firma en frío heredada verificando claves de los miembros del anillo. [exhales] De esas correcciones que no se ven, pero están."
+        },
+        {
+          "host": "Chris",
+          "text": "Al ecosistema. Y aquí está el spoiler del que hablábamos: la CCS, el sistema de financiación colectiva de la comunidad, la propuesta de FCMP++ y Carrot de j-berman, está totalmente financiada."
+        },
+        {
+          "host": "Jessica",
+          "text": "La CCS es el Community Crowdfunding System, y su propuesta era de tres meses de trabajo a tiempo parcial en FCMP++ y Carrot."
+        },
+        {
+          "host": "Chris",
+          "text": "Y alcanzó ciento treinta y tres moneros en veintiuna contribuciones. El cien por ciento del objetivo."
+        },
+        {
+          "host": "Jessica",
+          "text": "Totalmente financiada. [mischievously] A veces la comunidad responde rápido."
+        },
+        {
+          "host": "Chris",
+          "text": "Cake Wallet 6.7.0 corrige el enrutamiento de Monero por Tor. La versión arregla un fallo por el que Monero y Wownero seguían enrutándose por Tor después de desactivarlo."
+        },
+        {
+          "host": "Jessica",
+          "text": "Ese es un bug desconcertante, porque tú crees que lo has apagado y resulta que no. También baja las comisiones de Zcash, mejora Bitcoin Payjoin y muestra solicitudes de WalletConnect más claras."
+        },
+        {
+          "host": "Chris",
+          "text": "Los usuarios de Cake Wallet deberían actualizar."
+        },
+        {
+          "host": "Jessica",
+          "text": "Eigenwallet 5.2.0 acorta el caché de cotizaciones y añade una guía para sitios de swap."
+        },
+        {
+          "host": "Chris",
+          "text": "¿Cuánto lo acorta?"
+        },
+        {
+          "host": "Jessica",
+          "text": "Los makers de ASB ahora guardan en caché las cotizaciones calculadas durante treinta segundos en lugar de ciento veinte, y se puede configurar con maker punto quote cache ttl secs."
+        },
+        {
+          "host": "Chris",
+          "text": "Las notas de la versión también explican cómo alojar un sitio de swap con el orquestador, para que los visitantes puedan cambiar bitcoin por Monero usando la extensión del navegador."
+        },
+        {
+          "host": "Jessica",
+          "text": "Y de comunidad: el MAGIC Monero Fund abre su elección de 2027."
+        },
+        {
+          "host": "Chris",
+          "text": "Se anima a la gente a solicitar poder votar, y cualquiera que quiera ayudar a Monero en los próximos años puede presentar su candidatura al comité."
+        },
+        {
+          "host": "Jessica",
+          "text": "Monero Talk, episodio cuatrocientos cinco, se pregunta si un ordenador cuántico puede romper Monero."
+        },
+        {
+          "host": "Chris",
+          "text": "[exhales] Y recibe a Rigo Salazar, de Cypher Stack, para hablar del susto criptográfico, la nueva curva, FCMP y el salto a la era poscuántica."
+        },
+        {
+          "host": "Jessica",
+          "text": "Un episodio para escuchar con calma y sin el pánico puesto."
+        },
+        {
+          "host": "Chris",
+          "text": "Y salimos de Monero. Tails 7.19.1 es una versión de seguridad no programada."
+        },
+        {
+          "host": "Jessica",
+          "text": "Actualiza el kernel de Linux para corregir varias vulnerabilidades de seguridad, y soluciona problemas al iniciar Tails 7.19 en algunos ordenadores. Los usuarios de Tails deberían actualizar."
+        },
+        {
+          "host": "Chris",
+          "text": "El Senado aprueba la renovación de la Sección 702 de FISA. Los legisladores votaron setenta y tres a veinticinco para reautorizar la facultad de vigilancia."
+        },
+        {
+          "host": "Jessica",
+          "text": "[sighs] Y ahora pasa a Trump antes de que los demócratas recuperen el Congreso el mes que viene."
+        },
+        {
+          "host": "Chris",
+          "text": "Qubes OS publica tres boletines de seguridad más."
+        },
+        {
+          "host": "Jessica",
+          "text": "QSB ciento treinta trata problemas de gestión de memoria en Xen, QSB ciento treinta y uno una condición de carrera en el área de tiempo de vCPU, y QSB ciento treinta y dos un fallo de confusión de ventanas con override-redirect."
+        },
+        {
+          "host": "Chris",
+          "text": "Y los usuarios, a seguir actualizando con normalidad mediante la herramienta Qubes Update."
+        },
+        {
+          "host": "Jessica",
+          "text": "Apple retrasa sus funciones de IA que escuchan."
+        },
+        {
+          "host": "Chris",
+          "text": "Después de que 404 Media mostrara que Siri Recap y Live Rewind captaban conversaciones de desconocidos sin consentimiento, Apple dice que retrasará el despliegue."
+        },
+        {
+          "host": "Jessica",
+          "text": "Y todos los Motorola Signature 27 vendrán desbloqueados y listos para GrapheneOS."
+        },
+        {
+          "host": "Chris",
+          "text": "GrapheneOS dice que el dispositivo no necesita cuenta ni código de desbloqueo, que podrá instalarse cuando salga, a principios de 2027, y que el equipo trabaja para eliminar la espera de siete días."
+        },
+        {
+          "host": "Jessica",
+          "text": "Lo de la espera de siete días fuera sería un buen cambio, [laughs] que dicen que ya trabajan en ello."
+        },
+        {
+          "host": "Chris",
+          "text": "Y antes de los números, la agenda de la semana que viene."
+        },
+        {
+          "host": "Jessica",
+          "text": "Lunes, veintiuno, a las dieciocho hora UTC, reunión de Monero Tech en el canal no-wallet-left-behind, con Seraphis, Jamtis y FCMPs en la agenda."
+        },
+        {
+          "host": "Chris",
+          "text": "Martes, veintidós, a las dieciocho UTC, reunión de Cuprate en IRC-Libera y Matrix, en los canales de Cuprate. Y miércoles, veintitrés, a las diecisiete UTC, el Monero Research Lab."
+        },
+        {
+          "host": "Jessica",
+          "text": "Con esa agenda aún sin confirmar: la posible respuesta al anuncio de la NSA sobre curvas elípticas, un cambio en el ajuste de dificultad y la mitigación de la minería egoísta."
+        },
+        {
+          "host": "Chris",
+          "text": "Los números de la red, promedios semanales. Hashrate: seis coma quince gigahashes por segundo, frente a cinco coma noventa y ocho la semana pasada."
+        },
+        {
+          "host": "Jessica",
+          "text": "Veintinueve mil ciento cuarenta y dos transacciones al día, frente a veintiocho mil ochocientas dos. Y la comisión media sigue en torno a una cuarta parte de una milésima de monero: doscientas cincuenta y cuatro millonésimas, frente a doscientas treinta y una la semana pasada."
+        },
+        {
+          "host": "Chris",
+          "text": "Y si alguna vez quieres ver lo que cuesta una transacción ahora mismo, tienes xmr.fan slash fee."
+        },
+        {
+          "host": "Jessica",
+          "text": "Eso es todo por esta semana. Los enlaces de todo lo que hemos mencionado están en xmr.fan slash es slash news."
+        },
+        {
+          "host": "Chris",
+          "text": "Gracias por acompañarnos. Nos vemos la que viene."
+        }
+      ]
+    }
   },
   "generated": {
     "model": "anthropic/claude-sonnet-5.5",
@@ -1172,391 +1557,6 @@
         "summary": "値上がりは木曜(+6.5%)と土曜(+5.2%)の2回に分かれてやってきました。水曜に週の安値をつけたあとの反発で、週末は横ばいでした。それでもXMRは、524.36まで上げていた1か月前の水準をまだ大きく下回っています。",
         "drivers": []
       }
-    }
-  },
-  "podcasts": {
-    "es": {
-      "file": "/podcast/2026-12-14.es.mp3",
-      "duration": 723,
-      "bytes": 5787315,
-      "hosts": [
-        "Chris",
-        "Jessica"
-      ],
-      "transcript": [
-        {
-          "host": "Chris",
-          "text": "Hola, hola, y bienvenidos a The xmr.fan Times, el repaso semanal de lo que pasa en Monero. Soy Chris, estoy con Jessica, y esta es la semana del catorce de diciembre."
-        },
-        {
-          "host": "Jessica",
-          "text": "Y venimos con tema: un exchange descentralizado que pausa el trading por un hackeo, un borrador de especificaciones de Jamtis, y una buena ración de noticias de privacidad fuera de Monero. Más el precio y los números de la red."
-        },
-        {
-          "host": "Chris",
-          "text": "¿Empezamos por lo que más se ha movido?"
-        },
-        {
-          "host": "Jessica",
-          "text": "Sí, porque es lo que la gente quiere saber. Retoswap, un exchange descentralizado de Monero, ha pausado el trading tras un hackeo."
-        },
-        {
-          "host": "Chris",
-          "text": "¿Y dónde se ha anunciado?"
-        },
-        {
-          "host": "Jessica",
-          "text": "Según un anuncio compartido en Monero Town. Ahí está la información, y por ahora es todo lo que hay."
-        },
-        {
-          "host": "Chris",
-          "text": "O sea que si lo usas, toca esperar a que el equipo dé más información."
-        },
-        {
-          "host": "Jessica",
-          "text": "Exacto. Poco más se sabe de momento, así que lo prudente es leerlo así, sin conclusiones de más."
-        },
-        {
-          "host": "Chris",
-          "text": "Y sin especular con lo que no sabemos."
-        },
-        {
-          "host": "Jessica",
-          "text": "Mejor no. Cuando haya detalle, lo contamos."
-        },
-        {
-          "host": "Chris",
-          "text": "Vamos al precio, que esta semana se movió."
-        },
-        {
-          "host": "Jessica",
-          "text": "Abrimos en trescientos sesenta y dos coma siete dólares y cerramos en trescientos ochenta y uno coma veintidós. Un cinco coma uno por ciento arriba."
-        },
-        {
-          "host": "Chris",
-          "text": "Con un rango entre trescientos cuarenta coma cero cinco y trescientos ochenta y nueve."
-        },
-        {
-          "host": "Jessica",
-          "text": "Las subidas llegaron en dos saltos: el jueves, un seis coma cinco por ciento, y el sábado, un cinco coma dos. Antes de eso, el miércoles, habíamos tocado el mínimo de la semana."
-        },
-        {
-          "host": "Chris",
-          "text": "El fin de semana fue plano. Y el bitcoin, un tres coma cuatro por ciento abajo."
-        },
-        {
-          "host": "Jessica",
-          "text": "Lo que me llama la atención es el contexto: aunque cerremos arriba, seguimos bastante por debajo de donde estábamos hace un mes."
-        },
-        {
-          "host": "Chris",
-          "text": "Cuando llegó a cotizar hasta quinientos veinticuatro coma treinta y seis dólares."
-        },
-        {
-          "host": "Jessica",
-          "text": "Eso es. Y ahí lo dejamos, que no hacemos predicciones."
-        },
-        {
-          "host": "Chris",
-          "text": "Nosotros contamos lo que pasa, no lo que va a pasar. [sarcastic] Lo de adivinar el precio se lo dejamos a otros."
-        },
-        {
-          "host": "Jessica",
-          "text": "Vamos al tema técnico, que esta semana es bonito."
-        },
-        {
-          "host": "Chris",
-          "text": "Tevador ha publicado en el Monero Research Lab los borradores de especificaciones de una variante de Jamtis de trescientos ochenta y tres bits. Está marcada como borrador."
-        },
-        {
-          "host": "Jessica",
-          "text": "Para quien no sepa qué es Jamtis: es un protocolo de direccionamiento previsto para la próxima actualización, FCMP++. Trae un nuevo formato de dirección, con direcciones de doscientos cuarenta y siete caracteres, y nuevas funciones de privacidad y usabilidad."
-        },
-        {
-          "host": "Chris",
-          "text": "Doscientos cuarenta y siete caracteres... eso no se copia a mano."
-        },
-        {
-          "host": "Jessica",
-          "text": "Ni se te ocurra intentarlo. [laughs] Aunque la idea es que sean más cómodas, no más incómodas."
-        },
-        {
-          "host": "Chris",
-          "text": "Y tevador dice que el diseño está recortado hasta el hueso. Es su frase: recortado hasta el hueso."
-        },
-        {
-          "host": "Jessica",
-          "text": "Recortado hasta el hueso para reducir la complejidad y el coste de auditarlo e implementarlo. Su comparación es que la complejidad ahora es bastante similar a la de Carrot."
-        },
-        {
-          "host": "Chris",
-          "text": "¿Y Carrot no era el otro esquema de direccionamiento que se estaba desarrollando para esa misma actualización?"
-        },
-        {
-          "host": "Jessica",
-          "text": "Eso es. Carrot ya iba por ahí. Así que esta semana, de esos dos caminos, uno ha dejado un borrador de especificaciones sobre la mesa."
-        },
-        {
-          "host": "Chris",
-          "text": "[curious] ¿Y esto qué significa para mi cartera? ¿Tengo que hacer algo?"
-        },
-        {
-          "host": "Jessica",
-          "text": "Hoy no. Es trabajo en fase temprana. Nada que los usuarios tengamos que hacer hoy."
-        },
-        {
-          "host": "Chris",
-          "text": "La próxima reunión del Monero Research Lab es el veintitrés de diciembre, y en la agenda, aún sin confirmar, asoma una posible respuesta al anuncio de la NSA sobre curvas elípticas."
-        },
-        {
-          "host": "Jessica",
-          "text": "Y esta semana también apareció un informe de diseño de Generalized Bulletproofs estrella."
-        },
-        {
-          "host": "Chris",
-          "text": "También en fase temprana, ¿no?"
-        },
-        {
-          "host": "Jessica",
-          "text": "También. Que no nos pase lo de siempre: es papel, no es un lanzamiento."
-        },
-        {
-          "host": "Chris",
-          "text": "Y todo esto conecta con la conversación de financiación de la semana pasada."
-        },
-        {
-          "host": "Jessica",
-          "text": "Conecta, y una de esas propuestas ya está totalmente financiada. De eso hablamos en un rato."
-        },
-        {
-          "host": "Chris",
-          "text": "Vamos con el resto de noticias, que hay unas cuantas."
-        },
-        {
-          "host": "Jessica",
-          "text": "Treinta pull requests fusionadas en el repo principal esta semana."
-        },
-        {
-          "host": "Chris",
-          "text": "Y bastante variado: actualizaciones de dependencias, con OpenSSL, unbound, hidapi y alguna más; varias correcciones de P2P, como saltarse los nodos semilla baneados y excluir a los pares ocultos del objetivo de sincronización; y nuevos objetivos de fuzzing."
-        },
-        {
-          "host": "Jessica",
-          "text": "Y un cambio curioso: los flags de refuerzo del sistema de compilación pasaron a ser opcionales."
-        },
-        {
-          "host": "Chris",
-          "text": "¿Y eso qué implica?"
-        },
-        {
-          "host": "Jessica",
-          "text": "Que quien compile decide si los activa o no. Menos rigidez al compilar, digamos."
-        },
-        {
-          "host": "Chris",
-          "text": "Otra que me gusta: una pull request nueva impone un relay de transacciones retardado y solo entrante por Tor e I2P."
-        },
-        {
-          "host": "Jessica",
-          "text": "¿Solo entrante?"
-        },
-        {
-          "host": "Chris",
-          "text": "Solo entrante y retardado. Es una alternativa a una propuesta anterior, replanteada tras los comentarios de vtnerd."
-        },
-        {
-          "host": "Jessica",
-          "text": "O sea, que si tienes un monerod en casa, es decir, el daemon de Monero, el programa que ejecuta un nodo, esas transacciones no salen disparadas."
-        },
-        {
-          "host": "Chris",
-          "text": "Esa es la idea. Y además había una condición de carrera en P2P que podía seguir enviando transacciones a una conexión cerrada."
-        },
-        {
-          "host": "Jessica",
-          "text": "Suena a esos bugs que nadie ve hasta que duelen."
-        },
-        {
-          "host": "Chris",
-          "text": "La corrección registra a los pares salientes en el notifier dentro del manejador del handshake. Antes, una conexión saliente cerrada podía seguir registrada, así que las transacciones de la fase fluff seguían encolándose hacia ella."
-        },
-        {
-          "host": "Jessica",
-          "text": "O sea, hablando a un teléfono descolgado."
-        },
-        {
-          "host": "Chris",
-          "text": "Exacto. Y otra parecida: el límite de in-peers ahora comprueba las conexiones activas."
-        },
-        {
-          "host": "Jessica",
-          "text": "¿Y qué pasaba antes?"
-        },
-        {
-          "host": "Chris",
-          "text": "Que una ráfaga de conexiones entrantes podía saltarse el límite, porque cada una veía un recuento desactualizado. Y acababas con más pares entrantes de los que permite el flag in-peers."
-        },
-        {
-          "host": "Jessica",
-          "text": "[laughs] Un recuento que no cuenta. Muy bonito."
-        },
-        {
-          "host": "Chris",
-          "text": "Y la última del bloque: una pull request hace que la wallet valide las claves de los miembros del anillo al gestionar pruebas de gasto y la firma en frío heredada."
-        },
-        {
-          "host": "Jessica",
-          "text": "Pruebas de gasto y firma en frío heredada verificando claves de los miembros del anillo. [exhales] De esas correcciones que no se ven, pero están."
-        },
-        {
-          "host": "Chris",
-          "text": "Al ecosistema. Y aquí está el spoiler del que hablábamos: la CCS, el sistema de financiación colectiva de la comunidad, la propuesta de FCMP++ y Carrot de j-berman, está totalmente financiada."
-        },
-        {
-          "host": "Jessica",
-          "text": "La CCS es el Community Crowdfunding System, y su propuesta era de tres meses de trabajo a tiempo parcial en FCMP++ y Carrot."
-        },
-        {
-          "host": "Chris",
-          "text": "Y alcanzó ciento treinta y tres moneros en veintiuna contribuciones. El cien por ciento del objetivo."
-        },
-        {
-          "host": "Jessica",
-          "text": "Totalmente financiada. [mischievously] A veces la comunidad responde rápido."
-        },
-        {
-          "host": "Chris",
-          "text": "Cake Wallet 6.7.0 corrige el enrutamiento de Monero por Tor. La versión arregla un fallo por el que Monero y Wownero seguían enrutándose por Tor después de desactivarlo."
-        },
-        {
-          "host": "Jessica",
-          "text": "Ese es un bug desconcertante, porque tú crees que lo has apagado y resulta que no. También baja las comisiones de Zcash, mejora Bitcoin Payjoin y muestra solicitudes de WalletConnect más claras."
-        },
-        {
-          "host": "Chris",
-          "text": "Los usuarios de Cake Wallet deberían actualizar."
-        },
-        {
-          "host": "Jessica",
-          "text": "Eigenwallet 5.2.0 acorta el caché de cotizaciones y añade una guía para sitios de swap."
-        },
-        {
-          "host": "Chris",
-          "text": "¿Cuánto lo acorta?"
-        },
-        {
-          "host": "Jessica",
-          "text": "Los makers de ASB ahora guardan en caché las cotizaciones calculadas durante treinta segundos en lugar de ciento veinte, y se puede configurar con maker punto quote cache ttl secs."
-        },
-        {
-          "host": "Chris",
-          "text": "Las notas de la versión también explican cómo alojar un sitio de swap con el orquestador, para que los visitantes puedan cambiar bitcoin por Monero usando la extensión del navegador."
-        },
-        {
-          "host": "Jessica",
-          "text": "Y de comunidad: el MAGIC Monero Fund abre su elección de 2027."
-        },
-        {
-          "host": "Chris",
-          "text": "Se anima a la gente a solicitar poder votar, y cualquiera que quiera ayudar a Monero en los próximos años puede presentar su candidatura al comité."
-        },
-        {
-          "host": "Jessica",
-          "text": "Monero Talk, episodio cuatrocientos cinco, se pregunta si un ordenador cuántico puede romper Monero."
-        },
-        {
-          "host": "Chris",
-          "text": "[exhales] Y recibe a Rigo Salazar, de Cypher Stack, para hablar del susto criptográfico, la nueva curva, FCMP y el salto a la era poscuántica."
-        },
-        {
-          "host": "Jessica",
-          "text": "Un episodio para escuchar con calma y sin el pánico puesto."
-        },
-        {
-          "host": "Chris",
-          "text": "Y salimos de Monero. Tails 7.19.1 es una versión de seguridad no programada."
-        },
-        {
-          "host": "Jessica",
-          "text": "Actualiza el kernel de Linux para corregir varias vulnerabilidades de seguridad, y soluciona problemas al iniciar Tails 7.19 en algunos ordenadores. Los usuarios de Tails deberían actualizar."
-        },
-        {
-          "host": "Chris",
-          "text": "El Senado aprueba la renovación de la Sección 702 de FISA. Los legisladores votaron setenta y tres a veinticinco para reautorizar la facultad de vigilancia."
-        },
-        {
-          "host": "Jessica",
-          "text": "[sighs] Y ahora pasa a Trump antes de que los demócratas recuperen el Congreso el mes que viene."
-        },
-        {
-          "host": "Chris",
-          "text": "Qubes OS publica tres boletines de seguridad más."
-        },
-        {
-          "host": "Jessica",
-          "text": "QSB ciento treinta trata problemas de gestión de memoria en Xen, QSB ciento treinta y uno una condición de carrera en el área de tiempo de vCPU, y QSB ciento treinta y dos un fallo de confusión de ventanas con override-redirect."
-        },
-        {
-          "host": "Chris",
-          "text": "Y los usuarios, a seguir actualizando con normalidad mediante la herramienta Qubes Update."
-        },
-        {
-          "host": "Jessica",
-          "text": "Apple retrasa sus funciones de IA que escuchan."
-        },
-        {
-          "host": "Chris",
-          "text": "Después de que 404 Media mostrara que Siri Recap y Live Rewind captaban conversaciones de desconocidos sin consentimiento, Apple dice que retrasará el despliegue."
-        },
-        {
-          "host": "Jessica",
-          "text": "Y todos los Motorola Signature 27 vendrán desbloqueados y listos para GrapheneOS."
-        },
-        {
-          "host": "Chris",
-          "text": "GrapheneOS dice que el dispositivo no necesita cuenta ni código de desbloqueo, que podrá instalarse cuando salga, a principios de 2027, y que el equipo trabaja para eliminar la espera de siete días."
-        },
-        {
-          "host": "Jessica",
-          "text": "Lo de la espera de siete días fuera sería un buen cambio, [laughs] que dicen que ya trabajan en ello."
-        },
-        {
-          "host": "Chris",
-          "text": "Y antes de los números, la agenda de la semana que viene."
-        },
-        {
-          "host": "Jessica",
-          "text": "Lunes, veintiuno, a las dieciocho hora UTC, reunión de Monero Tech en el canal no-wallet-left-behind, con Seraphis, Jamtis y FCMPs en la agenda."
-        },
-        {
-          "host": "Chris",
-          "text": "Martes, veintidós, a las dieciocho UTC, reunión de Cuprate en IRC-Libera y Matrix, en los canales de Cuprate. Y miércoles, veintitrés, a las diecisiete UTC, el Monero Research Lab."
-        },
-        {
-          "host": "Jessica",
-          "text": "Con esa agenda aún sin confirmar: la posible respuesta al anuncio de la NSA sobre curvas elípticas, un cambio en el ajuste de dificultad y la mitigación de la minería egoísta."
-        },
-        {
-          "host": "Chris",
-          "text": "Los números de la red, promedios semanales. Hashrate: seis coma quince gigahashes por segundo, frente a cinco coma noventa y ocho la semana pasada."
-        },
-        {
-          "host": "Jessica",
-          "text": "Veintinueve mil ciento cuarenta y dos transacciones al día, frente a veintiocho mil ochocientas dos. Y la comisión media sigue en torno a una cuarta parte de una milésima de monero: doscientas cincuenta y cuatro millonésimas, frente a doscientas treinta y una la semana pasada."
-        },
-        {
-          "host": "Chris",
-          "text": "Y si alguna vez quieres ver lo que cuesta una transacción ahora mismo, tienes xmr.fan slash fee."
-        },
-        {
-          "host": "Jessica",
-          "text": "Eso es todo por esta semana. Los enlaces de todo lo que hemos mencionado están en xmr.fan slash es slash news."
-        },
-        {
-          "host": "Chris",
-          "text": "Gracias por acompañarnos. Nos vemos la que viene."
-        }
-      ]
     }
   }
 }
