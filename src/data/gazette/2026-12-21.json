@@ -95,7 +95,7 @@
   },
   "no": 11,
   "week": "2026-12-21",
-  "draft": true,
+  "draft": false,
   "sample": false,
   "network": {
     "hash": 6.57,
@@ -589,6 +589,351 @@
       }
     ]
   },
+  "podcasts": {
+    "es": {
+      "file": "/podcast/2026-12-21.es.mp3",
+      "duration": 660,
+      "bytes": 5279286,
+      "hosts": [
+        "Chris",
+        "Jessica"
+      ],
+      "transcript": [
+        {
+          "host": "Chris",
+          "text": "Hola a todos, bienvenidos a The xmr.fan Times. Soy Chris, estamos en la semana del veintiuno de diciembre y este es el episodio número once."
+        },
+        {
+          "host": "Jessica",
+          "text": "Y yo soy Jessica. Hola, Chris. Hoy tenemos una actualización obligatoria para Haveno, una mención de Anthropic a la criptografía de Zcash, novedades de P2Pool y un buen paquete de cambios sobre Tor e I2P."
+        },
+        {
+          "host": "Chris",
+          "text": "Además, el precio, una frase de GrapheneOS, lo de Eigenwallet y la Sección 702 en Estados Unidos. Hay tela, así que empecemos."
+        },
+        {
+          "host": "Jessica",
+          "text": "Adelante. ¿Con qué abrimos?"
+        },
+        {
+          "host": "Chris",
+          "text": "Con Haveno. El exchange descentralizado que opera con Monero publicó la versión uno punto quince punto cero."
+        },
+        {
+          "host": "Jessica",
+          "text": "Y lo importante: está marcada como obligatoria. O sea, quien opere en Haveno tiene que actualizar, no es de las que uno deja para el fin de semana."
+        },
+        {
+          "host": "Chris",
+          "text": "Exacto. Es una actualización de seguridad con una lista larga de correcciones sobre cómo se verifican los intercambios, los depósitos y las disputas."
+        },
+        {
+          "host": "Jessica",
+          "text": "[curious] Espera, esas tres cosas son justo las partes delicadas de un exchange entre personas, ¿no? El intercambio, el depósito y la disputa."
+        },
+        {
+          "host": "Chris",
+          "text": "Sí, ahí es donde la verificación pesa más. Cuando hay dinero de por medio y no hay una empresa en el centro, que las comprobaciones sean correctas lo es todo."
+        },
+        {
+          "host": "Jessica",
+          "text": "Y recordemos que la semana pasada ya fue de seguridad. Retoswap pausó el trading después de un hackeo."
+        },
+        {
+          "host": "Chris",
+          "text": "Son historias distintas y no voy a mezclarlas, pero sí se nota que el tema de la seguridad en los intercambios sigue sobre la mesa."
+        },
+        {
+          "host": "Jessica",
+          "text": "Bien. Pasemos al precio, que esta semana tuvo su movimiento."
+        },
+        {
+          "host": "Chris",
+          "text": "Monero abrió la semana en unos trescientos ochenta dólares, más exactamente trescientos setenta y nueve con ochenta y tres, y cerró en casi cuatrocientos, en cuatrocientos menos unos centavos, bueno, trescientos noventa y nueve con sesenta y cinco."
+        },
+        {
+          "host": "Jessica",
+          "text": "Eso es una subida del cinco coma dos por ciento. Y Bitcoin, en el mismo periodo, subió un seis coma siete."
+        },
+        {
+          "host": "Chris",
+          "text": "O sea que esta vez Monero se quedó un poco por detrás de Bitcoin."
+        },
+        {
+          "host": "Jessica",
+          "text": "Casi toda la subida llegó el viernes. Ese día saltó un ocho por ciento hasta el máximo semanal, cuatrocientos diecisiete dólares."
+        },
+        {
+          "host": "Chris",
+          "text": "Y el sábado devolvió un seis y medio por ciento. Subida rápida, bajada rápida."
+        },
+        {
+          "host": "Jessica",
+          "text": "El mínimo de la semana llegó a mitad de semana, en unos trescientos cincuenta y dos dólares. Así que el rango fue de trescientos cincuenta y dos a cuatrocientos diecisiete."
+        },
+        {
+          "host": "Chris",
+          "text": "Y para ponerlo en contexto: los precios siguen muy por encima del mínimo de treinta días, que fue de doscientos cuarenta y uno."
+        },
+        {
+          "host": "Jessica",
+          "text": "Pero todavía por debajo del máximo de treinta días, cuatrocientos cuarenta y uno. Eso es todo lo que diremos del precio, sin predicciones, como siempre."
+        },
+        {
+          "host": "Chris",
+          "text": "Siempre. Ahora, el tema principal de la semana, que es curioso. Decrypt informa de que Anthropic, en un debate sobre los esfuerzos de criptografía poscuántica, señaló la criptografía de Zcash como quizá la más sofisticada en uso."
+        },
+        {
+          "host": "Jessica",
+          "text": "[laughs] Y según el artículo, Zcash subió dos dígitos porcentuales tras la noticia. Una frase en un debate y el mercado se mueve."
+        },
+        {
+          "host": "Chris",
+          "text": "Ya ves. Pero lo interesante no es la reacción del precio, sino de qué se está hablando."
+        },
+        {
+          "host": "Jessica",
+          "text": "Cuéntales, que quienes siguen Monero conocen el hilo cuántico."
+        },
+        {
+          "host": "Chris",
+          "text": "Llevamos varias semanas con él. Primero la advertencia de migración de la NSA, luego el borrador de protocolo poscuántico de tevador y después la discusión de investigación que vino detrás."
+        },
+        {
+          "host": "Jessica",
+          "text": "Entonces, ¿qué aporta esta semana? Porque eso ya lo habíamos contado."
+        },
+        {
+          "host": "Chris",
+          "text": "Aporta que la atención del público general ahora se dirige a la criptografía de las monedas de privacidad en su conjunto. Ya no es solo una conversación entre gente de investigación."
+        },
+        {
+          "host": "Jessica",
+          "text": "Pero ojo con las conclusiones, que la práctica es modesta."
+        },
+        {
+          "host": "Chris",
+          "text": "Muy modesta. Nada de esta noticia cambia cómo funciona Monero hoy. Ni su criptografía ni nada de lo que haces con tu cartera."
+        },
+        {
+          "host": "Jessica",
+          "text": "Lo que sí cambia es el ambiente. Las preguntas sobre la criptografía a largo plazo ya no se limitan a foros de nicho."
+        },
+        {
+          "host": "Chris",
+          "text": "Y si alguien se pregunta de qué va exactamente la privacidad de Monero, hay una explicación en palabras sencillas en xmr punto fan barra eli5."
+        },
+        {
+          "host": "Jessica",
+          "text": "Muy bien. Ahora lo que se oyó por ahí. Esta semana tenemos una sola frase, de GrapheneOS."
+        },
+        {
+          "host": "Chris",
+          "text": "Traducida del inglés, dijo @GrapheneOS: «DNS sobre UDP está muerto y es hora de seguir adelante. Se hará sobre TCP y QUIC.»"
+        },
+        {
+          "host": "Jessica",
+          "text": "[mischievously] Qué manera de enterrar un protocolo. Sin florituras ni minuto de silencio."
+        },
+        {
+          "host": "Chris",
+          "text": "Ni una flor en la tumba. [laughs] Y, ya que estamos con ellos, GrapheneOS publicó su última versión, la dos cero dos seis uno dos dos seis cero cero, el veintiséis de diciembre."
+        },
+        {
+          "host": "Jessica",
+          "text": "Perfecto. Vamos con el desarrollo, y empezamos con P2Pool."
+        },
+        {
+          "host": "Chris",
+          "text": "P2Pool versión cuatro punto diecinueve. Añade comprobaciones y advertencias previas a FCMP++, a Carrot y a RandomX versión dos."
+        },
+        {
+          "host": "Jessica",
+          "text": "Eso son comprobaciones para lo que viene. No todo es futuro, además. También trae un montón de correcciones."
+        },
+        {
+          "host": "Chris",
+          "text": "Sí. Corrige un interbloqueo en la minería combinada con Tari, un fallo con las plantillas de bloque y unas pruebas de merkle incorrectas."
+        },
+        {
+          "host": "Jessica",
+          "text": "Y varios fallos de RandomX en OpenBSD y en RISC-V."
+        },
+        {
+          "host": "Chris",
+          "text": "Quien mine con P2Pool debería actualizar. Y las notas de la versión recuerdan algo: primero hay que sincronizar el reloj del sistema."
+        },
+        {
+          "host": "Jessica",
+          "text": "El clásico. Todo el mundo cree que su reloj está bien, hasta que no lo está."
+        },
+        {
+          "host": "Chris",
+          "text": "Ahora el repositorio principal. Se fusionaron trece pull requests esta semana. Pull request, para quien no lo sepa, es una propuesta de cambio en el código que se revisa y se incorpora."
+        },
+        {
+          "host": "Jessica",
+          "text": "Trece, bastante menos que los treinta de la semana pasada, que fue de mucho endurecimiento de la red entre pares y de la cartera."
+        },
+        {
+          "host": "Chris",
+          "text": "Entre los cambios hubo una corrección en la validación del aviso de OpenAlias, y errores de fondos insuficientes más claros en la API de la cartera."
+        },
+        {
+          "host": "Jessica",
+          "text": "Me gusta eso último. Un error que se entiende es un error que se puede arreglar."
+        },
+        {
+          "host": "Chris",
+          "text": "Totalmente. También se añadió validación del número de partes en el intercambio de claves multifirma, y un límite más bajo en el lote restringido de getblocks por altura."
+        },
+        {
+          "host": "Jessica",
+          "text": "Y hay un cambio pequeño pero con intención en wallet2. La cartera ahora deriva su clave de ringdb antes de cifrar la clave de gasto."
+        },
+        {
+          "host": "Chris",
+          "text": "Es solo un cambio de orden. La clave de la base de datos de anillos se deriva primero, y después se cifra la clave de gasto."
+        },
+        {
+          "host": "Jessica",
+          "text": "[curious] Y el resto fue sobre todo Tor e I2P, ¿verdad? Eso continúa lo que vimos la semana pasada con el retardo en la retransmisión."
+        },
+        {
+          "host": "Chris",
+          "text": "Sí, es la continuación. Hay tres cambios. El primero: las transacciones locales no se retransmiten hasta que Tor o I2P tengan una conexión saliente."
+        },
+        {
+          "host": "Jessica",
+          "text": "Explícalo, porque suena sutil."
+        },
+        {
+          "host": "Chris",
+          "text": "Con una sola red de anonimato, las transacciones locales enviadas mientras no había conexión saliente se marcaban como retransmitidas sin enviarse."
+        },
+        {
+          "host": "Jessica",
+          "text": "O sea, el nodo creía que las había mandado, pero no."
+        },
+        {
+          "host": "Chris",
+          "text": "Eso. Y solo salían con el retardo progresivo del pool, que empieza en cinco minutos y va creciendo hasta cuatro horas."
+        },
+        {
+          "host": "Jessica",
+          "text": "Cuatro horas esperando una transacción. Uf. Y ahora?"
+        },
+        {
+          "host": "Chris",
+          "text": "Ahora esperan a que haya una conexión y salen cuando la hay."
+        },
+        {
+          "host": "Jessica",
+          "text": "Bien. ¿Y el segundo cambio?"
+        },
+        {
+          "host": "Chris",
+          "text": "Las conexiones entrantes de Tor e I2P esperan a que el nodo se sincronice. Durante la sincronización, un nodo ignora las transacciones entrantes."
+        },
+        {
+          "host": "Jessica",
+          "text": "Entonces esas conexiones no servían de nada."
+        },
+        {
+          "host": "Chris",
+          "text": "Solo ocupaban espacios, y además revelaban el progreso de la sincronización a pares anónimos."
+        },
+        {
+          "host": "Jessica",
+          "text": "[sighs] Una fuga pequeña, pero fuga. Ahora se rechazan hasta que termina la sincronización inicial."
+        },
+        {
+          "host": "Chris",
+          "text": "Y el tercero está relacionado. Un pull request hace que monerod, el demonio de Monero, el programa que ejecuta un nodo, envíe datos de sincronización todo en ceros en las conexiones salientes de Tor e I2P."
+        },
+        {
+          "host": "Jessica",
+          "text": "Todo en ceros. Qué imagen."
+        },
+        {
+          "host": "Chris",
+          "text": "Se presenta como alternativa a otra propuesta, la número once mil seiscientos setenta y uno. Así que todavía hay discusión sobre cuál es el mejor camino."
+        },
+        {
+          "host": "Jessica",
+          "text": "Pasemos al ecosistema. Eigenwallet cinco punto tres punto cero rediseña las cotizaciones de Kraken para los makers de swaps."
+        },
+        {
+          "host": "Chris",
+          "text": "Los makers de ASB ahora derivan las cotizaciones de Kraken a partir de los pares de Monero contra dólar y de Bitcoin contra dólar."
+        },
+        {
+          "host": "Jessica",
+          "text": "Además reconectan los feeds que se quedan en silencio, y reinician los retardos de reintento tras una actualización exitosa."
+        },
+        {
+          "host": "Chris",
+          "text": "Y los operadores pueden ofrecer por HTTP la cotización actual y el identificador de par, en la ruta GET barra quote."
+        },
+        {
+          "host": "Jessica",
+          "text": "Bien. Salimos un momento de Monero, a la privacidad en general. Según la EFF, el Congreso aprobó una prórroga a corto plazo de la Sección 702 de la FISA."
+        },
+        {
+          "host": "Chris",
+          "text": "La prórroga permite que la recopilación masiva continúe hasta el siete de junio de dos mil veintisiete."
+        },
+        {
+          "host": "Jessica",
+          "text": "Eso sí, se añadió un informe de transparencia, pero todavía no se exige una orden judicial."
+        },
+        {
+          "host": "Chris",
+          "text": "Y lo que consigue es dar más tiempo a los legisladores para negociar cuando empiece el nuevo Congreso en enero."
+        },
+        {
+          "host": "Jessica",
+          "text": "Recordemos que la semana pasada el Senado había aprobado una renovación. Esta es la continuación, en versión corta."
+        },
+        {
+          "host": "Chris",
+          "text": "Y ahora, los números de la red, en un par de frases. El hashrate medio fue de seis coma cinco siete gigahashes por segundo, desde seis coma quince de la semana anterior."
+        },
+        {
+          "host": "Jessica",
+          "text": "Las transacciones diarias fueron veintisiete mil trescientas diez, frente a las veintinueve mil ciento cuarenta y dos."
+        },
+        {
+          "host": "Chris",
+          "text": "Y la comisión media subió a cero coma cero cero cero doscientos noventa y uno monero, desde cero coma cero cero cero doscientos cincuenta y cuatro."
+        },
+        {
+          "host": "Jessica",
+          "text": "Más hashrate, menos transacciones y comisión un poco más alta. Eso fue la semana."
+        },
+        {
+          "host": "Chris",
+          "text": "Resumen rápido: Haveno obliga a actualizar, la criptografía de las monedas de privacidad está en la conversación general, y Tor e I2P siguen puliéndose."
+        },
+        {
+          "host": "Jessica",
+          "text": "Y P2Pool pide actualizar, con el reloj sincronizado primero."
+        },
+        {
+          "host": "Chris",
+          "text": "Eso es. Todos los enlaces de lo que hemos contado están en xmr punto fan barra es barra news."
+        },
+        {
+          "host": "Jessica",
+          "text": "Gracias por escucharnos. Nos oímos la semana que viene."
+        },
+        {
+          "host": "Chris",
+          "text": "Hasta pronto, y felices fiestas."
+        }
+      ]
+    }
+  },
   "generated": {
     "model": "anthropic/claude-sonnet-5.5",
     "at": "2026-12-28T05:02:21.887Z",
@@ -1021,351 +1366,6 @@
         "summary": "上昇分の大半は金曜日に生まれました。XMR は8%急騰して今週の高値417.18をつけ、土曜日に6.5%下げました。週の安値は週半ばで、価格は30日間の安値241.47を大きく上回っていますが、30日間の高値441.33には届いていません。",
         "drivers": []
       }
-    }
-  },
-  "podcasts": {
-    "es": {
-      "file": "/podcast/2026-12-21.es.mp3",
-      "duration": 660,
-      "bytes": 5279286,
-      "hosts": [
-        "Chris",
-        "Jessica"
-      ],
-      "transcript": [
-        {
-          "host": "Chris",
-          "text": "Hola a todos, bienvenidos a The xmr.fan Times. Soy Chris, estamos en la semana del veintiuno de diciembre y este es el episodio número once."
-        },
-        {
-          "host": "Jessica",
-          "text": "Y yo soy Jessica. Hola, Chris. Hoy tenemos una actualización obligatoria para Haveno, una mención de Anthropic a la criptografía de Zcash, novedades de P2Pool y un buen paquete de cambios sobre Tor e I2P."
-        },
-        {
-          "host": "Chris",
-          "text": "Además, el precio, una frase de GrapheneOS, lo de Eigenwallet y la Sección 702 en Estados Unidos. Hay tela, así que empecemos."
-        },
-        {
-          "host": "Jessica",
-          "text": "Adelante. ¿Con qué abrimos?"
-        },
-        {
-          "host": "Chris",
-          "text": "Con Haveno. El exchange descentralizado que opera con Monero publicó la versión uno punto quince punto cero."
-        },
-        {
-          "host": "Jessica",
-          "text": "Y lo importante: está marcada como obligatoria. O sea, quien opere en Haveno tiene que actualizar, no es de las que uno deja para el fin de semana."
-        },
-        {
-          "host": "Chris",
-          "text": "Exacto. Es una actualización de seguridad con una lista larga de correcciones sobre cómo se verifican los intercambios, los depósitos y las disputas."
-        },
-        {
-          "host": "Jessica",
-          "text": "[curious] Espera, esas tres cosas son justo las partes delicadas de un exchange entre personas, ¿no? El intercambio, el depósito y la disputa."
-        },
-        {
-          "host": "Chris",
-          "text": "Sí, ahí es donde la verificación pesa más. Cuando hay dinero de por medio y no hay una empresa en el centro, que las comprobaciones sean correctas lo es todo."
-        },
-        {
-          "host": "Jessica",
-          "text": "Y recordemos que la semana pasada ya fue de seguridad. Retoswap pausó el trading después de un hackeo."
-        },
-        {
-          "host": "Chris",
-          "text": "Son historias distintas y no voy a mezclarlas, pero sí se nota que el tema de la seguridad en los intercambios sigue sobre la mesa."
-        },
-        {
-          "host": "Jessica",
-          "text": "Bien. Pasemos al precio, que esta semana tuvo su movimiento."
-        },
-        {
-          "host": "Chris",
-          "text": "Monero abrió la semana en unos trescientos ochenta dólares, más exactamente trescientos setenta y nueve con ochenta y tres, y cerró en casi cuatrocientos, en cuatrocientos menos unos centavos, bueno, trescientos noventa y nueve con sesenta y cinco."
-        },
-        {
-          "host": "Jessica",
-          "text": "Eso es una subida del cinco coma dos por ciento. Y Bitcoin, en el mismo periodo, subió un seis coma siete."
-        },
-        {
-          "host": "Chris",
-          "text": "O sea que esta vez Monero se quedó un poco por detrás de Bitcoin."
-        },
-        {
-          "host": "Jessica",
-          "text": "Casi toda la subida llegó el viernes. Ese día saltó un ocho por ciento hasta el máximo semanal, cuatrocientos diecisiete dólares."
-        },
-        {
-          "host": "Chris",
-          "text": "Y el sábado devolvió un seis y medio por ciento. Subida rápida, bajada rápida."
-        },
-        {
-          "host": "Jessica",
-          "text": "El mínimo de la semana llegó a mitad de semana, en unos trescientos cincuenta y dos dólares. Así que el rango fue de trescientos cincuenta y dos a cuatrocientos diecisiete."
-        },
-        {
-          "host": "Chris",
-          "text": "Y para ponerlo en contexto: los precios siguen muy por encima del mínimo de treinta días, que fue de doscientos cuarenta y uno."
-        },
-        {
-          "host": "Jessica",
-          "text": "Pero todavía por debajo del máximo de treinta días, cuatrocientos cuarenta y uno. Eso es todo lo que diremos del precio, sin predicciones, como siempre."
-        },
-        {
-          "host": "Chris",
-          "text": "Siempre. Ahora, el tema principal de la semana, que es curioso. Decrypt informa de que Anthropic, en un debate sobre los esfuerzos de criptografía poscuántica, señaló la criptografía de Zcash como quizá la más sofisticada en uso."
-        },
-        {
-          "host": "Jessica",
-          "text": "[laughs] Y según el artículo, Zcash subió dos dígitos porcentuales tras la noticia. Una frase en un debate y el mercado se mueve."
-        },
-        {
-          "host": "Chris",
-          "text": "Ya ves. Pero lo interesante no es la reacción del precio, sino de qué se está hablando."
-        },
-        {
-          "host": "Jessica",
-          "text": "Cuéntales, que quienes siguen Monero conocen el hilo cuántico."
-        },
-        {
-          "host": "Chris",
-          "text": "Llevamos varias semanas con él. Primero la advertencia de migración de la NSA, luego el borrador de protocolo poscuántico de tevador y después la discusión de investigación que vino detrás."
-        },
-        {
-          "host": "Jessica",
-          "text": "Entonces, ¿qué aporta esta semana? Porque eso ya lo habíamos contado."
-        },
-        {
-          "host": "Chris",
-          "text": "Aporta que la atención del público general ahora se dirige a la criptografía de las monedas de privacidad en su conjunto. Ya no es solo una conversación entre gente de investigación."
-        },
-        {
-          "host": "Jessica",
-          "text": "Pero ojo con las conclusiones, que la práctica es modesta."
-        },
-        {
-          "host": "Chris",
-          "text": "Muy modesta. Nada de esta noticia cambia cómo funciona Monero hoy. Ni su criptografía ni nada de lo que haces con tu cartera."
-        },
-        {
-          "host": "Jessica",
-          "text": "Lo que sí cambia es el ambiente. Las preguntas sobre la criptografía a largo plazo ya no se limitan a foros de nicho."
-        },
-        {
-          "host": "Chris",
-          "text": "Y si alguien se pregunta de qué va exactamente la privacidad de Monero, hay una explicación en palabras sencillas en xmr punto fan barra eli5."
-        },
-        {
-          "host": "Jessica",
-          "text": "Muy bien. Ahora lo que se oyó por ahí. Esta semana tenemos una sola frase, de GrapheneOS."
-        },
-        {
-          "host": "Chris",
-          "text": "Traducida del inglés, dijo @GrapheneOS: «DNS sobre UDP está muerto y es hora de seguir adelante. Se hará sobre TCP y QUIC.»"
-        },
-        {
-          "host": "Jessica",
-          "text": "[mischievously] Qué manera de enterrar un protocolo. Sin florituras ni minuto de silencio."
-        },
-        {
-          "host": "Chris",
-          "text": "Ni una flor en la tumba. [laughs] Y, ya que estamos con ellos, GrapheneOS publicó su última versión, la dos cero dos seis uno dos dos seis cero cero, el veintiséis de diciembre."
-        },
-        {
-          "host": "Jessica",
-          "text": "Perfecto. Vamos con el desarrollo, y empezamos con P2Pool."
-        },
-        {
-          "host": "Chris",
-          "text": "P2Pool versión cuatro punto diecinueve. Añade comprobaciones y advertencias previas a FCMP++, a Carrot y a RandomX versión dos."
-        },
-        {
-          "host": "Jessica",
-          "text": "Eso son comprobaciones para lo que viene. No todo es futuro, además. También trae un montón de correcciones."
-        },
-        {
-          "host": "Chris",
-          "text": "Sí. Corrige un interbloqueo en la minería combinada con Tari, un fallo con las plantillas de bloque y unas pruebas de merkle incorrectas."
-        },
-        {
-          "host": "Jessica",
-          "text": "Y varios fallos de RandomX en OpenBSD y en RISC-V."
-        },
-        {
-          "host": "Chris",
-          "text": "Quien mine con P2Pool debería actualizar. Y las notas de la versión recuerdan algo: primero hay que sincronizar el reloj del sistema."
-        },
-        {
-          "host": "Jessica",
-          "text": "El clásico. Todo el mundo cree que su reloj está bien, hasta que no lo está."
-        },
-        {
-          "host": "Chris",
-          "text": "Ahora el repositorio principal. Se fusionaron trece pull requests esta semana. Pull request, para quien no lo sepa, es una propuesta de cambio en el código que se revisa y se incorpora."
-        },
-        {
-          "host": "Jessica",
-          "text": "Trece, bastante menos que los treinta de la semana pasada, que fue de mucho endurecimiento de la red entre pares y de la cartera."
-        },
-        {
-          "host": "Chris",
-          "text": "Entre los cambios hubo una corrección en la validación del aviso de OpenAlias, y errores de fondos insuficientes más claros en la API de la cartera."
-        },
-        {
-          "host": "Jessica",
-          "text": "Me gusta eso último. Un error que se entiende es un error que se puede arreglar."
-        },
-        {
-          "host": "Chris",
-          "text": "Totalmente. También se añadió validación del número de partes en el intercambio de claves multifirma, y un límite más bajo en el lote restringido de getblocks por altura."
-        },
-        {
-          "host": "Jessica",
-          "text": "Y hay un cambio pequeño pero con intención en wallet2. La cartera ahora deriva su clave de ringdb antes de cifrar la clave de gasto."
-        },
-        {
-          "host": "Chris",
-          "text": "Es solo un cambio de orden. La clave de la base de datos de anillos se deriva primero, y después se cifra la clave de gasto."
-        },
-        {
-          "host": "Jessica",
-          "text": "[curious] Y el resto fue sobre todo Tor e I2P, ¿verdad? Eso continúa lo que vimos la semana pasada con el retardo en la retransmisión."
-        },
-        {
-          "host": "Chris",
-          "text": "Sí, es la continuación. Hay tres cambios. El primero: las transacciones locales no se retransmiten hasta que Tor o I2P tengan una conexión saliente."
-        },
-        {
-          "host": "Jessica",
-          "text": "Explícalo, porque suena sutil."
-        },
-        {
-          "host": "Chris",
-          "text": "Con una sola red de anonimato, las transacciones locales enviadas mientras no había conexión saliente se marcaban como retransmitidas sin enviarse."
-        },
-        {
-          "host": "Jessica",
-          "text": "O sea, el nodo creía que las había mandado, pero no."
-        },
-        {
-          "host": "Chris",
-          "text": "Eso. Y solo salían con el retardo progresivo del pool, que empieza en cinco minutos y va creciendo hasta cuatro horas."
-        },
-        {
-          "host": "Jessica",
-          "text": "Cuatro horas esperando una transacción. Uf. Y ahora?"
-        },
-        {
-          "host": "Chris",
-          "text": "Ahora esperan a que haya una conexión y salen cuando la hay."
-        },
-        {
-          "host": "Jessica",
-          "text": "Bien. ¿Y el segundo cambio?"
-        },
-        {
-          "host": "Chris",
-          "text": "Las conexiones entrantes de Tor e I2P esperan a que el nodo se sincronice. Durante la sincronización, un nodo ignora las transacciones entrantes."
-        },
-        {
-          "host": "Jessica",
-          "text": "Entonces esas conexiones no servían de nada."
-        },
-        {
-          "host": "Chris",
-          "text": "Solo ocupaban espacios, y además revelaban el progreso de la sincronización a pares anónimos."
-        },
-        {
-          "host": "Jessica",
-          "text": "[sighs] Una fuga pequeña, pero fuga. Ahora se rechazan hasta que termina la sincronización inicial."
-        },
-        {
-          "host": "Chris",
-          "text": "Y el tercero está relacionado. Un pull request hace que monerod, el demonio de Monero, el programa que ejecuta un nodo, envíe datos de sincronización todo en ceros en las conexiones salientes de Tor e I2P."
-        },
-        {
-          "host": "Jessica",
-          "text": "Todo en ceros. Qué imagen."
-        },
-        {
-          "host": "Chris",
-          "text": "Se presenta como alternativa a otra propuesta, la número once mil seiscientos setenta y uno. Así que todavía hay discusión sobre cuál es el mejor camino."
-        },
-        {
-          "host": "Jessica",
-          "text": "Pasemos al ecosistema. Eigenwallet cinco punto tres punto cero rediseña las cotizaciones de Kraken para los makers de swaps."
-        },
-        {
-          "host": "Chris",
-          "text": "Los makers de ASB ahora derivan las cotizaciones de Kraken a partir de los pares de Monero contra dólar y de Bitcoin contra dólar."
-        },
-        {
-          "host": "Jessica",
-          "text": "Además reconectan los feeds que se quedan en silencio, y reinician los retardos de reintento tras una actualización exitosa."
-        },
-        {
-          "host": "Chris",
-          "text": "Y los operadores pueden ofrecer por HTTP la cotización actual y el identificador de par, en la ruta GET barra quote."
-        },
-        {
-          "host": "Jessica",
-          "text": "Bien. Salimos un momento de Monero, a la privacidad en general. Según la EFF, el Congreso aprobó una prórroga a corto plazo de la Sección 702 de la FISA."
-        },
-        {
-          "host": "Chris",
-          "text": "La prórroga permite que la recopilación masiva continúe hasta el siete de junio de dos mil veintisiete."
-        },
-        {
-          "host": "Jessica",
-          "text": "Eso sí, se añadió un informe de transparencia, pero todavía no se exige una orden judicial."
-        },
-        {
-          "host": "Chris",
-          "text": "Y lo que consigue es dar más tiempo a los legisladores para negociar cuando empiece el nuevo Congreso en enero."
-        },
-        {
-          "host": "Jessica",
-          "text": "Recordemos que la semana pasada el Senado había aprobado una renovación. Esta es la continuación, en versión corta."
-        },
-        {
-          "host": "Chris",
-          "text": "Y ahora, los números de la red, en un par de frases. El hashrate medio fue de seis coma cinco siete gigahashes por segundo, desde seis coma quince de la semana anterior."
-        },
-        {
-          "host": "Jessica",
-          "text": "Las transacciones diarias fueron veintisiete mil trescientas diez, frente a las veintinueve mil ciento cuarenta y dos."
-        },
-        {
-          "host": "Chris",
-          "text": "Y la comisión media subió a cero coma cero cero cero doscientos noventa y uno monero, desde cero coma cero cero cero doscientos cincuenta y cuatro."
-        },
-        {
-          "host": "Jessica",
-          "text": "Más hashrate, menos transacciones y comisión un poco más alta. Eso fue la semana."
-        },
-        {
-          "host": "Chris",
-          "text": "Resumen rápido: Haveno obliga a actualizar, la criptografía de las monedas de privacidad está en la conversación general, y Tor e I2P siguen puliéndose."
-        },
-        {
-          "host": "Jessica",
-          "text": "Y P2Pool pide actualizar, con el reloj sincronizado primero."
-        },
-        {
-          "host": "Chris",
-          "text": "Eso es. Todos los enlaces de lo que hemos contado están en xmr punto fan barra es barra news."
-        },
-        {
-          "host": "Jessica",
-          "text": "Gracias por escucharnos. Nos oímos la semana que viene."
-        },
-        {
-          "host": "Chris",
-          "text": "Hasta pronto, y felices fiestas."
-        }
-      ]
     }
   }
 }
