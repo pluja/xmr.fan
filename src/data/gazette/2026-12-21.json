@@ -1,0 +1,1371 @@
+{
+  "recap": "A quiet holiday week with a security tilt: Haveno shipped a mandatory security update with a long list of trade-verification fixes, and P2Pool v4.19 added pre-FCMP++ checks and many bugfixes. The core repo merged 13 pull requests, mostly Tor/I2P relay and sync handling, and Eigenwallet 5.3.0 reworked how its swap makers get quotes. Outside Monero, Congress passed a short-term FISA Section 702 extension and Zcash's cryptography drew attention in a post-quantum discussion.",
+  "lead": {
+    "src": "github.com/haveno-dex/haveno",
+    "url": "https://github.com/haveno-dex/haveno/releases/tag/v1.15.0",
+    "h": "Haveno 1.15.0 is a mandatory security update",
+    "p": "Haveno, the decentralized exchange that trades Monero, shipped v1.15.0 with a long list of fixes to how trades, deposits and disputes are verified. The release is marked mandatory, so traders need to update."
+  },
+  "art": {
+    "file": "/news-art/2026-12-21.webp",
+    "alt": "Pixel-art padlock beside a coin on a table.",
+    "prompt": "A chunky orange padlock sitting on a charcoal table next to a coin."
+  },
+  "feature": {
+    "src": "decrypt.co",
+    "url": "https://decrypt.co/385624/zcash-bitcoin-surge-as-anthropic-highlights-post-quantum-cryptography-efforts",
+    "h": "Zcash's cryptography gets a post-quantum shout-out",
+    "dek": "An AI firm called Zcash's cryptography perhaps the most sophisticated deployed, and the quantum question keeps reaching privacy coins.",
+    "body": [
+      "Decrypt reports that Anthropic, in a discussion of post-quantum cryptography efforts, singled out Zcash's cryptography as \"perhaps the most sophisticated\" deployed. The privacy coin jumped by double digits on the news, per the article.",
+      "Monero readers will recognise the theme. Over recent weeks we have followed the quantum thread: the NSA's migration warning, tevador's draft post-quantum protocol and the research discussion that followed. This week shows that mainstream attention is now landing on privacy coins' cryptography as a whole.",
+      "The practical takeaway is modest: nothing in the item changes how Monero works today, but the questions about long-term cryptography are no longer confined to niche forums."
+    ]
+  },
+  "quotes": [
+    {
+      "text": "DNS-over-UDP is dead and it's time to move on. It's going to be done over TCP and QUIC.",
+      "who": "@GrapheneOS",
+      "url": "https://x.com/GrapheneOS/status/2137008437339005400",
+      "src": "x.com/GrapheneOS"
+    }
+  ],
+  "sections": {
+    "dev": [
+      {
+        "src": "github.com/SChernykh/p2pool",
+        "url": "https://github.com/SChernykh/p2pool/releases/tag/v4.19",
+        "h": "P2Pool v4.19 adds pre-FCMP++ checks and a pile of fixes",
+        "p": "The new release adds pre-FCMP++, Carrot and RandomX v2 checks and warnings. It also fixes a Tari merge-mining deadlock, a crash on block template failures, wrong merkle proofs and several RandomX crashes on OpenBSD and RISC-V. P2Pool miners should update, and the notes remind everyone to sync their system clock first."
+      },
+      {
+        "src": "github.com/monero-project/monero",
+        "url": "https://github.com/monero-project/monero/pulls?q=is%3Apr%20is%3Amerged%20merged%3A2026-12-21..2026-12-27",
+        "h": "13 pull requests merged in the core repo this week",
+        "p": "Changes include a fix to OpenAlias prompt validation, clearer insufficient-funds errors in the wallet API, multisig key-exchange share-count validation and a lower restricted getblocks-by-height batch limit. Much of the rest concerned Tor and I2P handling."
+      },
+      {
+        "src": "github.com/monero-project/monero",
+        "url": "https://github.com/monero-project/monero/pull/11899",
+        "h": "The wallet derives its ringdb key before encrypting the spend key",
+        "p": "A merged pull request changes the order in wallet2 so the ring database key is derived before the spend key is encrypted."
+      },
+      {
+        "src": "github.com/monero-project/monero",
+        "url": "https://github.com/monero-project/monero/pull/11884",
+        "h": "Local transactions stay unrelayed until Tor/I2P has an outgoing connection",
+        "p": "With a single anonymity network, local transactions sent while it had no outgoing connection were marked relayed without being sent, and only went out on the pool's backoff (5 minutes, growing to 4 hours). They now wait for a connection."
+      },
+      {
+        "src": "github.com/monero-project/monero",
+        "url": "https://github.com/monero-project/monero/pull/11872",
+        "h": "Inbound Tor and I2P connections wait until the node has synced",
+        "p": "While syncing, a node ignores incoming transactions, so these connections only used slots and revealed sync progress to anonymous peers. They are now rejected until initial sync completes. A related pull request makes monerod send all-zero sync data on outbound Tor and I2P connections, as an alternative to #11671.",
+        "more": [
+          {
+            "src": "github.com/monero-project/monero",
+            "url": "https://github.com/monero-project/monero/pull/11869"
+          }
+        ]
+      }
+    ],
+    "eco": [
+      {
+        "src": "github.com/eigenwallet/core",
+        "url": "https://github.com/eigenwallet/core/releases/tag/5.3.0",
+        "h": "Eigenwallet 5.3.0 reworks Kraken quotes for swap makers",
+        "p": "ASB makers now derive Kraken quotes from XMR/USD and BTC/USD, reconnect silent feeds and reset retry delays after a successful update. Operators can also serve the current quote and peer ID over HTTP at GET /quote."
+      }
+    ],
+    "comm": [],
+    "privacy": [
+      {
+        "src": "eff.org",
+        "url": "https://www.eff.org/deeplinks/2026/12/section-702-reauthorized-still-needs-warrant-requirement",
+        "h": "Congress passes a short-term FISA Section 702 extension",
+        "p": "EFF says the extension lets mass collection continue until June 7, 2027, with a transparency report added but still no warrant requirement. It gives lawmakers more time to negotiate once the new Congress begins in January."
+      },
+      {
+        "src": "grapheneos.org",
+        "url": "https://grapheneos.org/releases#2026122600",
+        "h": "GrapheneOS release 2026122600 is out",
+        "p": "GrapheneOS published its latest release on December 26."
+      }
+    ]
+  },
+  "no": 11,
+  "week": "2026-12-21",
+  "draft": true,
+  "sample": false,
+  "network": {
+    "hash": 6.57,
+    "fee": 0.000291,
+    "txs": 27310,
+    "height": 3837612,
+    "prev": {
+      "hash": 6.15,
+      "fee": 0.000254,
+      "txs": 29142
+    },
+    "history": []
+  },
+  "market": {
+    "open": 379.83,
+    "close": 399.65,
+    "high": 417.18,
+    "low": 352.54,
+    "change": 5.2,
+    "volume": 61940562,
+    "volumeChange": 34.7,
+    "mcap": 7533297811,
+    "btcChange": 6.7,
+    "series": [
+      373.62,
+      369.79,
+      362.53,
+      365.73,
+      371.29,
+      379.34,
+      374.81,
+      367.76,
+      368.41,
+      374.45,
+      370.28,
+      386.83,
+      372.11,
+      370.22,
+      354.1,
+      356.54,
+      360.79,
+      372.3,
+      375.54,
+      373.7,
+      375.62,
+      378.65,
+      383.55,
+      386.18,
+      390.67,
+      386.89,
+      390.47,
+      382.81,
+      399.6,
+      417.18,
+      411.08,
+      405.44,
+      402.1,
+      395.53,
+      385.15,
+      390.14,
+      386.02,
+      389.17,
+      388.35,
+      389.35,
+      398.43,
+      399.65
+    ],
+    "month": {
+      "change": -2,
+      "high": 441.33,
+      "low": 241.47
+    },
+    "analysis": {
+      "summary": "Most of the gain came on Friday, when XMR jumped 8% to the week's high of 417.18, then gave back 6.5% on Saturday. The week's low came midweek, and prices remain well above the 30-day low of 241.47 but below the 30-day high of 441.33.",
+      "drivers": [],
+      "watch": []
+    }
+  },
+  "podcast": {
+    "file": "/podcast/2026-12-21.mp3",
+    "duration": 666,
+    "bytes": 5325888,
+    "hosts": [
+      "Chris",
+      "Jessica"
+    ],
+    "transcript": [
+      {
+        "host": "Chris",
+        "text": "Welcome to The xmr.fan Times, the show where we walk through the Monero week so you don't have to read every pull request yourself. I'm Chris, and this is issue number eleven, the week of December twenty-first."
+      },
+      {
+        "host": "Jessica",
+        "text": "And I'm Jessica. Coming up: a mandatory security update for Haveno, a post-quantum shout-out for Zcash, a quote from GrapheneOS, and a week of core repo changes that were mostly about Tor and I2P."
+      },
+      {
+        "host": "Chris",
+        "text": "So many little details in the Tor and I2P ones. I'm looking forward to those."
+      },
+      {
+        "host": "Jessica",
+        "text": "You say that like it's a normal thing to look forward to. [laughs]"
+      },
+      {
+        "host": "Chris",
+        "text": "It's a normal thing in this chair. Okay, lead story. Haveno, the decentralized exchange that trades Monero, shipped version one point one five point zero."
+      },
+      {
+        "host": "Jessica",
+        "text": "And the important word is mandatory. The release is marked as a mandatory security update, so if you trade on Haveno, you need to update."
+      },
+      {
+        "host": "Chris",
+        "text": "What's actually in it? Because mandatory sounds scary."
+      },
+      {
+        "host": "Jessica",
+        "text": "The issue describes it as a long list of fixes to how trades, deposits and disputes are verified. That's the level of detail we have, but those are the core moving parts of an exchange, so it makes sense that they'd want everyone on the new version."
+      },
+      {
+        "host": "Chris",
+        "text": "Right, trades, deposits, disputes. That's basically the whole lifecycle of a trade."
+      },
+      {
+        "host": "Jessica",
+        "text": "Pretty much. And it follows on from last week, which was already a security-flavoured week. Retoswap paused trading after a hack."
+      },
+      {
+        "host": "Chris",
+        "text": "[curious] Do we know if those two are connected?"
+      },
+      {
+        "host": "Jessica",
+        "text": "Nothing in our notes says so, so I won't claim that. I'm just saying it's the second week in a row where security is the headline."
+      },
+      {
+        "host": "Chris",
+        "text": "Fair. And last week the core repo merged thirty pull requests, a lot of it peer-to-peer and wallet hardening, including delayed Tor and I2P relay."
+      },
+      {
+        "host": "Jessica",
+        "text": "Which, spoiler, is a thread that keeps going this week. We'll get there."
+      },
+      {
+        "host": "Chris",
+        "text": "Okay, but first the price, because people want to know. Monero opened the week at about three hundred eighty dollars and closed at about four hundred, so up five point two percent."
+      },
+      {
+        "host": "Jessica",
+        "text": "Bitcoin did a little better, up six point seven percent over the same stretch."
+      },
+      {
+        "host": "Chris",
+        "text": "So Monero trailed Bitcoin slightly this week. The range was about three hundred fifty-three dollars at the low to about four hundred seventeen at the high."
+      },
+      {
+        "host": "Jessica",
+        "text": "And most of the gain came on Friday. Monero jumped eight percent that day to hit the week's high of about four hundred seventeen dollars."
+      },
+      {
+        "host": "Chris",
+        "text": "Then Saturday it gave back six and a half percent."
+      },
+      {
+        "host": "Jessica",
+        "text": "[sighs] Up and then down, a very familiar shape."
+      },
+      {
+        "host": "Chris",
+        "text": "The week's low came midweek, so it wasn't a straight line up to Friday."
+      },
+      {
+        "host": "Jessica",
+        "text": "And for context, prices are still well above the thirty-day low of about two hundred forty-one dollars, but below the thirty-day high of about four hundred forty-one."
+      },
+      {
+        "host": "Chris",
+        "text": "That's the picture. We don't do predictions here, we just read you the numbers."
+      },
+      {
+        "host": "Jessica",
+        "text": "Exactly. Moving on to the feature, and this one is a bit of a cross-over story."
+      },
+      {
+        "host": "Chris",
+        "text": "Decrypt reports that Anthropic, in a discussion of post-quantum cryptography efforts, singled out Zcash's cryptography as, quote, perhaps the most sophisticated, end quote, deployed."
+      },
+      {
+        "host": "Jessica",
+        "text": "And according to the article, the privacy coin jumped by double digits on the news."
+      },
+      {
+        "host": "Chris",
+        "text": "Which tells you something about how much a single mention can move things."
+      },
+      {
+        "host": "Jessica",
+        "text": "It does. But for Monero listeners, the more interesting part is the theme. Post-quantum is something we've been following for weeks now."
+      },
+      {
+        "host": "Chris",
+        "text": "Right, there was the NSA's migration warning, then tevador's draft post-quantum protocol, and then the research discussion that followed."
+      },
+      {
+        "host": "Jessica",
+        "text": "So the quantum thread isn't new here. What's new is who's talking about it."
+      },
+      {
+        "host": "Chris",
+        "text": "[curious] Meaning what, exactly? Walk me through it."
+      },
+      {
+        "host": "Jessica",
+        "text": "Well, this week shows mainstream attention landing on privacy coins' cryptography as a whole. An article in a big crypto outlet, an AI firm in the conversation. It's not just a niche forum topic anymore."
+      },
+      {
+        "host": "Chris",
+        "text": "And I think we should be careful here. Nothing in this item changes how Monero works today."
+      },
+      {
+        "host": "Jessica",
+        "text": "Agreed. The practical takeaway is modest. The questions about long-term cryptography are just getting more attention."
+      },
+      {
+        "host": "Chris",
+        "text": "If any of that made you want a refresher on what Monero's privacy actually is, there's a plain-words explainer at xmr.fan slash eli5."
+      },
+      {
+        "host": "Jessica",
+        "text": "That's a good one for a friend who keeps asking what all this privacy talk is about."
+      },
+      {
+        "host": "Chris",
+        "text": "Now, our overheard segment. This week we've got one, from GrapheneOS."
+      },
+      {
+        "host": "Jessica",
+        "text": "They wrote, and I'm reading it exactly: \"DNS-over-UDP is dead and it's time to move on. It's going to be done over TCP and QUIC.\""
+      },
+      {
+        "host": "Chris",
+        "text": "[mischievously] Well, they don't hedge."
+      },
+      {
+        "host": "Jessica",
+        "text": "Not even a little. Dead, move on, done."
+      },
+      {
+        "host": "Chris",
+        "text": "It's a nice, confident note to go into the development section on."
+      },
+      {
+        "host": "Jessica",
+        "text": "Okay, development. Let's start with P2Pool, version four point one nine."
+      },
+      {
+        "host": "Chris",
+        "text": "The headline is that it adds checks and warnings for pre-FCMP++, Carrot and RandomX version two."
+      },
+      {
+        "host": "Jessica",
+        "text": "So that's P2Pool getting ready for the upcoming changes, flagging things miners should know about before they arrive."
+      },
+      {
+        "host": "Chris",
+        "text": "And then there's the fixes. A Tari merge-mining deadlock, which is a mouthful."
+      },
+      {
+        "host": "Jessica",
+        "text": "A crash on block template failures, wrong merkle proofs, and several RandomX crashes on OpenBSD and RISC-V."
+      },
+      {
+        "host": "Chris",
+        "text": "That's quite the list for one release."
+      },
+      {
+        "host": "Jessica",
+        "text": "P2Pool miners should update. And the notes include a reminder to sync your system clock first."
+      },
+      {
+        "host": "Chris",
+        "text": "[laughs] Of course. It's always the clock."
+      },
+      {
+        "host": "Jessica",
+        "text": "Someday there'll be a release note that doesn't say that, and I'll be suspicious."
+      },
+      {
+        "host": "Chris",
+        "text": "Now to the core repo. Thirteen pull requests merged this week. That's a calmer pace than last week's thirty."
+      },
+      {
+        "host": "Jessica",
+        "text": "But still a good mix. There's a fix to OpenAlias prompt validation, and clearer insufficient-funds errors in the wallet API."
+      },
+      {
+        "host": "Chris",
+        "text": "Which, if you've ever stared at a vague error message, you'll appreciate."
+      },
+      {
+        "host": "Jessica",
+        "text": "Then multisig key-exchange share-count validation, and a lower restricted limit on the getblocks-by-height batch."
+      },
+      {
+        "host": "Chris",
+        "text": "And as we said, much of the rest was about Tor and I2P handling."
+      },
+      {
+        "host": "Jessica",
+        "text": "There's also a small one in the wallet. A merged pull request changes the order in wallet2 so the ring database key is derived before the spend key is encrypted."
+      },
+      {
+        "host": "Chris",
+        "text": "So the order of operations changes. It's a small tweak that's easy to miss."
+      },
+      {
+        "host": "Jessica",
+        "text": "That's all the issue says about it, so I'll leave it there. Now the Tor and I2P changes, which I find genuinely interesting."
+      },
+      {
+        "host": "Chris",
+        "text": "Go ahead, you take the first one."
+      },
+      {
+        "host": "Jessica",
+        "text": "Okay. Local transactions now stay unrelayed until Tor or I2P has an outgoing connection."
+      },
+      {
+        "host": "Chris",
+        "text": "Walk me through the problem, because that sounds like it should have been obvious."
+      },
+      {
+        "host": "Jessica",
+        "text": "So, with a single anonymity network, if you sent a local transaction while that network had no outgoing connection, the transaction was marked as relayed, but it hadn't actually been sent."
+      },
+      {
+        "host": "Chris",
+        "text": "[curious] Wait, so it thought it had gone out, but it hadn't?"
+      },
+      {
+        "host": "Jessica",
+        "text": "Right. It only went out later, on the pool's backoff. That starts at five minutes and grows to four hours."
+      },
+      {
+        "host": "Chris",
+        "text": "Four hours. That's a long time to be sitting there thinking your transaction is on its way."
+      },
+      {
+        "host": "Jessica",
+        "text": "Now it simply waits for a connection instead, which is a lot more sensible."
+      },
+      {
+        "host": "Chris",
+        "text": "Okay, my turn. Inbound Tor and I2P connections now wait until the node has synced."
+      },
+      {
+        "host": "Jessica",
+        "text": "Why does that matter?"
+      },
+      {
+        "host": "Chris",
+        "text": "Because while a node is syncing, it ignores incoming transactions anyway. So those connections weren't doing anything useful. They just used up slots, and they revealed sync progress to anonymous peers."
+      },
+      {
+        "host": "Jessica",
+        "text": "Ah, so it was a small information leak and a waste of connection slots."
+      },
+      {
+        "host": "Chris",
+        "text": "Exactly. Now they're rejected until initial sync completes."
+      },
+      {
+        "host": "Jessica",
+        "text": "And there's a related pull request, right?"
+      },
+      {
+        "host": "Chris",
+        "text": "Yes. It makes monerod, the Monero daemon, which is the program that runs a node, send all-zero sync data on outbound Tor and I2P connections."
+      },
+      {
+        "host": "Jessica",
+        "text": "And that's offered as an alternative to pull request number eleven thousand six hundred seventy-one."
+      },
+      {
+        "host": "Chris",
+        "text": "So two different approaches to the same concern, which is not revealing sync progress."
+      },
+      {
+        "host": "Jessica",
+        "text": "I like that you can see the developers weighing options right there in the repo."
+      },
+      {
+        "host": "Chris",
+        "text": "It's open development at its most visible. Okay, ecosystem."
+      },
+      {
+        "host": "Jessica",
+        "text": "Eigenwallet five point three point zero reworks Kraken quotes for swap makers."
+      },
+      {
+        "host": "Chris",
+        "text": "For anyone new, swap makers are the folks providing liquidity in the atomic swaps. In this release, the ASB makers now derive Kraken quotes from the Monero-to-dollar and Bitcoin-to-dollar prices."
+      },
+      {
+        "host": "Jessica",
+        "text": "They also reconnect silent feeds and reset retry delays after a successful update."
+      },
+      {
+        "host": "Chris",
+        "text": "So if a price feed goes quiet, it reconnects instead of just sitting there."
+      },
+      {
+        "host": "Jessica",
+        "text": "And operators can now serve the current quote and peer ID over HTTP at slash quote."
+      },
+      {
+        "host": "Chris",
+        "text": "That's a handy addition for anyone running one."
+      },
+      {
+        "host": "Jessica",
+        "text": "Okay, privacy beyond Monero. The EFF says Congress passed a short-term FISA Section 702 extension."
+      },
+      {
+        "host": "Chris",
+        "text": "And last week's issue noted the Senate had approved a renewal, so this continues that story."
+      },
+      {
+        "host": "Jessica",
+        "text": "According to the EFF, the extension lets mass collection continue until June seventh, twenty twenty-seven."
+      },
+      {
+        "host": "Chris",
+        "text": "A transparency report was added, but there's still no warrant requirement."
+      },
+      {
+        "host": "Jessica",
+        "text": "[sighs] So no change on the part many privacy advocates care about most."
+      },
+      {
+        "host": "Chris",
+        "text": "It also gives lawmakers more time to negotiate once the new Congress begins in January."
+      },
+      {
+        "host": "Jessica",
+        "text": "So watch that space in the new year."
+      },
+      {
+        "host": "Chris",
+        "text": "And a quick one: GrapheneOS published its latest release, number two zero two six one two two six zero zero, on December twenty-sixth."
+      },
+      {
+        "host": "Jessica",
+        "text": "Short and sweet. And that's the privacy roundup."
+      },
+      {
+        "host": "Chris",
+        "text": "Right, network numbers. Hashrate averaged about six point five seven gigahashes per second, up from six point one five the week before."
+      },
+      {
+        "host": "Jessica",
+        "text": "Transactions per day came in at about twenty-seven thousand three hundred, down from about twenty-nine thousand one hundred forty-two."
+      },
+      {
+        "host": "Chris",
+        "text": "And the average fee rose to about two hundred ninety-one millionths of a monero, from about two hundred fifty-four millionths."
+      },
+      {
+        "host": "Jessica",
+        "text": "So more hashrate, a few fewer transactions, and slightly higher fees."
+      },
+      {
+        "host": "Chris",
+        "text": "If you're curious what a transaction costs right now, there's a live look at xmr.fan slash fee."
+      },
+      {
+        "host": "Jessica",
+        "text": "Handy, since the weekly average and the right-now number can be different."
+      },
+      {
+        "host": "Chris",
+        "text": "That's our show for this week. Links to every story we covered are at xmr.fan slash news."
+      },
+      {
+        "host": "Jessica",
+        "text": "Thanks for listening, everyone. Update your Haveno if you trade there, and mind your system clock."
+      },
+      {
+        "host": "Chris",
+        "text": "[laughs] Always. See you next week."
+      }
+    ]
+  },
+  "generated": {
+    "model": "anthropic/claude-sonnet-5.5",
+    "at": "2026-12-28T05:02:21.887Z",
+    "items": 89,
+    "sources": [
+      {
+        "name": "github.com/monero-project/monero",
+        "count": 14
+      },
+      {
+        "name": "x.com/GrapheneOS",
+        "count": 14
+      },
+      {
+        "name": "x.com/MonericaProject",
+        "count": 11
+      },
+      {
+        "name": "eff.org",
+        "count": 10
+      },
+      {
+        "name": "404media.co",
+        "count": 9
+      },
+      {
+        "name": "github.com/monero-project/meta",
+        "count": 5
+      },
+      {
+        "name": "therecord.media",
+        "count": 5
+      },
+      {
+        "name": "github.com/eigenwallet/core",
+        "count": 4
+      },
+      {
+        "name": "x.com/thefuzzstone",
+        "count": 3
+      },
+      {
+        "name": "CCS proposals",
+        "count": 2
+      },
+      {
+        "name": "proton.me",
+        "count": 2
+      },
+      {
+        "name": "x.com/cakewallet",
+        "count": 2
+      },
+      {
+        "name": "decrypt.co",
+        "count": 1
+      },
+      {
+        "name": "github.com/haveno-dex/haveno",
+        "count": 1
+      },
+      {
+        "name": "github.com/SChernykh/p2pool",
+        "count": 1
+      },
+      {
+        "name": "grapheneos.org",
+        "count": 1
+      },
+      {
+        "name": "x.com/AlexRayam",
+        "count": 1
+      },
+      {
+        "name": "x.com/Cryptocratico",
+        "count": 1
+      },
+      {
+        "name": "x.com/MaximilianFSN",
+        "count": 1
+      },
+      {
+        "name": "x.com/MaxLvlSkitzo",
+        "count": 1
+      }
+    ]
+  },
+  "translations": {
+    "es": {
+      "recap": "Una semana festiva tranquila, pero con acento en la seguridad: Haveno publicó una actualización de seguridad obligatoria con una larga lista de correcciones en la verificación de intercambios, y P2Pool v4.19 añadió comprobaciones previas a FCMP++ y muchas correcciones de errores. El repositorio principal fusionó 13 pull requests, la mayoría sobre el manejo de relay y sincronización en Tor/I2P, y Eigenwallet 5.3.0 rediseñó cómo obtienen cotizaciones sus makers de swaps. Fuera de Monero, el Congreso aprobó una prórroga a corto plazo de la Sección 702 de la FISA y la criptografía de Zcash llamó la atención en un debate sobre criptografía poscuántica.",
+      "lead": {
+        "h": "Haveno 1.15.0 es una actualización de seguridad obligatoria",
+        "p": "Haveno, el exchange descentralizado que opera con Monero, publicó la v1.15.0 con una larga lista de correcciones sobre cómo se verifican los intercambios, los depósitos y las disputas. La versión está marcada como obligatoria, así que quienes operan deben actualizar."
+      },
+      "art": {
+        "alt": "Candado en pixel art junto a una moneda sobre una mesa."
+      },
+      "feature": {
+        "h": "La criptografía de Zcash recibe un guiño poscuántico",
+        "dek": "Una empresa de IA calificó la criptografía de Zcash como quizá la más sofisticada en uso, y la pregunta cuántica sigue llegando a las monedas de privacidad.",
+        "body": [
+          "Decrypt informa de que Anthropic, en un debate sobre los esfuerzos de criptografía poscuántica, señaló la criptografía de Zcash como \"quizá la más sofisticada\" en uso. Según el artículo, la moneda de privacidad subió dos dígitos porcentuales tras la noticia.",
+          "Los lectores de Monero reconocerán el tema. En las últimas semanas hemos seguido el hilo cuántico: la advertencia de migración de la NSA, el borrador de protocolo poscuántico de tevador y la discusión de investigación que le siguió. Esta semana muestra que la atención del público general ahora se dirige a la criptografía de las monedas de privacidad en su conjunto.",
+          "La conclusión práctica es modesta: nada de esta noticia cambia cómo funciona Monero hoy, pero las preguntas sobre la criptografía a largo plazo ya no se limitan a foros de nicho."
+        ]
+      },
+      "quotes": [
+        {
+          "text": "DNS sobre UDP está muerto y es hora de seguir adelante. Se hará sobre TCP y QUIC."
+        }
+      ],
+      "sections": {
+        "dev": [
+          {
+            "h": "P2Pool v4.19 añade comprobaciones previas a FCMP++ y un montón de correcciones",
+            "p": "La nueva versión añade comprobaciones y advertencias previas a FCMP++, de Carrot y de RandomX v2. También corrige un interbloqueo en la minería combinada con Tari, un fallo con las plantillas de bloque, pruebas de merkle incorrectas y varios fallos de RandomX en OpenBSD y RISC-V. Quienes minan con P2Pool deberían actualizar, y las notas recuerdan que primero hay que sincronizar el reloj del sistema."
+          },
+          {
+            "h": "13 pull requests fusionados esta semana en el repositorio principal",
+            "p": "Entre los cambios: una corrección en la validación del aviso de OpenAlias, errores de fondos insuficientes más claros en la API de la cartera, validación del número de partes en el intercambio de claves multifirma y un límite más bajo en el lote restringido de getblocks por altura. Gran parte del resto tuvo que ver con el manejo de Tor e I2P."
+          },
+          {
+            "h": "La cartera deriva su clave de ringdb antes de cifrar la clave de gasto",
+            "p": "Un pull request fusionado cambia el orden en wallet2 para que la clave de la base de datos de anillos se derive antes de cifrar la clave de gasto."
+          },
+          {
+            "h": "Las transacciones locales no se retransmiten hasta que Tor/I2P tenga una conexión saliente",
+            "p": "Con una sola red de anonimato, las transacciones locales enviadas mientras no había conexión saliente se marcaban como retransmitidas sin enviarse, y solo salían con el retardo progresivo del pool (5 minutos, creciendo hasta 4 horas). Ahora esperan a que haya una conexión."
+          },
+          {
+            "h": "Las conexiones entrantes de Tor e I2P esperan a que el nodo se sincronice",
+            "p": "Durante la sincronización, un nodo ignora las transacciones entrantes, así que estas conexiones solo ocupaban espacios y revelaban el progreso de la sincronización a pares anónimos. Ahora se rechazan hasta que termina la sincronización inicial. Un pull request relacionado hace que monerod envíe datos de sincronización todo en ceros en las conexiones salientes de Tor e I2P, como alternativa a #11671."
+          }
+        ],
+        "eco": [
+          {
+            "h": "Eigenwallet 5.3.0 rediseña las cotizaciones de Kraken para los makers de swaps",
+            "p": "Los makers de ASB ahora derivan las cotizaciones de Kraken a partir de XMR/USD y BTC/USD, reconectan los feeds que se quedan en silencio y reinician los retardos de reintento tras una actualización exitosa. Además, los operadores pueden ofrecer por HTTP la cotización actual y el ID de par en GET /quote."
+          }
+        ],
+        "comm": [],
+        "privacy": [
+          {
+            "h": "El Congreso aprueba una prórroga a corto plazo de la Sección 702 de la FISA",
+            "p": "Según la EFF, la prórroga permite que la recopilación masiva continúe hasta el 7 de junio de 2027, con un informe de transparencia añadido pero sin exigir aún una orden judicial. Da más tiempo a los legisladores para negociar cuando empiece el nuevo Congreso en enero."
+          },
+          {
+            "h": "Ya está disponible la versión 2026122600 de GrapheneOS",
+            "p": "GrapheneOS publicó su última versión el 26 de diciembre."
+          }
+        ]
+      },
+      "price": {
+        "summary": "Gran parte de la subida llegó el viernes, cuando XMR saltó un 8% hasta el máximo semanal de 417.18, y luego devolvió un 6.5% el sábado. El mínimo de la semana llegó a mitad de semana, y los precios siguen muy por encima del mínimo de 30 días de 241.47, pero por debajo del máximo de 30 días de 441.33.",
+        "drivers": []
+      }
+    },
+    "ru": {
+      "recap": "Тихая праздничная неделя с уклоном в безопасность: Haveno выпустил обязательное обновление безопасности с длинным списком исправлений проверки сделок, а P2Pool v4.19 получил проверки перед FCMP++ и множество исправлений ошибок. В основной репозиторий влили 13 pull request'ов, в основном про работу с ретрансляцией и синхронизацией через Tor/I2P, а Eigenwallet 5.3.0 переработал то, как мейкеры свапов получают котировки. За пределами Monero: Конгресс принял краткосрочное продление раздела 702 закона FISA, а криптография Zcash попала в поле зрения в дискуссии о постквантовой защите.",
+      "lead": {
+        "h": "Haveno 1.15.0 — обязательное обновление безопасности",
+        "p": "Haveno, децентрализованная биржа для торговли Monero, выпустил v1.15.0 с длинным списком исправлений в проверке сделок, депозитов и споров. Релиз помечен как обязательный, так что трейдерам нужно обновиться."
+      },
+      "art": {
+        "alt": "Пиксельный замок рядом с монетой на столе."
+      },
+      "feature": {
+        "h": "Криптографию Zcash похвалили в контексте постквантовой защиты",
+        "dek": "ИИ-компания назвала криптографию Zcash, пожалуй, самой сложной из применяемых, а квантовый вопрос всё чаще доходит до приватных монет.",
+        "body": [
+          "Decrypt сообщает, что Anthropic в обсуждении постквантовой криптографии выделила криптографию Zcash как «пожалуй, самую сложную» из применяемых. По данным статьи, на этой новости приватная монета подскочила на двузначное число процентов.",
+          "Читатели Monero узнают эту тему. В последние недели мы следили за квантовой линией: предупреждение АНБ о миграции, черновик постквантового протокола от tevador и последовавшая исследовательская дискуссия. Эта неделя показывает, что внимание широкой публики теперь обращено на криптографию приватных монет в целом.",
+          "Практический вывод скромный: ничто в этой новости не меняет то, как Monero работает сегодня, но вопросы о долгосрочной криптографии больше не ограничиваются нишевыми форумами."
+        ]
+      },
+      "quotes": [
+        {
+          "text": "DNS поверх UDP мёртв, пора двигаться дальше. Всё будет работать поверх TCP и QUIC."
+        }
+      ],
+      "sections": {
+        "dev": [
+          {
+            "h": "P2Pool v4.19 добавляет проверки перед FCMP++ и кучу исправлений",
+            "p": "Новый релиз добавляет проверки и предупреждения для периода перед FCMP++, а также для Carrot и RandomX v2. Кроме того, исправлены взаимная блокировка при merge-майнинге Tari, сбой при ошибках шаблона блока, неверные доказательства Меркла и несколько падений RandomX на OpenBSD и RISC-V. Майнерам P2Pool стоит обновиться, а в примечаниях напоминают сначала синхронизировать системные часы."
+          },
+          {
+            "h": "За неделю в основной репозиторий влито 13 pull request'ов",
+            "p": "Среди изменений: исправление проверки запроса OpenAlias, более понятные ошибки нехватки средств в API кошелька, проверка количества долей при обмене ключами в мультиподписи и сниженный лимит пакета для ограниченного getblocks по высоте. Многое из остального касалось работы с Tor и I2P."
+          },
+          {
+            "h": "Кошелёк выводит ключ ringdb до шифрования ключа траты",
+            "p": "Влитый pull request меняет порядок действий в wallet2: ключ базы данных колец теперь выводится до того, как шифруется ключ траты."
+          },
+          {
+            "h": "Локальные транзакции не ретранслируются, пока у Tor/I2P нет исходящего соединения",
+            "p": "Если использовалась одна анонимная сеть, локальные транзакции, отправленные при отсутствии исходящего соединения, помечались как отправленные, хотя на деле не уходили, и выходили только по таймеру отсрочки пула (5 минут, с ростом до 4 часов). Теперь они дожидаются соединения."
+          },
+          {
+            "h": "Входящие соединения Tor и I2P ждут, пока узел синхронизируется",
+            "p": "Во время синхронизации узел игнорирует входящие транзакции, так что такие соединения лишь занимали слоты и выдавали анонимным пирам ход синхронизации. Теперь они отклоняются до завершения первичной синхронизации. Связанный pull request заставляет monerod отправлять нулевые данные синхронизации в исходящих соединениях Tor и I2P — как альтернатива #11671."
+          }
+        ],
+        "eco": [
+          {
+            "h": "Eigenwallet 5.3.0 переработал котировки Kraken для мейкеров свапов",
+            "p": "Мейкеры ASB теперь вычисляют котировки Kraken по XMR/USD и BTC/USD, переподключают замолчавшие потоки данных и сбрасывают задержки повторных попыток после успешного обновления. Операторы также могут отдавать текущую котировку и peer ID по HTTP через GET /quote."
+          }
+        ],
+        "comm": [],
+        "privacy": [
+          {
+            "h": "Конгресс принял краткосрочное продление раздела 702 закона FISA",
+            "p": "По словам EFF, продление позволяет массовому сбору данных продолжаться до 7 июня 2027 года; добавлен отчёт о прозрачности, но требования ордера по-прежнему нет. Законодателям остаётся больше времени для переговоров, когда в январе начнёт работу новый Конгресс."
+          },
+          {
+            "h": "Вышел релиз GrapheneOS 2026122600",
+            "p": "GrapheneOS опубликовала свой последний релиз 26 декабря."
+          }
+        ]
+      },
+      "price": {
+        "summary": "Основной рост пришёлся на пятницу: XMR подскочил на 8% до недельного максимума 417,18, а в субботу отдал 6,5%. Недельный минимум был в середине недели; цена остаётся заметно выше 30-дневного минимума 241,47, но ниже 30-дневного максимума 441,33.",
+        "drivers": []
+      }
+    },
+    "fr": {
+      "recap": "Une semaine de fêtes tranquille, mais placée sous le signe de la sécurité : Haveno a publié une mise à jour de sécurité obligatoire avec une longue liste de correctifs sur la vérification des échanges, et P2Pool v4.19 ajoute des vérifications pré-FCMP++ ainsi que de nombreux correctifs. Le dépôt principal a fusionné 13 pull requests, surtout autour de la gestion du relais et de la synchronisation via Tor/I2P, et Eigenwallet 5.3.0 a revu la façon dont ses makers de swaps obtiennent leurs cotations. Hors Monero, le Congrès a adopté une prolongation à court terme de la section 702 du FISA, et la cryptographie de Zcash a retenu l'attention dans une discussion sur le post-quantique.",
+      "lead": {
+        "h": "Haveno 1.15.0 est une mise à jour de sécurité obligatoire",
+        "p": "Haveno, l'échange décentralisé qui permet d'échanger du Monero, a publié la v1.15.0 avec une longue liste de correctifs sur la vérification des échanges, des dépôts et des litiges. La version est marquée comme obligatoire : les traders doivent donc la installer."
+      },
+      "art": {
+        "alt": "Cadenas en pixel art posé à côté d'une pièce sur une table."
+      },
+      "feature": {
+        "h": "La cryptographie de Zcash reçoit un coup de chapeau post-quantique",
+        "dek": "Une entreprise d'IA a qualifié la cryptographie de Zcash de peut-être la plus sophistiquée en production, et la question quantique continue de gagner les monnaies privées.",
+        "body": [
+          "Decrypt rapporte qu'Anthropic, dans une discussion sur les efforts de cryptographie post-quantique, a distingué la cryptographie de Zcash comme « peut-être la plus sophistiquée » déployée. Selon l'article, la monnaie privée a bondi de plus de 10 % à la suite de cette annonce.",
+          "Les lecteurs de Monero reconnaîtront le thème. Ces dernières semaines, nous avons suivi le fil quantique : l'avertissement de la NSA sur la migration, le projet de protocole post-quantique de tevador et la discussion de recherche qui a suivi. Cette semaine montre que l'attention du grand public se porte désormais sur la cryptographie des monnaies privées dans son ensemble.",
+          "L'enseignement pratique reste modeste : rien dans cette actualité ne change le fonctionnement actuel de Monero, mais les questions sur la cryptographie à long terme ne sont plus cantonnées aux forums spécialisés."
+        ]
+      },
+      "quotes": [
+        {
+          "text": "DNS-over-UDP est mort et il est temps de passer à autre chose. Cela se fera via TCP et QUIC."
+        }
+      ],
+      "sections": {
+        "dev": [
+          {
+            "h": "P2Pool v4.19 ajoute des vérifications pré-FCMP++ et une pile de correctifs",
+            "p": "La nouvelle version ajoute des vérifications et des avertissements pré-FCMP++, Carrot et RandomX v2. Elle corrige aussi un interblocage du merge-mining avec Tari, un plantage en cas d'échec du modèle de bloc, de mauvaises preuves de Merkle et plusieurs plantages de RandomX sur OpenBSD et RISC-V. Les mineurs P2Pool devraient mettre à jour, et les notes rappellent à tous de synchroniser d'abord l'horloge de leur système."
+          },
+          {
+            "h": "13 pull requests fusionnées dans le dépôt principal cette semaine",
+            "p": "Parmi les changements : un correctif de la validation de l'invite OpenAlias, des erreurs de fonds insuffisants plus claires dans l'API du portefeuille, la validation du nombre de parts lors de l'échange de clés multisig et une limite de lot plus basse pour getblocks-by-height en mode restreint. Une bonne partie du reste concernait la gestion de Tor et d'I2P."
+          },
+          {
+            "h": "Le portefeuille dérive sa clé ringdb avant de chiffrer la clé de dépense",
+            "p": "Une pull request fusionnée modifie l'ordre dans wallet2 afin que la clé de la base de données des anneaux soit dérivée avant le chiffrement de la clé de dépense."
+          },
+          {
+            "h": "Les transactions locales ne sont pas relayées tant que Tor/I2P n'a pas de connexion sortante",
+            "p": "Avec un seul réseau d'anonymat, les transactions locales envoyées alors qu'il n'avait aucune connexion sortante étaient marquées comme relayées sans être envoyées, et ne partaient qu'au rythme du backoff du pool (5 minutes, jusqu'à 4 heures). Elles attendent désormais qu'une connexion soit disponible."
+          },
+          {
+            "h": "Les connexions Tor et I2P entrantes attendent que le nœud soit synchronisé",
+            "p": "Pendant la synchronisation, un nœud ignore les transactions entrantes : ces connexions ne faisaient donc qu'occuper des emplacements et révéler l'avancement de la synchronisation à des pairs anonymes. Elles sont désormais refusées jusqu'à la fin de la synchronisation initiale. Une pull request liée fait envoyer à monerod des données de synchronisation entièrement à zéro sur les connexions Tor et I2P sortantes, comme alternative à #11671."
+          }
+        ],
+        "eco": [
+          {
+            "h": "Eigenwallet 5.3.0 revoit les cotations Kraken pour les makers de swaps",
+            "p": "Les makers ASB déduisent désormais les cotations Kraken à partir de XMR/USD et BTC/USD, reconnectent les flux silencieux et réinitialisent les délais de nouvelle tentative après une mise à jour réussie. Les opérateurs peuvent aussi servir la cotation actuelle et l'ID de pair via HTTP sur GET /quote."
+          }
+        ],
+        "comm": [],
+        "privacy": [
+          {
+            "h": "Le Congrès adopte une prolongation à court terme de la section 702 du FISA",
+            "p": "Selon l'EFF, la prolongation permet à la collecte de masse de se poursuivre jusqu'au 7 juin 2027, avec un rapport de transparence en plus, mais toujours sans obligation de mandat. Elle laisse plus de temps aux élus pour négocier quand le nouveau Congrès entrera en fonction en janvier."
+          },
+          {
+            "h": "La version 2026122600 de GrapheneOS est sortie",
+            "p": "GrapheneOS a publié sa dernière version le 26 décembre."
+          }
+        ]
+      },
+      "price": {
+        "summary": "L'essentiel de la hausse est venu vendredi, quand le XMR a bondi de 8 % jusqu'au plus haut de la semaine à 417,18, avant de reperdre 6,5 % samedi. Le plus bas de la semaine est survenu en milieu de semaine, et les prix restent bien au-dessus du plus bas sur 30 jours (241,47) mais sous le plus haut sur 30 jours (441,33).",
+        "drivers": []
+      }
+    },
+    "pt": {
+      "recap": "Uma semana de festas tranquila, mas com um toque de segurança: o Haveno lançou uma atualização de segurança obrigatória com uma longa lista de correções na verificação de trocas, e o P2Pool v4.19 trouxe verificações pré-FCMP++ e muitas correções de bugs. O repositório principal incorporou 13 pull requests, a maioria sobre o tratamento de retransmissão e sincronização via Tor/I2P, e o Eigenwallet 5.3.0 reformulou a forma como seus makers de swap obtêm cotações. Fora do Monero, o Congresso aprovou uma extensão de curto prazo da Seção 702 da FISA e a criptografia da Zcash chamou atenção em uma discussão sobre criptografia pós-quântica.",
+      "lead": {
+        "h": "Haveno 1.15.0 é uma atualização de segurança obrigatória",
+        "p": "O Haveno, a exchange descentralizada que negocia Monero, lançou a v1.15.0 com uma longa lista de correções na forma como trocas, depósitos e disputas são verificados. A versão está marcada como obrigatória, então quem negocia precisa atualizar."
+      },
+      "art": {
+        "alt": "Cadeado em pixel art ao lado de uma moeda sobre uma mesa."
+      },
+      "feature": {
+        "h": "A criptografia da Zcash ganha destaque na conversa pós-quântica",
+        "dek": "Uma empresa de IA chamou a criptografia da Zcash de talvez a mais sofisticada em uso, e a questão quântica continua chegando às moedas de privacidade.",
+        "body": [
+          "O Decrypt informa que a Anthropic, ao discutir os esforços de criptografia pós-quântica, apontou a criptografia da Zcash como \"talvez a mais sofisticada\" em uso. Segundo a matéria, a moeda de privacidade subiu mais de dez por cento com a notícia.",
+          "Quem lê sobre Monero vai reconhecer o tema. Nas últimas semanas acompanhamos o fio quântico: o alerta de migração da NSA, o rascunho de protocolo pós-quântico do tevador e a discussão de pesquisa que veio depois. Esta semana mostra que a atenção do grande público agora se volta para a criptografia das moedas de privacidade como um todo.",
+          "A conclusão prática é modesta: nada nessa notícia muda o funcionamento do Monero hoje, mas as perguntas sobre criptografia de longo prazo já não ficam restritas a fóruns de nicho."
+        ]
+      },
+      "quotes": [
+        {
+          "text": "DNS sobre UDP está morto e é hora de seguir em frente. Vai ser feito sobre TCP e QUIC."
+        }
+      ],
+      "sections": {
+        "dev": [
+          {
+            "h": "P2Pool v4.19 traz verificações pré-FCMP++ e um monte de correções",
+            "p": "A nova versão adiciona verificações e avisos para pré-FCMP++, Carrot e RandomX v2. Ela também corrige um deadlock no merge mining do Tari, uma falha em erros de template de bloco, provas merkle incorretas e vários travamentos do RandomX no OpenBSD e no RISC-V. Quem minera no P2Pool deve atualizar, e as notas lembram de sincronizar o relógio do sistema antes."
+          },
+          {
+            "h": "13 pull requests incorporados ao repositório principal nesta semana",
+            "p": "As mudanças incluem uma correção na validação do prompt do OpenAlias, erros de saldo insuficiente mais claros na API da carteira, validação da contagem de shares na troca de chaves multisig e um limite menor no lote restrito de getblocks por altura. Boa parte do resto tratou do funcionamento do Tor e do I2P."
+          },
+          {
+            "h": "A carteira deriva a chave do ringdb antes de criptografar a chave de gasto",
+            "p": "Um pull request incorporado muda a ordem no wallet2 para que a chave do banco de dados de anéis seja derivada antes de a chave de gasto ser criptografada."
+          },
+          {
+            "h": "Transações locais não são retransmitidas até o Tor/I2P ter uma conexão de saída",
+            "p": "Com uma única rede de anonimato, transações locais enviadas enquanto ela não tinha conexão de saída eram marcadas como retransmitidas sem serem enviadas, e só saíam no backoff do pool (5 minutos, crescendo até 4 horas). Agora elas esperam por uma conexão."
+          },
+          {
+            "h": "Conexões de entrada Tor e I2P esperam o nó terminar de sincronizar",
+            "p": "Durante a sincronização, o nó ignora transações recebidas, então essas conexões só ocupavam vagas e revelavam o progresso da sincronização a pares anônimos. Agora elas são recusadas até o fim da sincronização inicial. Um pull request relacionado faz o monerod enviar dados de sincronização zerados nas conexões de saída Tor e I2P, como alternativa ao #11671."
+          }
+        ],
+        "eco": [
+          {
+            "h": "Eigenwallet 5.3.0 reformula as cotações da Kraken para makers de swap",
+            "p": "Os makers do ASB agora derivam as cotações da Kraken a partir de XMR/USD e BTC/USD, reconectam feeds silenciosos e zeram os atrasos de nova tentativa após uma atualização bem-sucedida. Os operadores também podem servir a cotação atual e o ID do par via HTTP em GET /quote."
+          }
+        ],
+        "comm": [],
+        "privacy": [
+          {
+            "h": "Congresso aprova extensão de curto prazo da Seção 702 da FISA",
+            "p": "A EFF diz que a extensão permite que a coleta em massa continue até 7 de junho de 2027, com um relatório de transparência adicionado, mas ainda sem exigência de mandado. Isso dá mais tempo para os parlamentares negociarem quando o novo Congresso começar, em janeiro."
+          },
+          {
+            "h": "Lançada a versão 2026122600 do GrapheneOS",
+            "p": "O GrapheneOS publicou sua versão mais recente em 26 de dezembro."
+          }
+        ]
+      },
+      "price": {
+        "summary": "A maior parte da alta veio na sexta-feira, quando o XMR saltou 8% até a máxima da semana, 417,18, e depois devolveu 6,5% no sábado. A mínima da semana veio no meio dela, e os preços seguem bem acima da mínima de 30 dias, 241,47, mas abaixo da máxima de 30 dias, 441,33.",
+        "drivers": []
+      }
+    },
+    "ja": {
+      "recap": "セキュリティ色の強い、静かな年末の1週間でした。Haveno は取引検証まわりの修正を数多く含む必須のセキュリティアップデートを公開し、P2Pool v4.19 は FCMP++ 移行前のチェックと多数のバグ修正を追加しました。コアリポジトリでは13件のプルリクエストがマージされ、その多くは Tor/I2P のリレーと同期の処理に関するものでした。Eigenwallet 5.3.0 はスワップメーカーが見積もりを取得する仕組みを見直しています。Monero の外では、米議会が FISA 702条の短期延長を可決し、ポスト量子をめぐる議論で Zcash の暗号技術が注目を集めました。",
+      "lead": {
+        "h": "Haveno 1.15.0 は必須のセキュリティアップデート",
+        "p": "Monero を取引する分散型取引所 Haveno が v1.15.0 を公開しました。取引、デポジット、紛争の検証方法に関する修正が数多く含まれています。このリリースは必須扱いとなっているため、トレーダーはアップデートが必要です。"
+      },
+      "art": {
+        "alt": "テーブルの上のコインの横に置かれた、ドット絵の南京錠。"
+      },
+      "feature": {
+        "h": "Zcash の暗号技術、ポスト量子の文脈で名指しで称賛される",
+        "dek": "あるAI企業が Zcash の暗号技術を「おそらく最も洗練された」実運用の暗号と評し、量子コンピュータをめぐる問いはプライバシーコインにも及び続けています。",
+        "body": [
+          "Decrypt によると、Anthropic はポスト量子暗号への取り組みに関する議論の中で、Zcash の暗号技術を実運用されているものの中で「おそらく最も洗練されている」と名指しで評価しました。記事によれば、このニュースを受けてこのプライバシーコインは2桁の上昇を見せたそうです。",
+          "Monero の読者の皆さんには、おなじみのテーマでしょう。ここ数週間、私たちは量子をめぐる動きを追ってきました。NSA の移行に関する警告、tevador 氏によるポスト量子プロトコルのドラフト、そしてその後の研究上の議論です。今週は、主流メディアの関心がプライバシーコインの暗号技術全体に向き始めたことを示しています。",
+          "実用面での収穫はささやかです。この話題で今日の Monero の仕組みが変わるわけではありません。ただ、長期的な暗号技術をめぐる問いは、もはやニッチなフォーラムだけのものではなくなりました。"
+        ]
+      },
+      "quotes": [
+        {
+          "text": "DNS-over-UDP は終わった。もう先に進むべき時だ。これからは TCP と QUIC で行われるようになる。"
+        }
+      ],
+      "sections": {
+        "dev": [
+          {
+            "h": "P2Pool v4.19 は FCMP++ 前のチェックと多数の修正を追加",
+            "p": "新リリースでは、FCMP++ 移行前、Carrot、RandomX v2 に関するチェックと警告が追加されました。また、Tari マージマイニングのデッドロック、ブロックテンプレート失敗時のクラッシュ、誤った merkle proof、OpenBSD と RISC-V での複数の RandomX クラッシュも修正されています。P2Pool のマイナーはアップデートしましょう。リリースノートには、先にシステムクロックを同期するよう注意書きもあります。"
+          },
+          {
+            "h": "今週コアリポジトリで13件のプルリクエストがマージ",
+            "p": "OpenAlias のプロンプト検証の修正、ウォレット API の残高不足エラーのわかりやすい表示、マルチシグ鍵交換でのシェア数の検証、制限付き getblocks-by-height のバッチ上限の引き下げなどが含まれます。残りの多くは Tor と I2P の処理に関するものでした。"
+          },
+          {
+            "h": "ウォレットは spend key を暗号化する前に ringdb キーを導出するように",
+            "p": "マージされたプルリクエストにより、wallet2 での処理順序が変更され、spend key を暗号化する前にリングデータベースのキーが導出されるようになりました。"
+          },
+          {
+            "h": "Tor/I2P に送信接続ができるまで、ローカルトランザクションは未リレーのまま保持",
+            "p": "匿名ネットワークが1つだけの場合、送信接続がない間に送られたローカルトランザクションは、実際には送信されないままリレー済みとしてマークされ、プールのバックオフ(5分から始まり最大4時間まで延びる)でようやく送信されていました。今後は接続ができるまで待機します。"
+          },
+          {
+            "h": "ノードの同期が済むまで、Tor と I2P の受信接続は待機",
+            "p": "同期中のノードは受信トランザクションを無視するため、これらの接続はスロットを使うだけで、匿名ピアに同期の進行状況を明かしてしまっていました。今後は初期同期が完了するまで拒否されます。関連するプルリクエストでは、#11671 の代替として、monerod が Tor と I2P の送信接続で全ゼロの同期データを送るようにしています。"
+          }
+        ],
+        "eco": [
+          {
+            "h": "Eigenwallet 5.3.0、スワップメーカー向けの Kraken 見積もりを刷新",
+            "p": "ASB メーカーは、XMR/USD と BTC/USD から Kraken の見積もりを算出するようになりました。応答のないフィードへは再接続し、更新に成功するとリトライの待ち時間もリセットされます。運営者は、現在の見積もりとピアIDを GET /quote で HTTP 経由で提供することもできます。"
+          }
+        ],
+        "comm": [],
+        "privacy": [
+          {
+            "h": "米議会、FISA 702条の短期延長を可決",
+            "p": "EFF によると、この延長により大量収集は2027年6月7日まで続けられます。透明性レポートが追加されたものの、令状の要件は依然としてありません。1月に新議会が始まってから、議員たちが交渉する時間が増えることになります。"
+          },
+          {
+            "h": "GrapheneOS のリリース 2026122600 が公開",
+            "p": "GrapheneOS は12月26日に最新リリースを公開しました。"
+          }
+        ]
+      },
+      "price": {
+        "summary": "上昇分の大半は金曜日に生まれました。XMR は8%急騰して今週の高値417.18をつけ、土曜日に6.5%下げました。週の安値は週半ばで、価格は30日間の安値241.47を大きく上回っていますが、30日間の高値441.33には届いていません。",
+        "drivers": []
+      }
+    }
+  },
+  "podcasts": {
+    "es": {
+      "file": "/podcast/2026-12-21.es.mp3",
+      "duration": 660,
+      "bytes": 5279286,
+      "hosts": [
+        "Chris",
+        "Jessica"
+      ],
+      "transcript": [
+        {
+          "host": "Chris",
+          "text": "Hola a todos, bienvenidos a The xmr.fan Times. Soy Chris, estamos en la semana del veintiuno de diciembre y este es el episodio número once."
+        },
+        {
+          "host": "Jessica",
+          "text": "Y yo soy Jessica. Hola, Chris. Hoy tenemos una actualización obligatoria para Haveno, una mención de Anthropic a la criptografía de Zcash, novedades de P2Pool y un buen paquete de cambios sobre Tor e I2P."
+        },
+        {
+          "host": "Chris",
+          "text": "Además, el precio, una frase de GrapheneOS, lo de Eigenwallet y la Sección 702 en Estados Unidos. Hay tela, así que empecemos."
+        },
+        {
+          "host": "Jessica",
+          "text": "Adelante. ¿Con qué abrimos?"
+        },
+        {
+          "host": "Chris",
+          "text": "Con Haveno. El exchange descentralizado que opera con Monero publicó la versión uno punto quince punto cero."
+        },
+        {
+          "host": "Jessica",
+          "text": "Y lo importante: está marcada como obligatoria. O sea, quien opere en Haveno tiene que actualizar, no es de las que uno deja para el fin de semana."
+        },
+        {
+          "host": "Chris",
+          "text": "Exacto. Es una actualización de seguridad con una lista larga de correcciones sobre cómo se verifican los intercambios, los depósitos y las disputas."
+        },
+        {
+          "host": "Jessica",
+          "text": "[curious] Espera, esas tres cosas son justo las partes delicadas de un exchange entre personas, ¿no? El intercambio, el depósito y la disputa."
+        },
+        {
+          "host": "Chris",
+          "text": "Sí, ahí es donde la verificación pesa más. Cuando hay dinero de por medio y no hay una empresa en el centro, que las comprobaciones sean correctas lo es todo."
+        },
+        {
+          "host": "Jessica",
+          "text": "Y recordemos que la semana pasada ya fue de seguridad. Retoswap pausó el trading después de un hackeo."
+        },
+        {
+          "host": "Chris",
+          "text": "Son historias distintas y no voy a mezclarlas, pero sí se nota que el tema de la seguridad en los intercambios sigue sobre la mesa."
+        },
+        {
+          "host": "Jessica",
+          "text": "Bien. Pasemos al precio, que esta semana tuvo su movimiento."
+        },
+        {
+          "host": "Chris",
+          "text": "Monero abrió la semana en unos trescientos ochenta dólares, más exactamente trescientos setenta y nueve con ochenta y tres, y cerró en casi cuatrocientos, en cuatrocientos menos unos centavos, bueno, trescientos noventa y nueve con sesenta y cinco."
+        },
+        {
+          "host": "Jessica",
+          "text": "Eso es una subida del cinco coma dos por ciento. Y Bitcoin, en el mismo periodo, subió un seis coma siete."
+        },
+        {
+          "host": "Chris",
+          "text": "O sea que esta vez Monero se quedó un poco por detrás de Bitcoin."
+        },
+        {
+          "host": "Jessica",
+          "text": "Casi toda la subida llegó el viernes. Ese día saltó un ocho por ciento hasta el máximo semanal, cuatrocientos diecisiete dólares."
+        },
+        {
+          "host": "Chris",
+          "text": "Y el sábado devolvió un seis y medio por ciento. Subida rápida, bajada rápida."
+        },
+        {
+          "host": "Jessica",
+          "text": "El mínimo de la semana llegó a mitad de semana, en unos trescientos cincuenta y dos dólares. Así que el rango fue de trescientos cincuenta y dos a cuatrocientos diecisiete."
+        },
+        {
+          "host": "Chris",
+          "text": "Y para ponerlo en contexto: los precios siguen muy por encima del mínimo de treinta días, que fue de doscientos cuarenta y uno."
+        },
+        {
+          "host": "Jessica",
+          "text": "Pero todavía por debajo del máximo de treinta días, cuatrocientos cuarenta y uno. Eso es todo lo que diremos del precio, sin predicciones, como siempre."
+        },
+        {
+          "host": "Chris",
+          "text": "Siempre. Ahora, el tema principal de la semana, que es curioso. Decrypt informa de que Anthropic, en un debate sobre los esfuerzos de criptografía poscuántica, señaló la criptografía de Zcash como quizá la más sofisticada en uso."
+        },
+        {
+          "host": "Jessica",
+          "text": "[laughs] Y según el artículo, Zcash subió dos dígitos porcentuales tras la noticia. Una frase en un debate y el mercado se mueve."
+        },
+        {
+          "host": "Chris",
+          "text": "Ya ves. Pero lo interesante no es la reacción del precio, sino de qué se está hablando."
+        },
+        {
+          "host": "Jessica",
+          "text": "Cuéntales, que quienes siguen Monero conocen el hilo cuántico."
+        },
+        {
+          "host": "Chris",
+          "text": "Llevamos varias semanas con él. Primero la advertencia de migración de la NSA, luego el borrador de protocolo poscuántico de tevador y después la discusión de investigación que vino detrás."
+        },
+        {
+          "host": "Jessica",
+          "text": "Entonces, ¿qué aporta esta semana? Porque eso ya lo habíamos contado."
+        },
+        {
+          "host": "Chris",
+          "text": "Aporta que la atención del público general ahora se dirige a la criptografía de las monedas de privacidad en su conjunto. Ya no es solo una conversación entre gente de investigación."
+        },
+        {
+          "host": "Jessica",
+          "text": "Pero ojo con las conclusiones, que la práctica es modesta."
+        },
+        {
+          "host": "Chris",
+          "text": "Muy modesta. Nada de esta noticia cambia cómo funciona Monero hoy. Ni su criptografía ni nada de lo que haces con tu cartera."
+        },
+        {
+          "host": "Jessica",
+          "text": "Lo que sí cambia es el ambiente. Las preguntas sobre la criptografía a largo plazo ya no se limitan a foros de nicho."
+        },
+        {
+          "host": "Chris",
+          "text": "Y si alguien se pregunta de qué va exactamente la privacidad de Monero, hay una explicación en palabras sencillas en xmr punto fan barra eli5."
+        },
+        {
+          "host": "Jessica",
+          "text": "Muy bien. Ahora lo que se oyó por ahí. Esta semana tenemos una sola frase, de GrapheneOS."
+        },
+        {
+          "host": "Chris",
+          "text": "Traducida del inglés, dijo @GrapheneOS: «DNS sobre UDP está muerto y es hora de seguir adelante. Se hará sobre TCP y QUIC.»"
+        },
+        {
+          "host": "Jessica",
+          "text": "[mischievously] Qué manera de enterrar un protocolo. Sin florituras ni minuto de silencio."
+        },
+        {
+          "host": "Chris",
+          "text": "Ni una flor en la tumba. [laughs] Y, ya que estamos con ellos, GrapheneOS publicó su última versión, la dos cero dos seis uno dos dos seis cero cero, el veintiséis de diciembre."
+        },
+        {
+          "host": "Jessica",
+          "text": "Perfecto. Vamos con el desarrollo, y empezamos con P2Pool."
+        },
+        {
+          "host": "Chris",
+          "text": "P2Pool versión cuatro punto diecinueve. Añade comprobaciones y advertencias previas a FCMP++, a Carrot y a RandomX versión dos."
+        },
+        {
+          "host": "Jessica",
+          "text": "Eso son comprobaciones para lo que viene. No todo es futuro, además. También trae un montón de correcciones."
+        },
+        {
+          "host": "Chris",
+          "text": "Sí. Corrige un interbloqueo en la minería combinada con Tari, un fallo con las plantillas de bloque y unas pruebas de merkle incorrectas."
+        },
+        {
+          "host": "Jessica",
+          "text": "Y varios fallos de RandomX en OpenBSD y en RISC-V."
+        },
+        {
+          "host": "Chris",
+          "text": "Quien mine con P2Pool debería actualizar. Y las notas de la versión recuerdan algo: primero hay que sincronizar el reloj del sistema."
+        },
+        {
+          "host": "Jessica",
+          "text": "El clásico. Todo el mundo cree que su reloj está bien, hasta que no lo está."
+        },
+        {
+          "host": "Chris",
+          "text": "Ahora el repositorio principal. Se fusionaron trece pull requests esta semana. Pull request, para quien no lo sepa, es una propuesta de cambio en el código que se revisa y se incorpora."
+        },
+        {
+          "host": "Jessica",
+          "text": "Trece, bastante menos que los treinta de la semana pasada, que fue de mucho endurecimiento de la red entre pares y de la cartera."
+        },
+        {
+          "host": "Chris",
+          "text": "Entre los cambios hubo una corrección en la validación del aviso de OpenAlias, y errores de fondos insuficientes más claros en la API de la cartera."
+        },
+        {
+          "host": "Jessica",
+          "text": "Me gusta eso último. Un error que se entiende es un error que se puede arreglar."
+        },
+        {
+          "host": "Chris",
+          "text": "Totalmente. También se añadió validación del número de partes en el intercambio de claves multifirma, y un límite más bajo en el lote restringido de getblocks por altura."
+        },
+        {
+          "host": "Jessica",
+          "text": "Y hay un cambio pequeño pero con intención en wallet2. La cartera ahora deriva su clave de ringdb antes de cifrar la clave de gasto."
+        },
+        {
+          "host": "Chris",
+          "text": "Es solo un cambio de orden. La clave de la base de datos de anillos se deriva primero, y después se cifra la clave de gasto."
+        },
+        {
+          "host": "Jessica",
+          "text": "[curious] Y el resto fue sobre todo Tor e I2P, ¿verdad? Eso continúa lo que vimos la semana pasada con el retardo en la retransmisión."
+        },
+        {
+          "host": "Chris",
+          "text": "Sí, es la continuación. Hay tres cambios. El primero: las transacciones locales no se retransmiten hasta que Tor o I2P tengan una conexión saliente."
+        },
+        {
+          "host": "Jessica",
+          "text": "Explícalo, porque suena sutil."
+        },
+        {
+          "host": "Chris",
+          "text": "Con una sola red de anonimato, las transacciones locales enviadas mientras no había conexión saliente se marcaban como retransmitidas sin enviarse."
+        },
+        {
+          "host": "Jessica",
+          "text": "O sea, el nodo creía que las había mandado, pero no."
+        },
+        {
+          "host": "Chris",
+          "text": "Eso. Y solo salían con el retardo progresivo del pool, que empieza en cinco minutos y va creciendo hasta cuatro horas."
+        },
+        {
+          "host": "Jessica",
+          "text": "Cuatro horas esperando una transacción. Uf. Y ahora?"
+        },
+        {
+          "host": "Chris",
+          "text": "Ahora esperan a que haya una conexión y salen cuando la hay."
+        },
+        {
+          "host": "Jessica",
+          "text": "Bien. ¿Y el segundo cambio?"
+        },
+        {
+          "host": "Chris",
+          "text": "Las conexiones entrantes de Tor e I2P esperan a que el nodo se sincronice. Durante la sincronización, un nodo ignora las transacciones entrantes."
+        },
+        {
+          "host": "Jessica",
+          "text": "Entonces esas conexiones no servían de nada."
+        },
+        {
+          "host": "Chris",
+          "text": "Solo ocupaban espacios, y además revelaban el progreso de la sincronización a pares anónimos."
+        },
+        {
+          "host": "Jessica",
+          "text": "[sighs] Una fuga pequeña, pero fuga. Ahora se rechazan hasta que termina la sincronización inicial."
+        },
+        {
+          "host": "Chris",
+          "text": "Y el tercero está relacionado. Un pull request hace que monerod, el demonio de Monero, el programa que ejecuta un nodo, envíe datos de sincronización todo en ceros en las conexiones salientes de Tor e I2P."
+        },
+        {
+          "host": "Jessica",
+          "text": "Todo en ceros. Qué imagen."
+        },
+        {
+          "host": "Chris",
+          "text": "Se presenta como alternativa a otra propuesta, la número once mil seiscientos setenta y uno. Así que todavía hay discusión sobre cuál es el mejor camino."
+        },
+        {
+          "host": "Jessica",
+          "text": "Pasemos al ecosistema. Eigenwallet cinco punto tres punto cero rediseña las cotizaciones de Kraken para los makers de swaps."
+        },
+        {
+          "host": "Chris",
+          "text": "Los makers de ASB ahora derivan las cotizaciones de Kraken a partir de los pares de Monero contra dólar y de Bitcoin contra dólar."
+        },
+        {
+          "host": "Jessica",
+          "text": "Además reconectan los feeds que se quedan en silencio, y reinician los retardos de reintento tras una actualización exitosa."
+        },
+        {
+          "host": "Chris",
+          "text": "Y los operadores pueden ofrecer por HTTP la cotización actual y el identificador de par, en la ruta GET barra quote."
+        },
+        {
+          "host": "Jessica",
+          "text": "Bien. Salimos un momento de Monero, a la privacidad en general. Según la EFF, el Congreso aprobó una prórroga a corto plazo de la Sección 702 de la FISA."
+        },
+        {
+          "host": "Chris",
+          "text": "La prórroga permite que la recopilación masiva continúe hasta el siete de junio de dos mil veintisiete."
+        },
+        {
+          "host": "Jessica",
+          "text": "Eso sí, se añadió un informe de transparencia, pero todavía no se exige una orden judicial."
+        },
+        {
+          "host": "Chris",
+          "text": "Y lo que consigue es dar más tiempo a los legisladores para negociar cuando empiece el nuevo Congreso en enero."
+        },
+        {
+          "host": "Jessica",
+          "text": "Recordemos que la semana pasada el Senado había aprobado una renovación. Esta es la continuación, en versión corta."
+        },
+        {
+          "host": "Chris",
+          "text": "Y ahora, los números de la red, en un par de frases. El hashrate medio fue de seis coma cinco siete gigahashes por segundo, desde seis coma quince de la semana anterior."
+        },
+        {
+          "host": "Jessica",
+          "text": "Las transacciones diarias fueron veintisiete mil trescientas diez, frente a las veintinueve mil ciento cuarenta y dos."
+        },
+        {
+          "host": "Chris",
+          "text": "Y la comisión media subió a cero coma cero cero cero doscientos noventa y uno monero, desde cero coma cero cero cero doscientos cincuenta y cuatro."
+        },
+        {
+          "host": "Jessica",
+          "text": "Más hashrate, menos transacciones y comisión un poco más alta. Eso fue la semana."
+        },
+        {
+          "host": "Chris",
+          "text": "Resumen rápido: Haveno obliga a actualizar, la criptografía de las monedas de privacidad está en la conversación general, y Tor e I2P siguen puliéndose."
+        },
+        {
+          "host": "Jessica",
+          "text": "Y P2Pool pide actualizar, con el reloj sincronizado primero."
+        },
+        {
+          "host": "Chris",
+          "text": "Eso es. Todos los enlaces de lo que hemos contado están en xmr punto fan barra es barra news."
+        },
+        {
+          "host": "Jessica",
+          "text": "Gracias por escucharnos. Nos oímos la semana que viene."
+        },
+        {
+          "host": "Chris",
+          "text": "Hasta pronto, y felices fiestas."
+        }
+      ]
+    }
+  }
+}
